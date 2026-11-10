@@ -1,5 +1,9 @@
 package com.ragon.vanillaadditions;
 
+import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.creativemodetab.ModCreativeModeTabs;
+import com.ragon.vanillaadditions.item.ModItems;
+import net.minecraft.world.item.CreativeModeTabs;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -58,17 +62,17 @@ public class VanillaAdditions {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
+        // Register the Deferred Register to the mod event bus so items get registered
+        ModItems.register(modEventBus);
 
-
-
-
+        // Register the Deferred Register to the mod event bus so tabs get registered
+        ModCreativeModeTabs.register(modEventBus);
 
         // Register the Deferred Register to the mod event bus so blocks get registered
-        //BLOCKS.register(modEventBus);
-        // Register the Deferred Register to the mod event bus so items get registered
-        //ITEMS.register(modEventBus);
-        // Register the Deferred Register to the mod event bus so tabs get registered
-        //CREATIVE_MODE_TABS.register(modEventBus);
+        ModBlocks.register(modEventBus);
+
+
+
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (VanillaAdditions) to respond directly to events.
@@ -101,11 +105,10 @@ public class VanillaAdditions {
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
 
+        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(ModItems.FRIED_EGG);
+        }
 
-
-        //if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-        //    event.accept(EXAMPLE_BLOCK_ITEM);
-        //}
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call
