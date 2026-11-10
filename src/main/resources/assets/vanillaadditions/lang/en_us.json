@@ -1,0 +1,13 @@
+{
+  "itemGroup.vanillaadditions": "Example Mod Tab",
+  "block.vanillaadditions.example_block": "Example Block",
+  "item.vanillaadditions.example_item": "Example Item",
+
+  "vanillaadditions.configuration.title": "Vanilla Additions Configs",
+  "vanillaadditions.configuration.section.vanillaadditions.common.toml": "Vanilla Additions Configs",
+  "vanillaadditions.configuration.section.vanillaadditions.common.toml.title": "Vanilla Additions Configs",
+  "vanillaadditions.configuration.items": "Item List",
+  "vanillaadditions.configuration.logDirtBlock": "Log Dirt Block",
+  "vanillaadditions.configuration.magicNumberIntroduction": "Magic Number Text",
+  "vanillaadditions.configuration.magicNumber": "Magic Number"
+}
