@@ -1,29 +1,60 @@
 package com.ragon.vanillaadditions.creativemodetab;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
+import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class ModCreativeModeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, VanillaAdditions.MOD_ID);
 
-    public static final Supplier<CreativeModeTab> VANILLA_ADDITIONS_TAB = CREATIVE_MODE_TABS.register("vanilla_additions_tab",
-            () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModItems.FRIED_EGG.get()))
-                    .title(Component.translatable("creativetab.vanillaadditions.vanilla_additions_items"))
-                    .displayItems((itemDisplayParameters, output) -> {
-                        output.accept(ModItems.FRIED_EGG);
+    private static final List<DyeColor> COLOR_ORDER = List.of(
+            DyeColor.WHITE,
+            DyeColor.LIGHT_GRAY,
+            DyeColor.GRAY,
+            DyeColor.BLACK,
+            DyeColor.BROWN,
+            DyeColor.RED,
+            DyeColor.ORANGE,
+            DyeColor.YELLOW,
+            DyeColor.LIME,
+            DyeColor.GREEN,
+            DyeColor.CYAN,
+            DyeColor.LIGHT_BLUE,
+            DyeColor.BLUE,
+            DyeColor.PURPLE,
+            DyeColor.MAGENTA,
+            DyeColor.PINK
+    );
 
-                    }).build());
+    public static final Supplier<CreativeModeTab> VANILLA_ADDITIONS_TAB =
+            CREATIVE_MODE_TABS.register("vanilla_additions_tab",
+                    () -> CreativeModeTab.builder()
+                            .icon(() -> new ItemStack(ModItems.FRIED_EGG.get()))
+                            .title(Component.translatable("creativetab.vanillaadditions.vanilla_additions_items"))
+                            .displayItems((itemDisplayParameters, output) -> {
+
+                                /* ITEMS */
+                                output.accept(ModItems.FRIED_EGG);
+
+                                /* BLOCKS */
+                                for (DyeColor color : COLOR_ORDER) {
+                                    output.accept(ModBlocks.TERRACOTTA_BRICKS.get(color));
+                                }
+
+                            }).build());
 
 // PARA HACER UNA PARA LOS BLOQUES:
 //    public static final Supplier<CreativeModeTab> AZURITE_BLOCKS_TAB = CREATIVE_MODE_TABS.register("azurite_blocks_tab",

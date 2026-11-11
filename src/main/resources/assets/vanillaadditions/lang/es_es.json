@@ -1,6 +1,25 @@
 {
   "item.vanillaadditions.fried_egg": "Huevo frito",
 
+
+  "block.vanillaadditions.white_terracotta_bricks": "Ladrillos de terracota blanca",
+  "block.vanillaadditions.light_gray_terracotta_bricks": "Ladrillos de terracota gris claro",
+  "block.vanillaadditions.gray_terracotta_bricks": "Ladrillos de terracota gris",
+  "block.vanillaadditions.black_terracotta_bricks": "Ladrillos de terracota negra",
+  "block.vanillaadditions.brown_terracotta_bricks": "Ladrillos de terracota marrón",
+  "block.vanillaadditions.red_terracotta_bricks": "Ladrillos de terracota roja",
+  "block.vanillaadditions.orange_terracotta_bricks": "Ladrillos de terracota naranja",
+  "block.vanillaadditions.yellow_terracotta_bricks": "Ladrillos de terracota amarilla",
+  "block.vanillaadditions.lime_terracotta_bricks": "Ladrillos de terracota verde lima",
+  "block.vanillaadditions.green_terracotta_bricks": "Ladrillos de terracota verde",
+  "block.vanillaadditions.cyan_terracotta_bricks": "Ladrillos de terracota cian",
+  "block.vanillaadditions.light_blue_terracotta_bricks": "Ladrillos de terracota azul claro",
+  "block.vanillaadditions.blue_terracotta_bricks": "Ladrillos de terracota azul",
+  "block.vanillaadditions.purple_terracotta_bricks": "Ladrillos de terracota morada",
+  "block.vanillaadditions.magenta_terracotta_bricks": "Ladrillos de terracota magenta",
+  "block.vanillaadditions.pink_terracotta_bricks": "Ladrillos de terracota rosa",
+
+
   "creativetab.vanillaadditions.vanilla_additions_items": "Items de Vanilla Additions"
 
 
