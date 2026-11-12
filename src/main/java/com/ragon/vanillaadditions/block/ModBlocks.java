@@ -4,8 +4,7 @@ import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -19,11 +18,119 @@ public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(VanillaAdditions.MOD_ID);
 
+    /* ======================================================= */
+    /* VANILLA TERRACOTTA - STAIRS AND SLABS */
+    /* ======================================================= */
+
+    /* GET VANILLA TERRACOTTA BY COLOR */
+    public static Block getVanillaTerracotta(DyeColor color) {
+        return switch (color) {
+            case WHITE -> Blocks.WHITE_TERRACOTTA;
+            case LIGHT_GRAY -> Blocks.LIGHT_GRAY_TERRACOTTA;
+            case GRAY -> Blocks.GRAY_TERRACOTTA;
+            case BLACK -> Blocks.BLACK_TERRACOTTA;
+            case BROWN -> Blocks.BROWN_TERRACOTTA;
+            case RED -> Blocks.RED_TERRACOTTA;
+            case ORANGE -> Blocks.ORANGE_TERRACOTTA;
+            case YELLOW -> Blocks.YELLOW_TERRACOTTA;
+            case LIME -> Blocks.LIME_TERRACOTTA;
+            case GREEN -> Blocks.GREEN_TERRACOTTA;
+            case CYAN -> Blocks.CYAN_TERRACOTTA;
+            case LIGHT_BLUE -> Blocks.LIGHT_BLUE_TERRACOTTA;
+            case BLUE -> Blocks.BLUE_TERRACOTTA;
+            case PURPLE -> Blocks.PURPLE_TERRACOTTA;
+            case MAGENTA -> Blocks.MAGENTA_TERRACOTTA;
+            case PINK -> Blocks.PINK_TERRACOTTA;
+        };
+    }
+
+    /* VANILLA TERRACOTTA STAIRS AND SLABS */
+    public static final DeferredBlock<StairBlock>
+            TERRACOTTA_STAIRS = registerBlock(
+            "terracotta_stairs",
+            properties -> new StairBlock(
+                    Blocks.TERRACOTTA.defaultBlockState(),
+                    properties.strength(1.25f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.STONE)
+            )
+    );
+    public static final DeferredBlock<SlabBlock>
+            TERRACOTTA_SLAB = registerBlock(
+            "terracotta_slab",
+            properties -> new SlabBlock(
+                    properties.strength(1.25f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.STONE)
+            )
+    );
+
+    /* COLOURED VANILLA TERRACOTTA STAIRS AND SLABS */
+    public static final Map<DyeColor, DeferredBlock<StairBlock>>
+            VANILLA_TERRACOTTA_STAIRS = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, DeferredBlock<SlabBlock>>
+            VANILLA_TERRACOTTA_SLABS = new EnumMap<>(DyeColor.class);
+    static {
+        for (DyeColor color : DyeColor.values()) {
+            // Get vanilla terracotta block
+            Block baseBlock = getVanillaTerracotta(color);
+            // Register stairs
+            DeferredBlock<StairBlock> stairs = registerBlock(
+                    color.getName() + "_terracotta_stairs",
+                    properties -> new StairBlock(
+                            baseBlock.defaultBlockState(),
+                            properties.strength(1.25f)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.STONE)
+                    )
+            );
+            VANILLA_TERRACOTTA_STAIRS.put(color, stairs);
+            // Register slabs
+            DeferredBlock<SlabBlock> slab = registerBlock(
+                    color.getName() + "_terracotta_slab",
+                    properties -> new SlabBlock(
+                            properties.strength(1.25f)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.STONE)
+                    )
+            );
+            VANILLA_TERRACOTTA_SLABS.put(color, slab);
+        }
+    }
+
+
+    /* ======================================================= */
+    /* TERRACOTTA BRICKS */
+    /* ======================================================= */
+
+    /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
+
     //public static final DeferredBlock<Block> RED_TERRACOTTA_BRICKS = registerBlock("red_terracotta_bricks",
     //        properties -> new Block(properties.strength(4f)
     //                .requiresCorrectToolForDrops().sound(SoundType.STONE)));
 
-    // Dentro de ModBlocks, después de declarar BLOCKS e ITEMS:
+    //public static final DeferredBlock<StairBlock>
+    //        RED_TERRACOTTA_BRICK_STAIRS = registerBlock(
+    //        "red_terracotta_brick_stairs",
+    //        properties -> new StairBlock(
+    //                TERRACOTTA_BRICKS.get(DyeColor.RED).get().defaultBlockState(),
+    //                properties.strength(4f)
+    //                        .requiresCorrectToolForDrops()
+    //                        .sound(SoundType.STONE)
+    //        )
+    //);
+
+    //public static final DeferredBlock<SlabBlock>
+    //        RED_TERRACOTTA_BRICK_SLAB = registerBlock(
+    //        "red_terracotta_brick_slab",
+    //        properties -> new SlabBlock(
+    //                properties.strength(4f)
+    //                        .requiresCorrectToolForDrops()
+    //                        .sound(SoundType.STONE)
+    //        )
+    //);
+
+    /* COLOURED TERRACOTTA BRICKS - BLOCKS */
     public static final Map<DyeColor, DeferredBlock<Block>>
             TERRACOTTA_BRICKS = new EnumMap<>(DyeColor.class);
     static {
@@ -40,11 +147,48 @@ public class ModBlocks {
         }
     }
 
+    /* COLOURED TERRACOTTA BRICKS - STAIRS AND SLABS */
+    public static final Map<DyeColor, DeferredBlock<StairBlock>>
+            TERRACOTTA_BRICK_STAIRS = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, DeferredBlock<SlabBlock>>
+            TERRACOTTA_BRICK_SLABS = new EnumMap<>(DyeColor.class);
+    static {
+        for (DyeColor color : DyeColor.values()) {
+            // Base block
+            DeferredBlock<Block> baseBlock = TERRACOTTA_BRICKS.get(color);
+            // Stairs
+            DeferredBlock<StairBlock> stairs = registerBlock(
+                    color.getName() + "_terracotta_brick_stairs",
+                    properties -> new StairBlock(
+                            baseBlock.get().defaultBlockState(),
+                            properties.strength(4f)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.STONE)
+                    )
+            );
+            TERRACOTTA_BRICK_STAIRS.put(color, stairs);
+            // Slabs
+            DeferredBlock<SlabBlock> slab = registerBlock(
+                    color.getName() + "_terracotta_brick_slab",
+                    properties -> new SlabBlock(
+                            properties.strength(4f)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.STONE)
+                    )
+            );
+            TERRACOTTA_BRICK_SLABS.put(color, slab);
+        }
+    }
 
 
 
 
 
+
+
+
+
+    /* OTHER REGISTERS */
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function) {
         DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, function);
         registerBlockItem(name, toReturn);

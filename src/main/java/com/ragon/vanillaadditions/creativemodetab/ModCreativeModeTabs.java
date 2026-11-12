@@ -5,9 +5,7 @@ import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
@@ -46,13 +44,43 @@ public class ModCreativeModeTabs {
                             .title(Component.translatable("creativetab.vanillaadditions.vanilla_additions_items"))
                             .displayItems((itemDisplayParameters, output) -> {
 
+                                /* ======================================================= */
+                                /* ======================================================= */
                                 /* ITEMS */
+                                /* ======================================================= */
+                                /* ======================================================= */
                                 output.accept(ModItems.FRIED_EGG);
 
+
+
+                                /* ======================================================= */
+                                /* ======================================================= */
                                 /* BLOCKS */
+                                /* ======================================================= */
+                                /* ======================================================= */
+
+                                /* VANILLA TERRACOTTA - STAIRS AND SLABS */
+                                output.accept(ModBlocks.TERRACOTTA_STAIRS);
+                                output.accept(ModBlocks.TERRACOTTA_SLAB);
                                 for (DyeColor color : COLOR_ORDER) {
-                                    output.accept(ModBlocks.TERRACOTTA_BRICKS.get(color));
+                                    output.accept(ModBlocks.VANILLA_TERRACOTTA_STAIRS.get(color));
+                                    output.accept(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color));
                                 }
+
+                                /* TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
+                                //output.accept(ModBlocks.TERRACOTTA_BRICK_STAIRS);
+                                //output.accept(ModBlocks.TERRACOTTA_BRICK_SLAB);
+                                for (DyeColor color : COLOR_ORDER) {
+                                    // Full block
+                                    output.accept(ModBlocks.TERRACOTTA_BRICKS.get(color));
+                                    // Stairs
+                                    output.accept(ModBlocks.TERRACOTTA_BRICK_STAIRS.get(color));
+                                    // Slab
+                                    output.accept(ModBlocks.TERRACOTTA_BRICK_SLABS.get(color));
+                                }
+
+
+
 
                             }).build());
 
