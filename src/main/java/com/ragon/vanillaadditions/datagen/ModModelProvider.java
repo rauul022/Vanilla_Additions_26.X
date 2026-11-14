@@ -25,6 +25,7 @@ public class ModModelProvider extends ModelProvider {
         /* ======================================================= */
         /* ======================================================= */
         itemModels.generateFlatItem(ModItems.FRIED_EGG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.TOMATO.get(), ModelTemplates.FLAT_ITEM);
 
         /* ======================================================= */
         /* ======================================================= */

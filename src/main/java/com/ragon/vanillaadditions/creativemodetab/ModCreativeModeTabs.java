@@ -50,6 +50,7 @@ public class ModCreativeModeTabs {
                                 /* ======================================================= */
                                 /* ======================================================= */
                                 output.accept(ModItems.FRIED_EGG);
+                                output.accept(ModItems.TOMATO);
 
 
 
