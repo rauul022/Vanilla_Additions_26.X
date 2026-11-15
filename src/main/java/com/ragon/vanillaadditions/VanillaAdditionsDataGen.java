@@ -1,5 +1,6 @@
 package com.ragon.vanillaadditions;
 
+import com.ragon.vanillaadditions.datagen.ModBlockTagsProvider;
 import com.ragon.vanillaadditions.datagen.ModModelProvider;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -14,8 +15,10 @@ public class VanillaAdditionsDataGen {
     public static void gatherClientData(GatherDataEvent.Client event) {
         DataGenerator generator = event.getGenerator();
         PackOutput packOutput = generator.getPackOutput();
+        var lookupProvider = event.getLookupProvider();
 
         generator.addProvider(true, new ModModelProvider(packOutput));
+        generator.addProvider(true, new ModBlockTagsProvider(packOutput, lookupProvider));
 
     }
 }

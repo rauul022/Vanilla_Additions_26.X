@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.block;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.item.ModItems;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
@@ -17,6 +18,24 @@ import java.util.function.Function;
 public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(VanillaAdditions.MOD_ID);
+
+
+    /* ======================================================= */
+    /* LEAD ORE */
+    /* ======================================================= */
+    public static final DeferredBlock<Block> LEAD_ORE = registerBlock("lead_ore",
+            properties -> new DropExperienceBlock(UniformInt.of(3,5), properties.strength(5f)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> DEEPSLATE_LEAD_ORE = registerBlock("deepslate_lead_ore",
+            properties -> new DropExperienceBlock(UniformInt.of(3,5), properties.strength(5f)
+                    .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+    public static final DeferredBlock<Block> RAW_LEAD_BLOCK = registerBlock("raw_lead_block",
+            properties -> new Block(properties.strength(4f)
+                    .requiresCorrectToolForDrops().sound(SoundType.IRON)));
+
+
+
+
 
     /* ======================================================= */
     /* VANILLA TERRACOTTA - STAIRS AND SLABS */

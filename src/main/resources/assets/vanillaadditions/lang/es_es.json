@@ -3,6 +3,10 @@
   "item.vanillaadditions.tomato": "Tomate",
 
 
+  "block.vanillaadditions.lead_ore": "Mena de plomo",
+  "block.vanillaadditions.deepslate_lead_ore": "Mena de plomo de pizarra profunda",
+  "block.vanillaadditions.raw_lead_block": "Bloque de plomo en bruto",
+
   "block.vanillaadditions.terracotta_stairs": "Escaleras de terracota",
   "block.vanillaadditions.terracotta_slab": "Losa de terracota",
   "block.vanillaadditions.white_terracotta_stairs": "Escaleras de terracota blanca",

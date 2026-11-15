@@ -59,6 +59,9 @@ public class ModCreativeModeTabs {
                                 /* BLOCKS */
                                 /* ======================================================= */
                                 /* ======================================================= */
+                                output.accept(ModBlocks.LEAD_ORE);
+                                output.accept(ModBlocks.DEEPSLATE_LEAD_ORE);
+                                output.accept(ModBlocks.RAW_LEAD_BLOCK);
 
                                 /* VANILLA TERRACOTTA - STAIRS AND SLABS */
                                 output.accept(ModBlocks.TERRACOTTA_STAIRS);

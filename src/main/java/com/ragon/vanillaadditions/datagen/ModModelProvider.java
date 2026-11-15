@@ -32,6 +32,14 @@ public class ModModelProvider extends ModelProvider {
         /* BLOCKS */
         /* ======================================================= */
         /* ======================================================= */
+        blockModels.createTrivialCube(ModBlocks.LEAD_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_LEAD_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.RAW_LEAD_BLOCK.get());
+
+
+
+
+
         ModBlocks.TERRACOTTA_BRICKS.values().forEach(
                 block -> blockModels.createTrivialCube(block.get())
         );
