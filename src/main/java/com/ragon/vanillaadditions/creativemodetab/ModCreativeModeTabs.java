@@ -53,6 +53,7 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.TOMATO);
 
                                 output.accept(ModItems.RAW_LEAD);
+                                output.accept(ModItems.LEAD_INGOT);
 
 
 
