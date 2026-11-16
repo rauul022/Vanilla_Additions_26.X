@@ -1,11 +1,22 @@
 package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import java.util.Set;
 
@@ -16,10 +27,72 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+        /* ======================================================= */
+        /* LEAD ORE */
+        /* ======================================================= */
+        dropSelf(ModBlocks.RAW_LEAD_BLOCK.get());
+        add(ModBlocks.LEAD_ORE.get(),
+                createMultipleOreDrops(ModBlocks.LEAD_ORE.get(), ModItems.RAW_LEAD.get(), 2, 4));
+        add(ModBlocks.DEEPSLATE_LEAD_ORE.get(),
+                createMultipleOreDrops(ModBlocks.DEEPSLATE_LEAD_ORE.get(), ModItems.RAW_LEAD.get(), 3, 7));
+
+
+
+        /* ======================================================= */
+        /* VANILLA TERRACOTTA - STAIRS AND SLABS */
+        /* ======================================================= */
+        /* NORMAL VANILLA TERRACOTTA */
+        // Stairs
+        dropSelf(ModBlocks.TERRACOTTA_STAIRS.get());
+        // Slab
+        add(ModBlocks.TERRACOTTA_SLAB.get(),createSlabItemTable(ModBlocks.TERRACOTTA_SLAB.get()));
+        /* COLOURED VANILLA TERRACOTTA */
+        for (DyeColor color : DyeColor.values()) {
+            // Stairs
+            dropSelf(ModBlocks.VANILLA_TERRACOTTA_STAIRS.get(color).get());
+            // Slabs
+            add(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get(),
+                    createSlabItemTable(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get()));
+        }
+
+        /* ======================================================= */
+        /* TERRACOTTA BRICKS */
+        /* ======================================================= */
+        /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
+        /*
+        // Full block
+        dropSelf(ModBlocks.TERRACOTTA_BRICKS_NORMAL.get());
+        // Stairs
+        dropSelf(ModBlocks.TERRACOTTA_BRICK_STAIRS_NORMAL.get());
+        // Slab
+        add(ModBlocks.TERRACOTTA_BRICK_SLAB_NORMAL.get(),
+                createSlabItemTable(ModBlocks.TERRACOTTA_BRICK_SLAB_NORMAL.get()));
+        */
+
+        /* COLOURED TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
+        for (DyeColor color : DyeColor.values()) {
+            // Full block
+            dropSelf(ModBlocks.TERRACOTTA_BRICKS.get(color).get());
+            // Stairs
+            dropSelf(ModBlocks.TERRACOTTA_BRICK_STAIRS.get(color).get());
+            // Slabs
+            add(ModBlocks.TERRACOTTA_BRICK_SLABS.get(color).get(),
+                    createSlabItemTable(ModBlocks.TERRACOTTA_BRICK_SLABS.get(color).get()));
+        }
 
 
     }
 
+
+
+
+    protected LootTable.Builder createMultipleOreDrops(Block block, Item item, float minDrops, float maxDrops) {
+        HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+        return this.createSilkTouchDispatchTable(block, this.applyExplosionDecay(block,
+                LootItem.lootTableItem(item)
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(minDrops, maxDrops)))
+                        .apply(ApplyBonusCount.addOreBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))));
+    }
 
     @Override
     protected Iterable<Block> getKnownBlocks(){

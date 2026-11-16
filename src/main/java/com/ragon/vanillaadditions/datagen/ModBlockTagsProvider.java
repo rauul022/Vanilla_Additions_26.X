@@ -5,6 +5,7 @@ import com.ragon.vanillaadditions.block.ModBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.DyeColor;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
 import java.util.concurrent.CompletableFuture;
@@ -17,7 +18,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-       tag(BlockTags.MINEABLE_WITH_PICKAXE)
+        /* ======================================================= */
+        /* LEAD ORE */
+        /* ======================================================= */
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
                .add(ModBlocks.LEAD_ORE.get())
                .add(ModBlocks.DEEPSLATE_LEAD_ORE.get())
                .add(ModBlocks.RAW_LEAD_BLOCK.get());
@@ -26,6 +30,41 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                .add(ModBlocks.LEAD_ORE.get())
                .add(ModBlocks.DEEPSLATE_LEAD_ORE.get())
                .add(ModBlocks.RAW_LEAD_BLOCK.get());
+
+
+
+        /* ======================================================= */
+        /* VANILLA TERRACOTTA - STAIRS AND SLABS */
+        /* ======================================================= */
+        // Normal terracotta - stairs and slabs
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.TERRACOTTA_STAIRS.get())
+                .add(ModBlocks.TERRACOTTA_SLAB.get());
+        // Coloured vanilla terracotta - stairs and slabs
+        for (DyeColor color : DyeColor.values()) {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                    .add(ModBlocks.VANILLA_TERRACOTTA_STAIRS.get(color).get())
+                    .add(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get());
+        }
+        /* ======================================================= */
+        /* TERRACOTTA BRICKS */
+        /* ======================================================= */
+        /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
+        /*
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.TERRACOTTA_BRICKS_NORMAL.get())
+                .add(ModBlocks.TERRACOTTA_BRICK_STAIRS_NORMAL.get())
+                .add(ModBlocks.TERRACOTTA_BRICK_SLAB_NORMAL.get());
+        */
+        /* COLOURED TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
+        for (DyeColor color : DyeColor.values()) {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                    .add(ModBlocks.TERRACOTTA_BRICKS.get(color).get())
+                    .add(ModBlocks.TERRACOTTA_BRICK_STAIRS.get(color).get())
+                    .add(ModBlocks.TERRACOTTA_BRICK_SLABS.get(color).get());
+        }
+
+
 
 
 
