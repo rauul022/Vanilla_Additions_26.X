@@ -76,15 +76,16 @@ public class ModCreativeModeTabs {
                                 }
 
                                 /* TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
-                                //output.accept(ModBlocks.TERRACOTTA_BRICK_STAIRS);
-                                //output.accept(ModBlocks.TERRACOTTA_BRICK_SLAB);
+                                output.accept(ModBlocks.TERRACOTTA_BRICKS);
+                                output.accept(ModBlocks.TERRACOTTA_BRICK_STAIRS);
+                                output.accept(ModBlocks.TERRACOTTA_BRICK_SLAB);
                                 for (DyeColor color : COLOR_ORDER) {
                                     // Full block
-                                    output.accept(ModBlocks.TERRACOTTA_BRICKS.get(color));
+                                    output.accept(ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color));
                                     // Stairs
-                                    output.accept(ModBlocks.TERRACOTTA_BRICK_STAIRS.get(color));
+                                    output.accept(ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color));
                                     // Slab
-                                    output.accept(ModBlocks.TERRACOTTA_BRICK_SLABS.get(color));
+                                    output.accept(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color));
                                 }
 
 

@@ -45,7 +45,7 @@
   "block.vanillaadditions.pink_terracotta_stairs": "Escaleras de terracota rosa",
   "block.vanillaadditions.pink_terracotta_slab": "Losa de terracota rosa",
 
-
+  "block.vanillaadditions.terracotta_bricks": "Ladrillos de terracota",
   "block.vanillaadditions.white_terracotta_bricks": "Ladrillos de terracota blanca",
   "block.vanillaadditions.light_gray_terracotta_bricks": "Ladrillos de terracota gris claro",
   "block.vanillaadditions.gray_terracotta_bricks": "Ladrillos de terracota gris",
@@ -63,6 +63,8 @@
   "block.vanillaadditions.magenta_terracotta_bricks": "Ladrillos de terracota magenta",
   "block.vanillaadditions.pink_terracotta_bricks": "Ladrillos de terracota rosa",
 
+  "block.vanillaadditions.terracotta_brick_stairs": "Escaleras de ladrillos de terracota",
+  "block.vanillaadditions.terracotta_brick_slabs": "Losa de ladrillos de terracota",
   "block.vanillaadditions.white_terracotta_brick_stairs": "Escaleras de ladrillos de terracota blanca",
   "block.vanillaadditions.white_terracotta_brick_slab": "Losa de ladrillos de terracota blanca",
   "block.vanillaadditions.light_gray_terracotta_brick_stairs": "Escaleras de ladrillos de terracota gris claro",

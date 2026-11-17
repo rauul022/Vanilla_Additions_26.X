@@ -89,32 +89,30 @@ public class ModRecipeProvider extends RecipeProvider {
         /* TERRACOTTA BRICKS */
         /* ======================================================= */
         /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
-        /*
         // Full block: 4 terracotta -> 4 bricks
-        createBricksRecipe(Blocks.TERRACOTTA,ModBlocks.TERRACOTTA_BRICKS_NORMAL.get());
+        createBricksRecipe(Blocks.TERRACOTTA,ModBlocks.TERRACOTTA_BRICKS.get());
         // Stairs
-        createStairsRecipe(ModBlocks.TERRACOTTA_BRICKS_NORMAL.get(),ModBlocks.TERRACOTTA_BRICK_STAIRS_NORMAL.get());
+        createStairsRecipe(ModBlocks.TERRACOTTA_BRICKS.get(),ModBlocks.TERRACOTTA_BRICK_STAIRS.get());
         // Slabs
-        createSlabsRecipe(ModBlocks.TERRACOTTA_BRICKS_NORMAL.get(),ModBlocks.TERRACOTTA_BRICK_SLAB_NORMAL.get());
-        */
+        createSlabsRecipe(ModBlocks.TERRACOTTA_BRICKS.get(),ModBlocks.TERRACOTTA_BRICK_SLAB.get());
 
         /* COLOURED TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
         for (DyeColor color : DyeColor.values()) {
             // Vanilla terracotta of the corresponding color
             Block baseBlock = ModBlocks.getVanillaTerracotta(color);
             // Registered terracotta bricks block
-            Block bricks = ModBlocks.TERRACOTTA_BRICKS.get(color).get();
+            Block bricks = ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get();
             // Full block: 4 coloured terracotta -> 4 bricks
             createBricksRecipe(baseBlock,bricks);
             // Stairs: 6 bricks -> 4 stairs
-            createStairsRecipe(bricks,ModBlocks.TERRACOTTA_BRICK_STAIRS.get(color).get());
+            createStairsRecipe(bricks,ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color).get());
             // Slabs: 3 bricks -> 6 slabs
-            createSlabsRecipe(bricks,ModBlocks.TERRACOTTA_BRICK_SLABS.get(color).get());
+            createSlabsRecipe(bricks,ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get());
         }
 
 
         /* ======================================================= */
-        /* STONECUTTER RECIPES */
+        /* STONE CUTTER RECIPES */
         /* ======================================================= */
 
 
@@ -156,51 +154,25 @@ public class ModRecipeProvider extends RecipeProvider {
         /* TERRACOTTA BRICKS */
         /* ======================================================= */
         /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
-        /*
         // Bricks: 1 terracotta -> 1 terracotta bricks
-        createStonecuttingRecipe(
-                Blocks.TERRACOTTA,
-                ModBlocks.TERRACOTTA_BRICKS_NORMAL.get(),
-                1
-        );
+        createStonecuttingRecipe(Blocks.TERRACOTTA,ModBlocks.TERRACOTTA_BRICKS.get(),1);
         // Stairs
-        createStonecuttingRecipe(
-                ModBlocks.TERRACOTTA_BRICKS_NORMAL.get(),
-                ModBlocks.TERRACOTTA_BRICK_STAIRS_NORMAL.get(),
-                1
-        );
+        createStonecuttingRecipe(ModBlocks.TERRACOTTA_BRICKS.get(),ModBlocks.TERRACOTTA_BRICK_STAIRS.get(),1);
         // Slabs
-        createStonecuttingRecipe(
-                ModBlocks.TERRACOTTA_BRICKS_NORMAL.get(),
-                ModBlocks.TERRACOTTA_BRICK_SLAB_NORMAL.get(),
-                2
-        );
-        */
+        createStonecuttingRecipe(ModBlocks.TERRACOTTA_BRICKS.get(),ModBlocks.TERRACOTTA_BRICK_SLAB.get(),2);
 
         /* COLOURED TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
         for (DyeColor color : DyeColor.values()) {
             // Vanilla terracotta
             Block baseBlock = ModBlocks.getVanillaTerracotta(color);
             // Terracotta bricks
-            Block bricks = ModBlocks.TERRACOTTA_BRICKS.get(color).get();
+            Block bricks = ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get();
             // Bricks: 1 terracotta -> 1 brick block
-            createStonecuttingRecipe(
-                    baseBlock,
-                    bricks,
-                    1
-            );
+            createStonecuttingRecipe(baseBlock,bricks,1);
             // Stairs: 1 brick block -> 1 stair
-            createStonecuttingRecipe(
-                    bricks,
-                    ModBlocks.TERRACOTTA_BRICK_STAIRS.get(color).get(),
-                    1
-            );
+            createStonecuttingRecipe(bricks,ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color).get(),1);
             // Slabs: 1 brick block -> 2 slabs
-            createStonecuttingRecipe(
-                    bricks,
-                    ModBlocks.TERRACOTTA_BRICK_SLABS.get(color).get(),
-                    2
-            );
+            createStonecuttingRecipe(bricks,ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get(),2);
         }
 
 

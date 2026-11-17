@@ -124,34 +124,32 @@ public class ModBlocks {
 
     /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
 
-    //public static final DeferredBlock<Block> RED_TERRACOTTA_BRICKS = registerBlock("red_terracotta_bricks",
-    //        properties -> new Block(properties.strength(4f)
-    //                .requiresCorrectToolForDrops().sound(SoundType.STONE)));
-
-    //public static final DeferredBlock<StairBlock>
-    //        RED_TERRACOTTA_BRICK_STAIRS = registerBlock(
-    //        "red_terracotta_brick_stairs",
-    //        properties -> new StairBlock(
-    //                TERRACOTTA_BRICKS.get(DyeColor.RED).get().defaultBlockState(),
-    //                properties.strength(4f)
-    //                        .requiresCorrectToolForDrops()
-    //                        .sound(SoundType.STONE)
-    //        )
-    //);
-
-    //public static final DeferredBlock<SlabBlock>
-    //        RED_TERRACOTTA_BRICK_SLAB = registerBlock(
-    //        "red_terracotta_brick_slab",
-    //        properties -> new SlabBlock(
-    //                properties.strength(4f)
-    //                        .requiresCorrectToolForDrops()
-    //                        .sound(SoundType.STONE)
-    //        )
-    //);
+    public static final DeferredBlock<Block> TERRACOTTA_BRICKS = registerBlock("terracotta_bricks",
+            properties -> new Block(properties.strength(4f)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<StairBlock>
+            TERRACOTTA_BRICK_STAIRS = registerBlock(
+            "terracotta_brick_stairs",
+            properties -> new StairBlock(
+                    TERRACOTTA_BRICKS.get().defaultBlockState(),
+                    properties.strength(4f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.STONE)
+            )
+    );
+    public static final DeferredBlock<SlabBlock>
+            TERRACOTTA_BRICK_SLAB = registerBlock(
+            "terracotta_brick_slab",
+            properties -> new SlabBlock(
+                    properties.strength(4f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.STONE)
+            )
+    );
 
     /* COLOURED TERRACOTTA BRICKS - BLOCKS */
     public static final Map<DyeColor, DeferredBlock<Block>>
-            TERRACOTTA_BRICKS = new EnumMap<>(DyeColor.class);
+            COLOURED_TERRACOTTA_BRICKS = new EnumMap<>(DyeColor.class);
     static {
         for (DyeColor color : DyeColor.values()) {
             String name = color.getName() + "_terracotta_bricks";
@@ -162,19 +160,19 @@ public class ModBlocks {
                             .requiresCorrectToolForDrops()
                             .sound(SoundType.STONE))
             );
-            TERRACOTTA_BRICKS.put(color, block);
+            COLOURED_TERRACOTTA_BRICKS.put(color, block);
         }
     }
 
     /* COLOURED TERRACOTTA BRICKS - STAIRS AND SLABS */
     public static final Map<DyeColor, DeferredBlock<StairBlock>>
-            TERRACOTTA_BRICK_STAIRS = new EnumMap<>(DyeColor.class);
+            COLOURED_TERRACOTTA_BRICK_STAIRS = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, DeferredBlock<SlabBlock>>
-            TERRACOTTA_BRICK_SLABS = new EnumMap<>(DyeColor.class);
+            COLOURED_TERRACOTTA_BRICK_SLABS = new EnumMap<>(DyeColor.class);
     static {
         for (DyeColor color : DyeColor.values()) {
             // Base block
-            DeferredBlock<Block> baseBlock = TERRACOTTA_BRICKS.get(color);
+            DeferredBlock<Block> baseBlock = COLOURED_TERRACOTTA_BRICKS.get(color);
             // Stairs
             DeferredBlock<StairBlock> stairs = registerBlock(
                     color.getName() + "_terracotta_brick_stairs",
@@ -185,7 +183,7 @@ public class ModBlocks {
                                     .sound(SoundType.STONE)
                     )
             );
-            TERRACOTTA_BRICK_STAIRS.put(color, stairs);
+            COLOURED_TERRACOTTA_BRICK_STAIRS.put(color, stairs);
             // Slabs
             DeferredBlock<SlabBlock> slab = registerBlock(
                     color.getName() + "_terracotta_brick_slab",
@@ -195,7 +193,7 @@ public class ModBlocks {
                                     .sound(SoundType.STONE)
                     )
             );
-            TERRACOTTA_BRICK_SLABS.put(color, slab);
+            COLOURED_TERRACOTTA_BRICK_SLABS.put(color, slab);
         }
     }
 

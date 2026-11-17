@@ -50,18 +50,16 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         /* TERRACOTTA BRICKS */
         /* ======================================================= */
         /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
-        /*
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(ModBlocks.TERRACOTTA_BRICKS_NORMAL.get())
-                .add(ModBlocks.TERRACOTTA_BRICK_STAIRS_NORMAL.get())
-                .add(ModBlocks.TERRACOTTA_BRICK_SLAB_NORMAL.get());
-        */
+                .add(ModBlocks.TERRACOTTA_BRICKS.get())
+                .add(ModBlocks.TERRACOTTA_BRICK_STAIRS.get())
+                .add(ModBlocks.TERRACOTTA_BRICK_SLAB.get());
         /* COLOURED TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
         for (DyeColor color : DyeColor.values()) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                    .add(ModBlocks.TERRACOTTA_BRICKS.get(color).get())
-                    .add(ModBlocks.TERRACOTTA_BRICK_STAIRS.get(color).get())
-                    .add(ModBlocks.TERRACOTTA_BRICK_SLABS.get(color).get());
+                    .add(ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get())
+                    .add(ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color).get())
+                    .add(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get());
         }
 
 

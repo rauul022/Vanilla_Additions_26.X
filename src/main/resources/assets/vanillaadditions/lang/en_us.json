@@ -8,7 +8,7 @@
 
   "block.vanillaadditions.lead_ore": "Lead Ore",
   "block.vanillaadditions.deepslate_lead_ore": "Deepslate Lead Ore",
-  "block.vanillaadditions.raw_lead_block": "Block Of Raw Lead",
+  "block.vanillaadditions.raw_lead_block": "Block of Raw Lead",
 
   "block.vanillaadditions.terracotta_stairs": "Terracotta Stairs",
   "block.vanillaadditions.terracotta_slab": "Terracotta Slab",
@@ -45,7 +45,7 @@
   "block.vanillaadditions.pink_terracotta_stairs": "Pink Terracotta Stairs",
   "block.vanillaadditions.pink_terracotta_slab": "Pink Terracotta Slab",
 
-
+  "block.vanillaadditions.terracotta_bricks": "Terracotta Bricks",
   "block.vanillaadditions.white_terracotta_bricks": "White Terracotta Bricks",
   "block.vanillaadditions.light_gray_terracotta_bricks": "Light Gray Terracotta Bricks",
   "block.vanillaadditions.gray_terracotta_bricks": "Gray Terracotta Bricks",
@@ -63,6 +63,8 @@
   "block.vanillaadditions.magenta_terracotta_bricks": "Magenta Terracotta Bricks",
   "block.vanillaadditions.pink_terracotta_bricks": "Pink Terracotta Bricks",
 
+  "block.vanillaadditions.terracotta_brick_stairs": "Terracotta Brick Stairs",
+  "block.vanillaadditions.terracotta_brick_slabs": "Terracotta Brick Slab",
   "block.vanillaadditions.white_terracotta_brick_stairs": "White Terracotta Brick Stairs",
   "block.vanillaadditions.white_terracotta_brick_slab": "White Terracotta Brick Slab",
   "block.vanillaadditions.light_gray_terracotta_brick_stairs": "Light Gray Terracotta Brick Stairs",

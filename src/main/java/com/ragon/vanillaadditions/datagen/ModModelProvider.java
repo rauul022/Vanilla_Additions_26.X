@@ -46,7 +46,7 @@ public class ModModelProvider extends ModelProvider {
 
 
 
-        ModBlocks.TERRACOTTA_BRICKS.values().forEach(
+        ModBlocks.COLOURED_TERRACOTTA_BRICKS.values().forEach(
                 block -> blockModels.createTrivialCube(block.get())
         );
 
@@ -57,7 +57,6 @@ public class ModModelProvider extends ModelProvider {
         blockModels.familyWithExistingFullBlock(Blocks.TERRACOTTA)
                 .stairs(ModBlocks.TERRACOTTA_STAIRS.get())
                 .slab(ModBlocks.TERRACOTTA_SLAB.get());
-
         /* COLOURED VANILLA TERRACOTTA STAIRS AND SLABS */
         for (DyeColor color : DyeColor.values()) {
             Block baseBlock = ModBlocks.getVanillaTerracotta(color);
@@ -66,17 +65,22 @@ public class ModModelProvider extends ModelProvider {
                     .slab(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get());
         }
 
-
-
         /* ======================================================= */
-        /* TERRACOTTA BRICKS STAIRS AND SLABS */
+        /* TERRACOTTA BRICKS BLOCK, STAIRS AND SLABS */
         /* ======================================================= */
+        /* NORMAL TERRACOTTA BRICKS */
+        blockModels.createTrivialCube(ModBlocks.TERRACOTTA_BRICKS.get());
+        blockModels.familyWithExistingFullBlock(ModBlocks.TERRACOTTA_BRICKS.get())
+                .stairs(ModBlocks.TERRACOTTA_BRICK_STAIRS.get())
+                .slab(ModBlocks.TERRACOTTA_BRICK_SLAB.get());
+
+        /* COLOURED TERRACOTTA BRICKS BLOCK, STAIRS AND SLABS */
         for (DyeColor color : DyeColor.values()) {
             blockModels.familyWithExistingFullBlock(
-                            ModBlocks.TERRACOTTA_BRICKS.get(color).get()
+                            ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get()
                     )
-                    .stairs(ModBlocks.TERRACOTTA_BRICK_STAIRS.get(color).get())
-                    .slab(ModBlocks.TERRACOTTA_BRICK_SLABS.get(color).get());
+                    .stairs(ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color).get())
+                    .slab(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get());
         }
 
 

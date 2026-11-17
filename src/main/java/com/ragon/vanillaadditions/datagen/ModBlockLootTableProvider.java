@@ -59,25 +59,22 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         /* TERRACOTTA BRICKS */
         /* ======================================================= */
         /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
-        /*
         // Full block
-        dropSelf(ModBlocks.TERRACOTTA_BRICKS_NORMAL.get());
+        dropSelf(ModBlocks.TERRACOTTA_BRICKS.get());
         // Stairs
-        dropSelf(ModBlocks.TERRACOTTA_BRICK_STAIRS_NORMAL.get());
+        dropSelf(ModBlocks.TERRACOTTA_BRICK_STAIRS.get());
         // Slab
-        add(ModBlocks.TERRACOTTA_BRICK_SLAB_NORMAL.get(),
-                createSlabItemTable(ModBlocks.TERRACOTTA_BRICK_SLAB_NORMAL.get()));
-        */
-
+        add(ModBlocks.TERRACOTTA_BRICK_SLAB.get(),
+                createSlabItemTable(ModBlocks.TERRACOTTA_BRICK_SLAB.get()));
         /* COLOURED TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
         for (DyeColor color : DyeColor.values()) {
             // Full block
-            dropSelf(ModBlocks.TERRACOTTA_BRICKS.get(color).get());
+            dropSelf(ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get());
             // Stairs
-            dropSelf(ModBlocks.TERRACOTTA_BRICK_STAIRS.get(color).get());
+            dropSelf(ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color).get());
             // Slabs
-            add(ModBlocks.TERRACOTTA_BRICK_SLABS.get(color).get(),
-                    createSlabItemTable(ModBlocks.TERRACOTTA_BRICK_SLABS.get(color).get()));
+            add(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get(),
+                    createSlabItemTable(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get()));
         }
 
 
