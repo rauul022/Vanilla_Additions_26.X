@@ -1,0 +1,87 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "pedestal",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "vanillaadditions:block/pedestal",
+		"particle": "vanillaadditions:block/pedestal"
+	},
+	"elements": [
+		{
+			"from": [1, 14, 1],
+			"to": [15, 16, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [1, 14, 1]},
+			"faces": {
+				"north": {"uv": [8.25, 8.75, 11.75, 9.25], "texture": "#0"},
+				"east": {"uv": [8.25, 9.25, 11.75, 9.75], "texture": "#0"},
+				"south": {"uv": [9.75, 0, 13.25, 0.5], "texture": "#0"},
+				"west": {"uv": [9.75, 0.5, 13.25, 1], "texture": "#0"},
+				"up": {"uv": [0, 0, 3.5, 3.5], "texture": "#0"},
+				"down": {"uv": [0, 3.5, 3.5, 7], "texture": "#0"}
+			}
+		},
+		{
+			"from": [1, 0, 1],
+			"to": [15, 2, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [1, 0, 1]},
+			"faces": {
+				"north": {"uv": [9.75, 1, 13.25, 1.5], "texture": "#0"},
+				"east": {"uv": [9.75, 1.5, 13.25, 2], "texture": "#0"},
+				"south": {"uv": [9.75, 2, 13.25, 2.5], "texture": "#0"},
+				"west": {"uv": [9.75, 2.5, 13.25, 3], "texture": "#0"},
+				"up": {"uv": [3.5, 0, 7, 3.5], "texture": "#0"},
+				"down": {"uv": [3.5, 3.5, 7, 7], "texture": "#0"}
+			}
+		},
+		{
+			"from": [2.75, 2, 2.75],
+			"to": [13.25, 14, 13.25],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0.75, 3, 3.25]},
+			"faces": {
+				"north": {"uv": [0, 7, 2.75, 10], "texture": "#0"},
+				"east": {"uv": [7, 0, 9.75, 3], "texture": "#0"},
+				"south": {"uv": [2.75, 7, 5.5, 10], "texture": "#0"},
+				"west": {"uv": [7, 3, 9.75, 6], "texture": "#0"},
+				"up": {"uv": [5.5, 7, 8.25, 9.75], "texture": "#0"},
+				"down": {"uv": [8.25, 6, 11, 8.75], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"scale": [0.25, 0.25, 0.25]
+		},
+		"thirdperson_lefthand": {
+			"scale": [0.25, 0.25, 0.25]
+		},
+		"firstperson_righthand": {
+			"scale": [0.25, 0.25, 0.25]
+		},
+		"firstperson_lefthand": {
+			"scale": [0.25, 0.25, 0.25]
+		},
+		"ground": {
+			"scale": [0.25, 0.25, 0.25]
+		},
+		"gui": {
+			"rotation": [20, 45, 0],
+			"scale": [0.6, 0.6, 0.6]
+		},
+		"head": {
+			"translation": [0, 14.25, 0]
+		},
+		"fixed": {
+			"scale": [0.5, 0.5, 0.5]
+		}
+	},
+	"groups": [
+		{
+			"name": "main",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2]
+		}
+	]
+}

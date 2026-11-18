@@ -38,6 +38,12 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
 
 
+        // PEDESTAL
+        dropSelf(ModBlocks.PEDESTAL.get());
+
+
+
+
         /* ======================================================= */
         /* VANILLA TERRACOTTA - STAIRS AND SLABS */
         /* ======================================================= */

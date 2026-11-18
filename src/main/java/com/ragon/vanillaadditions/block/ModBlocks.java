@@ -1,6 +1,8 @@
 package com.ragon.vanillaadditions.block;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
+import com.ragon.vanillaadditions.block.custom.PedestalBlock;
+import com.ragon.vanillaadditions.block.custom.PizzaBlock;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
@@ -33,6 +35,24 @@ public class ModBlocks {
             properties -> new Block(properties.strength(4f)
                     .requiresCorrectToolForDrops().sound(SoundType.IRON)));
 
+
+
+    public static final DeferredBlock<Block> PEDESTAL = registerBlock("pedestal",
+            properties -> new PedestalBlock(properties.strength(2F).
+                    requiresCorrectToolForDrops().sound(SoundType.SOUL_SAND)));
+
+
+
+    public static final DeferredBlock<PizzaBlock> PIZZA =
+            BLOCKS.registerBlock(
+                    "pizza",
+                    PizzaBlock::new,
+                    properties -> properties
+                            .strength(0.5f)
+                            .noOcclusion()
+                            .noLootTable()
+                            .sound(SoundType.WOOL)
+            );
 
 
 

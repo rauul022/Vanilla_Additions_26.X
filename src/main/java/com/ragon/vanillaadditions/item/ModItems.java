@@ -1,7 +1,9 @@
 package com.ragon.vanillaadditions.item;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
+import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.food.ModFoods;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -18,6 +20,14 @@ public class ModItems {
 
     public static final DeferredItem<Item> RAW_LEAD = ITEMS.registerSimpleItem("raw_lead");
     public static final DeferredItem<Item> LEAD_INGOT = ITEMS.registerSimpleItem("lead_ingot");
+
+
+
+    public static final DeferredItem<BlockItem> PIZZA =
+            ITEMS.registerSimpleBlockItem(
+                    "pizza",
+                    ModBlocks.PIZZA
+            );
 
 
     public static void register(IEventBus eventBus) {

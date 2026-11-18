@@ -22,14 +22,16 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         /* LEAD ORE */
         /* ======================================================= */
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
-               .add(ModBlocks.LEAD_ORE.get())
-               .add(ModBlocks.DEEPSLATE_LEAD_ORE.get())
-               .add(ModBlocks.RAW_LEAD_BLOCK.get());
+                .add(ModBlocks.LEAD_ORE.get())
+                .add(ModBlocks.DEEPSLATE_LEAD_ORE.get())
+                .add(ModBlocks.RAW_LEAD_BLOCK.get())
+                .add(ModBlocks.PEDESTAL.get());
+
 
        tag(BlockTags.NEEDS_IRON_TOOL)
-               .add(ModBlocks.LEAD_ORE.get())
-               .add(ModBlocks.DEEPSLATE_LEAD_ORE.get())
-               .add(ModBlocks.RAW_LEAD_BLOCK.get());
+                .add(ModBlocks.LEAD_ORE.get())
+                .add(ModBlocks.DEEPSLATE_LEAD_ORE.get())
+                .add(ModBlocks.RAW_LEAD_BLOCK.get());
 
 
 

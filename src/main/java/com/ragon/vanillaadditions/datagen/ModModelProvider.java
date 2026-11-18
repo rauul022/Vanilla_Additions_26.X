@@ -2,12 +2,16 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.custom.PizzaBlock;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -41,6 +45,57 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.LEAD_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_LEAD_ORE.get());
         blockModels.createTrivialCube(ModBlocks.RAW_LEAD_BLOCK.get());
+
+
+
+        // PEDESTAL
+        blockModels.createNonTemplateModelBlock(ModBlocks.PEDESTAL.get());
+
+
+
+
+
+        // ========================================
+        // PIZZA - BLOCKSTATES + FACING
+        // ========================================
+        blockModels.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(ModBlocks.PIZZA.get())
+                        .with(
+                                PropertyDispatch.initial(PizzaBlock.BITES)
+                                        .select(0, BlockModelGenerators.plainVariant(
+                                                Identifier.fromNamespaceAndPath(
+                                                        VanillaAdditions.MOD_ID,
+                                                        "block/pizza_0"
+                                                )
+                                        ))
+                                        .select(1, BlockModelGenerators.plainVariant(
+                                                Identifier.fromNamespaceAndPath(
+                                                        VanillaAdditions.MOD_ID,
+                                                        "block/pizza_1"
+                                                )
+                                        ))
+                                        .select(2, BlockModelGenerators.plainVariant(
+                                                Identifier.fromNamespaceAndPath(
+                                                        VanillaAdditions.MOD_ID,
+                                                        "block/pizza_2"
+                                                )
+                                        ))
+                                        .select(3, BlockModelGenerators.plainVariant(
+                                                Identifier.fromNamespaceAndPath(
+                                                        VanillaAdditions.MOD_ID,
+                                                        "block/pizza_3"
+                                                )
+                                        ))
+                        )
+                        .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING)
+        );
+        // ========================================
+        // PIZZA - BLOCKITEM 2D
+        // ========================================
+        blockModels.registerSimpleFlatItemModel(
+                ModItems.PIZZA.get()
+        );
+
 
 
 

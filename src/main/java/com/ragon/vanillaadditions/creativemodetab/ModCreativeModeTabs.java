@@ -51,6 +51,7 @@ public class ModCreativeModeTabs {
                                 /* ======================================================= */
                                 output.accept(ModItems.FRIED_EGG);
                                 output.accept(ModItems.TOMATO);
+                                output.accept(ModBlocks.PIZZA);
 
                                 output.accept(ModItems.RAW_LEAD);
                                 output.accept(ModItems.LEAD_INGOT);
@@ -66,6 +67,10 @@ public class ModCreativeModeTabs {
                                 output.accept(ModBlocks.LEAD_ORE);
                                 output.accept(ModBlocks.DEEPSLATE_LEAD_ORE);
                                 output.accept(ModBlocks.RAW_LEAD_BLOCK);
+
+
+                                output.accept(ModBlocks.PEDESTAL);
+
 
                                 /* VANILLA TERRACOTTA - STAIRS AND SLABS */
                                 output.accept(ModBlocks.TERRACOTTA_STAIRS);
