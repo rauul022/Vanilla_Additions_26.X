@@ -79,14 +79,72 @@ public class ModBlocks {
 
 
     /* ======================================================= */
+    /* METAL FRAMED GLASS - NORMAL */
+    /* ======================================================= */
+    public static final DeferredBlock<TransparentBlock> METAL_FRAMED_GLASS =
+            registerBlock("metal_framed_glass",
+                    properties -> new TransparentBlock(
+                            properties
+                                    .strength(0.3f)
+                                    .sound(SoundType.GLASS)
+                                    .noOcclusion()
+                    )
+            );
+    public static final DeferredBlock<IronBarsBlock> METAL_FRAMED_GLASS_PANE =
+            registerBlock("metal_framed_glass_pane",
+                    properties -> new IronBarsBlock(
+                            properties
+                                    .strength(0.3f)
+                                    .sound(SoundType.GLASS)
+                                    .noOcclusion()
+                    )
+            );
+
+    /* ======================================================= */
+    /* METAL FRAMED GLASS - COLOURED */
+    /* ======================================================= */
+    public static final Map<DyeColor, DeferredBlock<TransparentBlock>>
+            COLOURED_METAL_FRAMED_GLASS = new EnumMap<>(DyeColor.class);
+
+    public static final Map<DyeColor, DeferredBlock<IronBarsBlock>>
+            COLOURED_METAL_FRAMED_GLASS_PANES = new EnumMap<>(DyeColor.class);
+    static {
+        for (DyeColor color : DyeColor.values()) {
+            String name = color.getSerializedName();
+            // Glass Block
+            COLOURED_METAL_FRAMED_GLASS.put(color,
+                    registerBlock(name + "_metal_framed_glass",
+                            properties -> new TransparentBlock(
+                                    properties
+                                            .strength(0.3f)
+                                            .sound(SoundType.GLASS)
+                                            .noOcclusion()
+                            )
+                    )
+            );
+            // Glass Pane
+            COLOURED_METAL_FRAMED_GLASS_PANES.put(color,
+                    registerBlock(name + "_metal_framed_glass_pane",
+                            properties -> new IronBarsBlock(
+                                    properties
+                                            .strength(0.3f)
+                                            .sound(SoundType.GLASS)
+                                            .noOcclusion()
+                            )
+                    )
+            );
+        }
+    }
+
+
+
+    /* ======================================================= */
     /* VANILLA TERRACOTTA - STAIRS AND SLABS */
     /* ======================================================= */
-
     /* GET VANILLA TERRACOTTA BY COLOR */
     public static Block getVanillaTerracotta(DyeColor color) {
         return Blocks.DYED_TERRACOTTA.pick(color);
     }
-
     /* VANILLA TERRACOTTA STAIRS AND SLABS */
     public static final DeferredBlock<StairBlock>
             TERRACOTTA_STAIRS = registerBlock(
@@ -107,7 +165,6 @@ public class ModBlocks {
                             .sound(SoundType.STONE)
             )
     );
-
     /* COLOURED VANILLA TERRACOTTA STAIRS AND SLABS */
     public static final Map<DyeColor, DeferredBlock<StairBlock>>
             VANILLA_TERRACOTTA_STAIRS = new EnumMap<>(DyeColor.class);
@@ -141,13 +198,10 @@ public class ModBlocks {
         }
     }
 
-
     /* ======================================================= */
     /* TERRACOTTA BRICKS */
     /* ======================================================= */
-
     /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
-
     public static final DeferredBlock<Block> TERRACOTTA_BRICKS = registerBlock("terracotta_bricks",
             properties -> new Block(properties.strength(4f)
                     .requiresCorrectToolForDrops().sound(SoundType.STONE)));
@@ -170,7 +224,6 @@ public class ModBlocks {
                             .sound(SoundType.STONE)
             )
     );
-
     /* COLOURED TERRACOTTA BRICKS - BLOCKS */
     public static final Map<DyeColor, DeferredBlock<Block>>
             COLOURED_TERRACOTTA_BRICKS = new EnumMap<>(DyeColor.class);
@@ -187,7 +240,6 @@ public class ModBlocks {
             COLOURED_TERRACOTTA_BRICKS.put(color, block);
         }
     }
-
     /* COLOURED TERRACOTTA BRICKS - STAIRS AND SLABS */
     public static final Map<DyeColor, DeferredBlock<StairBlock>>
             COLOURED_TERRACOTTA_BRICK_STAIRS = new EnumMap<>(DyeColor.class);
@@ -220,12 +272,6 @@ public class ModBlocks {
             COLOURED_TERRACOTTA_BRICK_SLABS.put(color, slab);
         }
     }
-
-
-
-
-
-
 
 
 

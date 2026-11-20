@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.DyeColor;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
 import java.util.concurrent.CompletableFuture;
@@ -38,6 +39,23 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
 
 
+
+        /* ======================================================= */
+        /* METAL FRAMED GLASS - BLOCK TAGS */
+        /* ======================================================= */
+        // Normal glass
+        tag(Tags.Blocks.GLASS_BLOCKS).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS.get()));
+        tag(Tags.Blocks.GLASS_BLOCKS_COLORLESS).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS.get()));
+        tag(Tags.Blocks.GLASS_PANES).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS_PANE.get()));
+        tag(Tags.Blocks.GLASS_PANES_COLORLESS).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS_PANE.get()));
+        // Coloured glass
+        for (DyeColor color : DyeColor.values()) {
+            tag(Tags.Blocks.GLASS_BLOCKS).add(ModBlocks.getRk(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get()));
+            tag(Tags.Blocks.GLASS_PANES).add(ModBlocks.getRk(ModBlocks.COLOURED_METAL_FRAMED_GLASS_PANES.get(color).get()));
+        }
+
+
+
         /* ======================================================= */
         /* VANILLA TERRACOTTA - STAIRS AND SLABS */
         /* ======================================================= */
@@ -66,10 +84,5 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                     .add(ModBlocks.getRk(ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color).get()))
                     .add(ModBlocks.getRk(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get()));
         }
-
-
-
-
-
     }
 }

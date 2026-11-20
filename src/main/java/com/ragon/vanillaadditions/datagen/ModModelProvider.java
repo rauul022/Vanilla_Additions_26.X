@@ -15,11 +15,112 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
         super(output, VanillaAdditions.MOD_ID);
     }
+
+
+    private static void createMetalFramedGlass(
+            BlockModelGenerators blockModels,
+            Block glass,
+            Block pane
+    ) {
+        // 1. Glass block - Cubo normal
+        blockModels.createTrivialCube(glass);
+        // 2. Texturas del panel
+        TextureMapping textures = new TextureMapping()
+                .put(
+                        TextureSlot.PANE,
+                        TextureMapping.getBlockTexture(glass)
+                )
+                .put(
+                        TextureSlot.EDGE,
+                        new Material(
+                                Identifier.fromNamespaceAndPath(
+                                        VanillaAdditions.MOD_ID,
+                                        "block/metal_framed_glass_pane_top"
+                                )
+                        )
+                );
+        // 3. Modelos del panel
+        Identifier post = ModelTemplates.STAINED_GLASS_PANE_POST
+                .create(pane, textures, blockModels.modelOutput);
+
+        Identifier side = ModelTemplates.STAINED_GLASS_PANE_SIDE
+                .create(pane, textures, blockModels.modelOutput);
+
+        Identifier sideAlt = ModelTemplates.STAINED_GLASS_PANE_SIDE_ALT
+                .create(pane, textures, blockModels.modelOutput);
+
+        Identifier noSide = ModelTemplates.STAINED_GLASS_PANE_NOSIDE
+                .create(pane, textures, blockModels.modelOutput);
+
+        Identifier noSideAlt = ModelTemplates.STAINED_GLASS_PANE_NOSIDE_ALT
+                .create(pane, textures, blockModels.modelOutput);
+        // 4. Blockstate - Conexiones del panel
+        blockModels.blockStateOutput.accept(
+                MultiPartGenerator.multiPart(pane)
+                        .with(BlockModelGenerators.plainVariant(post))
+
+                        .with(
+                                BlockModelGenerators.condition(BlockStateProperties.NORTH, true),
+                                BlockModelGenerators.plainVariant(side)
+                        )
+                        .with(
+                                BlockModelGenerators.condition(BlockStateProperties.EAST, true),
+                                BlockModelGenerators.plainVariant(side)
+                                        .with(BlockModelGenerators.Y_ROT_90)
+                        )
+                        .with(
+                                BlockModelGenerators.condition(BlockStateProperties.SOUTH, true),
+                                BlockModelGenerators.plainVariant(sideAlt)
+                        )
+                        .with(
+                                BlockModelGenerators.condition(BlockStateProperties.WEST, true),
+                                BlockModelGenerators.plainVariant(sideAlt)
+                                        .with(BlockModelGenerators.Y_ROT_90)
+                        )
+
+                        .with(
+                                BlockModelGenerators.condition(BlockStateProperties.NORTH, false),
+                                BlockModelGenerators.plainVariant(noSide)
+                        )
+                        .with(
+                                BlockModelGenerators.condition(BlockStateProperties.EAST, false),
+                                BlockModelGenerators.plainVariant(noSideAlt)
+                        )
+                        .with(
+                                BlockModelGenerators.condition(BlockStateProperties.SOUTH, false),
+                                BlockModelGenerators.plainVariant(noSideAlt)
+                                        .with(BlockModelGenerators.Y_ROT_90)
+                        )
+                        .with(
+                                BlockModelGenerators.condition(BlockStateProperties.WEST, false),
+                                BlockModelGenerators.plainVariant(noSide)
+                                        .with(BlockModelGenerators.Y_ROT_270)
+                        )
+        );
+        // 5. Modelo plano para el item del panel
+        Identifier paneItemModel = ModelTemplates.FLAT_ITEM.create(
+                ModelLocationUtils.getModelLocation(pane.asItem()),
+                TextureMapping.layer0(TextureMapping.getBlockTexture(glass)),
+                blockModels.modelOutput
+        );
+        blockModels.registerSimpleItemModel(pane, paneItemModel);
+    }
+
 
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
@@ -127,6 +228,22 @@ public class ModModelProvider extends ModelProvider {
 
 
 
+
+        /* ======================================================= */
+        /* METAL FRAMED GLASS - BLOCKS AND PANES */
+        /* ======================================================= */
+        // Normal
+        createMetalFramedGlass(blockModels,
+                ModBlocks.METAL_FRAMED_GLASS.get(),
+                ModBlocks.METAL_FRAMED_GLASS_PANE.get()
+        );
+        // Coloured
+        for (DyeColor color : DyeColor.values()) {
+            createMetalFramedGlass(blockModels,
+                    ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get(),
+                    ModBlocks.COLOURED_METAL_FRAMED_GLASS_PANES.get(color).get()
+            );
+        }
 
 
 

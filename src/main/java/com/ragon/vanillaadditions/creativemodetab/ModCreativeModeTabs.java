@@ -73,6 +73,31 @@ public class ModCreativeModeTabs {
                                 output.accept(ModBlocks.ALLOY_FURNACE);
 
 
+
+
+
+
+                                /* ======================================================= */
+                                /* METAL FRAMED GLASS */
+                                /* ======================================================= */
+                                // Normal metal framed glass
+                                output.accept(ModBlocks.METAL_FRAMED_GLASS.get());
+                                // Coloured metal framed glass
+                                for (DyeColor color : COLOR_ORDER) {
+                                    output.accept(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get());
+                                }
+                                // Normal metal framed glass pane
+                                output.accept(ModBlocks.METAL_FRAMED_GLASS_PANE.get());
+                                // Coloured metal framed glass panes
+                                for (DyeColor color : COLOR_ORDER) {
+                                    output.accept(ModBlocks.COLOURED_METAL_FRAMED_GLASS_PANES.get(color).get());
+                                }
+
+
+
+                                /* ======================================================= */
+                                /* TERRACOTTA & TERRACOTTA BRICKS */
+                                /* ======================================================= */
                                 /* VANILLA TERRACOTTA - STAIRS AND SLABS */
                                 output.accept(ModBlocks.TERRACOTTA_STAIRS);
                                 output.accept(ModBlocks.TERRACOTTA_SLAB);
@@ -80,7 +105,6 @@ public class ModCreativeModeTabs {
                                     output.accept(ModBlocks.VANILLA_TERRACOTTA_STAIRS.get(color));
                                     output.accept(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color));
                                 }
-
                                 /* TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
                                 output.accept(ModBlocks.TERRACOTTA_BRICKS);
                                 output.accept(ModBlocks.TERRACOTTA_BRICK_STAIRS);

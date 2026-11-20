@@ -47,6 +47,36 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
 
 
+
+
+        /* ======================================================= */
+        /* METAL FRAMED GLASS - SILK TOUCH */
+        /* ======================================================= */
+        // Normal glass block
+        add(ModBlocks.METAL_FRAMED_GLASS.get(),
+                createSilkTouchOnlyTable(
+                        ModBlocks.METAL_FRAMED_GLASS.get()
+                ));
+        // Normal glass pane
+        add(ModBlocks.METAL_FRAMED_GLASS_PANE.get(),
+                createSilkTouchOnlyTable(
+                        ModBlocks.METAL_FRAMED_GLASS_PANE.get()
+                ));
+        // Coloured glass blocks and panes
+        for (DyeColor color : DyeColor.values()) {
+
+            Block glass = ModBlocks.COLOURED_METAL_FRAMED_GLASS
+                    .get(color).get();
+
+            Block pane = ModBlocks.COLOURED_METAL_FRAMED_GLASS_PANES
+                    .get(color).get();
+
+            add(glass, createSilkTouchOnlyTable(glass));
+            add(pane, createSilkTouchOnlyTable(pane));
+        }
+
+
+
         /* ======================================================= */
         /* VANILLA TERRACOTTA - STAIRS AND SLABS */
         /* ======================================================= */
@@ -85,8 +115,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
             add(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get(),
                     createSlabItemTable(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get()));
         }
-
-
     }
 
 

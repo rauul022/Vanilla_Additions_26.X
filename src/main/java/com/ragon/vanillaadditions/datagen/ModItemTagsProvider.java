@@ -8,6 +8,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.DyeColor;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 
 import java.util.concurrent.CompletableFuture;
@@ -23,10 +24,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
 
 
+
         /* ======================================================= */
         /* SULFUR CUBE */
         /* ======================================================= */
-
         // Bloques que puede absorber el Sulfur Cube
         tag(ItemTags.create(
                 Identifier.withDefaultNamespace("sulfur_cube_swallowable")
@@ -35,7 +36,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.getRK(ModBlocks.LEAD_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.DEEPSLATE_LEAD_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.RAW_LEAD_BLOCK.get().asItem()));
-
         // Comportamiento normal (regular)
         tag(ItemTags.create(
                 Identifier.withDefaultNamespace("sulfur_cube_archetype/regular")
@@ -45,9 +45,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.getRK(ModBlocks.DEEPSLATE_LEAD_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.RAW_LEAD_BLOCK.get().asItem()));
 
-
-
-        // Terracotta bricks de los 16 colores
+        /* ======================================================= */
+        /* SULFUR CUBE - TERRACOTTA BRICKS */
+        /* ======================================================= */
         for (DyeColor color : DyeColor.values()) {
             // Permitir que el Sulfur Cube los absorba
             tag(ItemTags.create(
@@ -66,5 +66,20 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         }
 
 
+
+        // NO ES 100% NECESARIO!!
+        /* ======================================================= */
+        /* METAL FRAMED GLASS - ITEM TAGS */
+        /* ======================================================= */
+        // Normal glass
+        tag(Tags.Items.GLASS_BLOCKS).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS.get().asItem()));
+        tag(Tags.Items.GLASS_BLOCKS_COLORLESS).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS.get().asItem()));
+        tag(Tags.Items.GLASS_PANES).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS_PANE.get().asItem()));
+        tag(Tags.Items.GLASS_PANES_COLORLESS).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS_PANE.get().asItem()));
+        // Coloured glass
+        for (DyeColor color : DyeColor.values()) {
+            tag(Tags.Items.GLASS_BLOCKS).add(ModItems.getRK(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get().asItem()));
+            tag(Tags.Items.GLASS_PANES).add(ModItems.getRK(ModBlocks.COLOURED_METAL_FRAMED_GLASS_PANES.get(color).get().asItem()));
+        }
     }
 }
