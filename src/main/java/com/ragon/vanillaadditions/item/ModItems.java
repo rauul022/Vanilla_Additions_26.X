@@ -29,6 +29,16 @@ public class ModItems {
                     ModBlocks.PIZZA
             );
 
+    // ========================================
+    // ALLOY FURNACE ITEM
+    // ========================================
+    public static final DeferredItem<BlockItem> ALLOY_FURNACE =
+            ITEMS.registerSimpleBlockItem(
+                    "alloy_furnace",
+                    ModBlocks.ALLOY_FURNACE
+            );
+
+
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

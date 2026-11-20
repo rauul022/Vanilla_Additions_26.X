@@ -70,6 +70,7 @@ public class ModCreativeModeTabs {
 
 
                                 output.accept(ModBlocks.PEDESTAL);
+                                output.accept(ModBlocks.ALLOY_FURNACE);
 
 
                                 /* VANILLA TERRACOTTA - STAIRS AND SLABS */

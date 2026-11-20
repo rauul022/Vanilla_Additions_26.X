@@ -97,6 +97,35 @@ public class ModModelProvider extends ModelProvider {
         );
 
 
+        // ========================================
+        // ALLOY FURNACE - BLOCKSTATE CON FACING
+        // ========================================
+        blockModels.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(
+                        ModBlocks.ALLOY_FURNACE.get(),
+                        BlockModelGenerators.plainVariant(
+                                Identifier.fromNamespaceAndPath(
+                                        VanillaAdditions.MOD_ID,
+                                        "block/alloy_furnace"
+                                )
+                        )
+                ).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING)
+        );
+        // ========================================
+        // ALLOY FURNACE - BLOCKITEM 3D
+        // ========================================
+
+        blockModels.registerSimpleItemModel(
+                ModBlocks.ALLOY_FURNACE.get(),
+                Identifier.fromNamespaceAndPath(
+                        VanillaAdditions.MOD_ID,
+                        "block/alloy_furnace"
+                )
+        );
+
+
+
+
 
 
 

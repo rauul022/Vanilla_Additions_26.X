@@ -41,6 +41,9 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         // PEDESTAL
         dropSelf(ModBlocks.PEDESTAL.get());
 
+        // ALLOY FURNACE
+        dropSelf(ModBlocks.ALLOY_FURNACE.get());
+
 
 
 

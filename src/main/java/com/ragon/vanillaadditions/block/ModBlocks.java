@@ -1,6 +1,7 @@
 package com.ragon.vanillaadditions.block;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
+import com.ragon.vanillaadditions.block.custom.AlloyFurnaceBlock;
 import com.ragon.vanillaadditions.block.custom.PedestalBlock;
 import com.ragon.vanillaadditions.block.custom.PizzaBlock;
 import com.ragon.vanillaadditions.item.ModItems;
@@ -53,6 +54,24 @@ public class ModBlocks {
                             .noLootTable()
                             .sound(SoundType.WOOL)
             );
+
+
+    // ========================================
+    // ALLOY FURNACE
+    // ========================================
+
+    public static final DeferredBlock<AlloyFurnaceBlock> ALLOY_FURNACE =
+            BLOCKS.registerBlock(
+                    "alloy_furnace",
+                    AlloyFurnaceBlock::new,
+                    properties -> properties
+                            .strength(3.5f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.IRON)
+            );
+
+
+
 
 
 

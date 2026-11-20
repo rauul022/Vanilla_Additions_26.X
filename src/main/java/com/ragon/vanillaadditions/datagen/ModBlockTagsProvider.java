@@ -25,13 +25,16 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.LEAD_ORE.get())
                 .add(ModBlocks.DEEPSLATE_LEAD_ORE.get())
                 .add(ModBlocks.RAW_LEAD_BLOCK.get())
-                .add(ModBlocks.PEDESTAL.get());
+                .add(ModBlocks.PEDESTAL.get())
+                .add(ModBlocks.ALLOY_FURNACE.get());
+
 
 
        tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(ModBlocks.LEAD_ORE.get())
                 .add(ModBlocks.DEEPSLATE_LEAD_ORE.get())
-                .add(ModBlocks.RAW_LEAD_BLOCK.get());
+                .add(ModBlocks.RAW_LEAD_BLOCK.get())
+                .add(ModBlocks.ALLOY_FURNACE.get());
 
 
 
