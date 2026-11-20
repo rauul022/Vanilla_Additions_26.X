@@ -5,6 +5,8 @@ import com.ragon.vanillaadditions.block.custom.AlloyFurnaceBlock;
 import com.ragon.vanillaadditions.block.custom.PedestalBlock;
 import com.ragon.vanillaadditions.block.custom.PizzaBlock;
 import com.ragon.vanillaadditions.item.ModItems;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
@@ -82,24 +84,7 @@ public class ModBlocks {
 
     /* GET VANILLA TERRACOTTA BY COLOR */
     public static Block getVanillaTerracotta(DyeColor color) {
-        return switch (color) {
-            case WHITE -> Blocks.WHITE_TERRACOTTA;
-            case LIGHT_GRAY -> Blocks.LIGHT_GRAY_TERRACOTTA;
-            case GRAY -> Blocks.GRAY_TERRACOTTA;
-            case BLACK -> Blocks.BLACK_TERRACOTTA;
-            case BROWN -> Blocks.BROWN_TERRACOTTA;
-            case RED -> Blocks.RED_TERRACOTTA;
-            case ORANGE -> Blocks.ORANGE_TERRACOTTA;
-            case YELLOW -> Blocks.YELLOW_TERRACOTTA;
-            case LIME -> Blocks.LIME_TERRACOTTA;
-            case GREEN -> Blocks.GREEN_TERRACOTTA;
-            case CYAN -> Blocks.CYAN_TERRACOTTA;
-            case LIGHT_BLUE -> Blocks.LIGHT_BLUE_TERRACOTTA;
-            case BLUE -> Blocks.BLUE_TERRACOTTA;
-            case PURPLE -> Blocks.PURPLE_TERRACOTTA;
-            case MAGENTA -> Blocks.MAGENTA_TERRACOTTA;
-            case PINK -> Blocks.PINK_TERRACOTTA;
-        };
+        return Blocks.DYED_TERRACOTTA.pick(color);
     }
 
     /* VANILLA TERRACOTTA STAIRS AND SLABS */
@@ -245,6 +230,10 @@ public class ModBlocks {
 
 
     /* OTHER REGISTERS */
+    public static ResourceKey<Block> getRk(Block block) {
+        return BuiltInRegistries.BLOCK.getResourceKey(block).get();
+    }
+
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function) {
         DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, function);
         registerBlockItem(name, toReturn);

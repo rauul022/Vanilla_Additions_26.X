@@ -1,9 +1,6 @@
 package com.ragon.vanillaadditions;
 
-import com.ragon.vanillaadditions.datagen.ModBlockLootTableProvider;
-import com.ragon.vanillaadditions.datagen.ModBlockTagsProvider;
-import com.ragon.vanillaadditions.datagen.ModModelProvider;
-import com.ragon.vanillaadditions.datagen.ModRecipeProvider;
+import com.ragon.vanillaadditions.datagen.*;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
@@ -29,5 +26,6 @@ public class VanillaAdditionsDataGen {
         generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK)), lookupProvider));
         generator.addProvider(true, new ModRecipeProvider.Runner(packOutput, lookupProvider));
+        generator.addProvider(true, new ModItemTagsProvider(packOutput, lookupProvider));
     }
 }
