@@ -101,6 +101,19 @@ public class ModBlocks {
             );
 
     /* ======================================================= */
+    /* METAL FRAMED GLASS - NORMAL */
+    /* ======================================================= */
+    public static final DeferredBlock<TintedGlassBlock> TINTED_METAL_FRAMED_GLASS =
+            registerBlock("tinted_metal_framed_glass",
+                    properties -> new TintedGlassBlock(
+                            properties
+                                    .strength(0.3f)
+                                    .sound(SoundType.GLASS)
+                                    .noOcclusion()
+                    )
+            );
+
+    /* ======================================================= */
     /* METAL FRAMED GLASS - COLOURED */
     /* ======================================================= */
     public static final Map<DyeColor, DeferredBlock<TransparentBlock>>

@@ -76,6 +76,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.GLASS_BLOCKS_COLORLESS).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS.get().asItem()));
         tag(Tags.Items.GLASS_PANES).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS_PANE.get().asItem()));
         tag(Tags.Items.GLASS_PANES_COLORLESS).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS_PANE.get().asItem()));
+        // Tinted glass
+        tag(Tags.Items.GLASS_BLOCKS_TINTED).add(ModItems.getRK(ModBlocks.TINTED_METAL_FRAMED_GLASS.get().asItem()));
         // Coloured glass
         for (DyeColor color : DyeColor.values()) {
             tag(Tags.Items.GLASS_BLOCKS).add(ModItems.getRK(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get().asItem()));

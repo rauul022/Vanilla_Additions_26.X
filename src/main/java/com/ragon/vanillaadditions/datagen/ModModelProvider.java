@@ -237,6 +237,10 @@ public class ModModelProvider extends ModelProvider {
                 ModBlocks.METAL_FRAMED_GLASS.get(),
                 ModBlocks.METAL_FRAMED_GLASS_PANE.get()
         );
+        // Tinted glass
+        blockModels.createTrivialCube(
+                ModBlocks.TINTED_METAL_FRAMED_GLASS.get()
+        );
         // Coloured
         for (DyeColor color : DyeColor.values()) {
             createMetalFramedGlass(blockModels,

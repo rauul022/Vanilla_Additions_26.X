@@ -62,6 +62,11 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                 createSilkTouchOnlyTable(
                         ModBlocks.METAL_FRAMED_GLASS_PANE.get()
                 ));
+        // Normal glass block
+        add(ModBlocks.TINTED_METAL_FRAMED_GLASS.get(),
+                createSilkTouchOnlyTable(
+                        ModBlocks.TINTED_METAL_FRAMED_GLASS.get()
+                ));
         // Coloured glass blocks and panes
         for (DyeColor color : DyeColor.values()) {
 

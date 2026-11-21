@@ -48,6 +48,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.GLASS_BLOCKS_COLORLESS).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS.get()));
         tag(Tags.Blocks.GLASS_PANES).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS_PANE.get()));
         tag(Tags.Blocks.GLASS_PANES_COLORLESS).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS_PANE.get()));
+        // Tinted glass
+        tag(Tags.Blocks.GLASS_BLOCKS_TINTED).add(ModBlocks.getRk(ModBlocks.TINTED_METAL_FRAMED_GLASS.get()));
         // Coloured glass
         for (DyeColor color : DyeColor.values()) {
             tag(Tags.Blocks.GLASS_BLOCKS).add(ModBlocks.getRk(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get()));

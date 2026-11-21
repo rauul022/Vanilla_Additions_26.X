@@ -82,6 +82,8 @@ public class ModCreativeModeTabs {
                                 /* ======================================================= */
                                 // Normal metal framed glass
                                 output.accept(ModBlocks.METAL_FRAMED_GLASS.get());
+                                // Tinted metal framed glass
+                                output.accept(ModBlocks.TINTED_METAL_FRAMED_GLASS.get());
                                 // Coloured metal framed glass
                                 for (DyeColor color : COLOR_ORDER) {
                                     output.accept(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get());
