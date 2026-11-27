@@ -49,13 +49,18 @@ public class ModCreativeModeTabs {
                                 /* ITEMS */
                                 /* ======================================================= */
                                 /* ======================================================= */
+                                /* OTHER */
                                 output.accept(ModItems.FRIED_EGG);
                                 output.accept(ModItems.TOMATO);
                                 output.accept(ModBlocks.PIZZA);
 
+                                /* LEAD */
                                 output.accept(ModItems.RAW_LEAD);
                                 output.accept(ModItems.LEAD_INGOT);
 
+
+                                /* RUBY */
+                                output.accept(ModItems.RUBY_SHARD.get());
 
 
 
@@ -64,13 +69,27 @@ public class ModCreativeModeTabs {
                                 /* BLOCKS */
                                 /* ======================================================= */
                                 /* ======================================================= */
+                                /* LEAD */
                                 output.accept(ModBlocks.LEAD_ORE);
                                 output.accept(ModBlocks.DEEPSLATE_LEAD_ORE);
                                 output.accept(ModBlocks.RAW_LEAD_BLOCK);
 
 
+                                /* OTHER */
                                 output.accept(ModBlocks.PEDESTAL);
                                 output.accept(ModBlocks.ALLOY_FURNACE);
+
+
+
+
+
+                                /* RUBY */
+                                output.accept(ModItems.RUBY_BLOCK.get());
+                                output.accept(ModItems.BUDDING_RUBY.get());
+                                output.accept(ModItems.SMALL_RUBY_BUD.get());
+                                output.accept(ModItems.MEDIUM_RUBY_BUD.get());
+                                output.accept(ModItems.LARGE_RUBY_BUD.get());
+                                output.accept(ModItems.RUBY_CLUSTER.get());
 
 
 

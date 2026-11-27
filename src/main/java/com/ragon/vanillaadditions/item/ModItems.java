@@ -42,6 +42,34 @@ public class ModItems {
 
 
 
+    /* ======================================================= */
+    /* RUBY ITEMS                                               */
+    /* ======================================================= */
+
+    // Ruby Shard
+    public static final DeferredItem<Item> RUBY_SHARD =
+            ITEMS.registerSimpleItem("ruby_shard");
+
+    // Block Items
+    public static final DeferredItem<BlockItem> RUBY_BLOCK =
+            ITEMS.registerSimpleBlockItem("ruby_block", ModBlocks.RUBY_BLOCK);
+
+    public static final DeferredItem<BlockItem> BUDDING_RUBY =
+            ITEMS.registerSimpleBlockItem("budding_ruby", ModBlocks.BUDDING_RUBY);
+
+    public static final DeferredItem<BlockItem> SMALL_RUBY_BUD =
+            ITEMS.registerSimpleBlockItem("small_ruby_bud", ModBlocks.SMALL_RUBY_BUD);
+
+    public static final DeferredItem<BlockItem> MEDIUM_RUBY_BUD =
+            ITEMS.registerSimpleBlockItem("medium_ruby_bud", ModBlocks.MEDIUM_RUBY_BUD);
+
+    public static final DeferredItem<BlockItem> LARGE_RUBY_BUD =
+            ITEMS.registerSimpleBlockItem("large_ruby_bud", ModBlocks.LARGE_RUBY_BUD);
+
+    public static final DeferredItem<BlockItem> RUBY_CLUSTER =
+            ITEMS.registerSimpleBlockItem("ruby_cluster", ModBlocks.RUBY_CLUSTER);
+
+
 
     public static ResourceKey<Item> getRK(Item item) {
         return BuiltInRegistries.ITEM.getResourceKey(item).get();

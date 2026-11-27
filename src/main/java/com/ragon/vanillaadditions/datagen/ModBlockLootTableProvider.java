@@ -16,6 +16,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import java.util.Set;
@@ -45,6 +46,41 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ALLOY_FURNACE.get());
 
 
+
+
+
+
+
+        /* ======================================================= */
+        /* RUBY LOOT TABLES                                         */
+        /* ======================================================= */
+
+        // Ruby Block
+        dropSelf(ModBlocks.RUBY_BLOCK.get());
+
+        // Budding Ruby: no drops
+        add(ModBlocks.BUDDING_RUBY.get(), LootTable.lootTable());
+
+        // Ruby Buds: Silk Touch
+        add(ModBlocks.SMALL_RUBY_BUD.get(),
+                createSilkTouchOnlyTable(ModBlocks.SMALL_RUBY_BUD.get()));
+
+        add(ModBlocks.MEDIUM_RUBY_BUD.get(),
+                createSilkTouchOnlyTable(ModBlocks.MEDIUM_RUBY_BUD.get()));
+
+        add(ModBlocks.LARGE_RUBY_BUD.get(),
+                createSilkTouchOnlyTable(ModBlocks.LARGE_RUBY_BUD.get()));
+
+        // Ruby Cluster: drops 4 shards (or the cluster with Silk Touch)
+        add(ModBlocks.RUBY_CLUSTER.get(),
+                createSilkTouchDispatchTable(
+                        ModBlocks.RUBY_CLUSTER.get(),
+                        LootItem.lootTableItem(ModItems.RUBY_SHARD.get())
+                                .apply(SetItemCountFunction.setCount(
+                                        ConstantValue.exactly(4)
+                                ))
+                )
+        );
 
 
 

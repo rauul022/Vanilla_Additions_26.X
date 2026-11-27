@@ -4,6 +4,7 @@ import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.custom.AlloyFurnaceBlock;
 import com.ragon.vanillaadditions.block.custom.PedestalBlock;
 import com.ragon.vanillaadditions.block.custom.PizzaBlock;
+import com.ragon.vanillaadditions.block.custom.RubyBuddingBlock;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -71,6 +73,100 @@ public class ModBlocks {
                             .requiresCorrectToolForDrops()
                             .sound(SoundType.IRON)
             );
+
+
+
+
+
+
+
+
+    /* ======================================================= */
+    /* RUBY BLOCKS                                              */
+    /* ======================================================= */
+
+    // Ruby Block
+    public static final DeferredBlock<Block> RUBY_BLOCK =
+            BLOCKS.registerBlock("ruby_block",
+                    properties -> new Block(
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.AMETHYST)
+                    )
+            );
+
+    // Budding Ruby
+    public static final DeferredBlock<RubyBuddingBlock> BUDDING_RUBY =
+            BLOCKS.registerBlock("budding_ruby",
+                    properties -> new RubyBuddingBlock(
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.AMETHYST)
+                                    .randomTicks()
+                    )
+            );
+
+    // Small Ruby Bud
+    public static final DeferredBlock<AmethystClusterBlock> SMALL_RUBY_BUD =
+            BLOCKS.registerBlock("small_ruby_bud",
+                    properties -> new AmethystClusterBlock(
+                            3, 4,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.SMALL_AMETHYST_BUD)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 1)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
+
+    // Medium Ruby Bud
+    public static final DeferredBlock<AmethystClusterBlock> MEDIUM_RUBY_BUD =
+            BLOCKS.registerBlock("medium_ruby_bud",
+                    properties -> new AmethystClusterBlock(
+                            4, 3,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.MEDIUM_AMETHYST_BUD)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 2)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
+
+    // Large Ruby Bud
+    public static final DeferredBlock<AmethystClusterBlock> LARGE_RUBY_BUD =
+            BLOCKS.registerBlock("large_ruby_bud",
+                    properties -> new AmethystClusterBlock(
+                            5, 3,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.LARGE_AMETHYST_BUD)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 4)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
+
+    // Ruby Cluster
+    public static final DeferredBlock<AmethystClusterBlock> RUBY_CLUSTER =
+            BLOCKS.registerBlock("ruby_cluster",
+                    properties -> new AmethystClusterBlock(
+                            7, 3,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.AMETHYST_CLUSTER)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 5)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
+
+
+
+
+
+
 
 
 

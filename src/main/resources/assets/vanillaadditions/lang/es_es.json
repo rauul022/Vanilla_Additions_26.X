@@ -15,6 +15,16 @@
   "block.vanillaadditions.deepslate_lead_ore": "Mena de plomo de pizarra profunda",
   "block.vanillaadditions.raw_lead_block": "Bloque de plomo en bruto",
 
+
+  "item.vanillaadditions.ruby_shard": "Fragmento de rubí",
+  "block.vanillaadditions.ruby_block": "Bloque de rubí",
+  "block.vanillaadditions.budding_ruby": "Rubí en ciernes",
+  "block.vanillaadditions.small_ruby_bud": "Brote pequeño de rubí",
+  "block.vanillaadditions.medium_ruby_bud": "Brote mediano de rubí",
+  "block.vanillaadditions.large_ruby_bud": "Brote grande de rubí",
+  "block.vanillaadditions.ruby_cluster": "Cúmulo de rubí",
+
+
   "block.vanillaadditions.metal_framed_glass": "Cristal con marco metálico",
   "block.vanillaadditions.metal_framed_glass_pane": "Panel de cristal con marco metálico",
   "block.vanillaadditions.tinted_metal_framed_glass": "Cristal tintado con marco metálico",

@@ -230,6 +230,33 @@ public class ModModelProvider extends ModelProvider {
 
 
         /* ======================================================= */
+        /* RUBY MODELS                                              */
+        /* ======================================================= */
+
+        // Solid blocks
+        blockModels.createTrivialCube(ModBlocks.RUBY_BLOCK.get());
+        blockModels.createTrivialCube(ModBlocks.BUDDING_RUBY.get());
+
+        // Ruby crystals
+        blockModels.createAmethystCluster(ModBlocks.SMALL_RUBY_BUD.get());
+        blockModels.createAmethystCluster(ModBlocks.MEDIUM_RUBY_BUD.get());
+        blockModels.createAmethystCluster(ModBlocks.LARGE_RUBY_BUD.get());
+        blockModels.createAmethystCluster(ModBlocks.RUBY_CLUSTER.get());
+
+        // Ruby Shard
+        itemModels.generateFlatItem(
+                ModItems.RUBY_SHARD.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+
+
+
+
+
+
+
+        /* ======================================================= */
         /* METAL FRAMED GLASS - BLOCKS AND PANES */
         /* ======================================================= */
         // Normal

@@ -16,6 +16,16 @@
   "block.vanillaadditions.deepslate_lead_ore": "Deepslate Lead Ore",
   "block.vanillaadditions.raw_lead_block": "Block of Raw Lead",
 
+  
+  "item.vanillaadditions.ruby_shard": "Ruby Shard",
+  "block.vanillaadditions.ruby_block": "Block of Ruby",
+  "block.vanillaadditions.budding_ruby": "Budding Ruby",
+  "block.vanillaadditions.small_ruby_bud": "Small Ruby Bud",
+  "block.vanillaadditions.medium_ruby_bud": "Medium Ruby Bud",
+  "block.vanillaadditions.large_ruby_bud": "Large Ruby Bud",
+  "block.vanillaadditions.ruby_cluster": "Ruby Cluster",
+
+
   "block.vanillaadditions.metal_framed_glass": "Metal Framed Glass",
   "block.vanillaadditions.metal_framed_glass_pane": "Metal Framed Glass Pane",
   "block.vanillaadditions.tinted_metal_framed_glass": "Tinted Metal Framed Glass",
