@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.custom.FruitLeavesBlock;
 import com.ragon.vanillaadditions.block.custom.PizzaBlock;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -9,7 +10,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
-import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.*;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
@@ -17,10 +18,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
-import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
@@ -119,6 +117,62 @@ public class ModModelProvider extends ModelProvider {
                 blockModels.modelOutput
         );
         blockModels.registerSimpleItemModel(pane, paneItemModel);
+    }
+
+
+
+
+    /* ======================================================= */
+    /* FRUIT LEAVES MODEL GENERATOR */
+    /* ======================================================= */
+    private void createFruitLeaves(
+            BlockModelGenerators blockModels,
+            Block block,
+            String name
+    ) {
+
+        // Custom fruit leaves model
+        Identifier fruitModel =
+                Identifier.fromNamespaceAndPath(
+                        VanillaAdditions.MOD_ID,
+                        "block/" + name
+                );
+
+        // Vanilla oak leaves model
+        Identifier emptyModel =
+                Identifier.fromNamespaceAndPath(
+                        "minecraft",
+                        "block/oak_leaves"
+                );
+
+        // Blockstate generation
+        blockModels.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(block)
+                        .with(
+                                PropertyDispatch.initial(
+                                                FruitLeavesBlock.FRUITING
+                                        )
+                                        .select(
+                                                true,
+                                                BlockModelGenerators.plainVariant(
+                                                        fruitModel
+                                                )
+                                        )
+                                        .select(
+                                                false,
+                                                BlockModelGenerators.plainVariant(
+                                                        emptyModel
+                                                )
+                                        )
+                        )
+        );
+
+        // Block item model with foliage tint
+        blockModels.registerSimpleTintedItemModel(
+                block,
+                fruitModel,
+                ItemModelUtils.constantTint(0xFF77AB2F)
+        );
     }
 
 
@@ -229,6 +283,89 @@ public class ModModelProvider extends ModelProvider {
 
 
 
+
+
+
+        /* ======================================================= */
+        /* NORMAL FRUITS */
+        /* ======================================================= */
+
+        itemModels.generateFlatItem(
+                ModItems.PEAR.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        itemModels.generateFlatItem(
+                ModItems.ORANGE.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+
+        /* ======================================================= */
+        /* GOLDEN FRUITS */
+        /* ======================================================= */
+
+        itemModels.generateFlatItem(
+                ModItems.GOLDEN_PEAR.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        itemModels.generateFlatItem(
+                ModItems.GOLDEN_ORANGE.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+
+        /* ======================================================= */
+        /* ROTTEN FRUITS */
+        /* ======================================================= */
+
+        itemModels.generateFlatItem(
+                ModItems.ROTTEN_APPLE.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        itemModels.generateFlatItem(
+                ModItems.ROTTEN_PEAR.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        itemModels.generateFlatItem(
+                ModItems.ROTTEN_ORANGE.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        /* ======================================================= */
+        /* FRUIT LEAVES */
+        /* ======================================================= */
+
+        createFruitLeaves(
+                blockModels,
+                ModBlocks.APPLE_LEAVES.get(),
+                "apple_leaves"
+        );
+
+        createFruitLeaves(
+                blockModels,
+                ModBlocks.PEAR_LEAVES.get(),
+                "pear_leaves"
+        );
+
+        createFruitLeaves(
+                blockModels,
+                ModBlocks.ORANGE_LEAVES.get(),
+                "orange_leaves"
+        );
+
+
+
+
+
+
+
+
+
+
         /* ======================================================= */
         /* RUBY MODELS                                              */
         /* ======================================================= */
@@ -242,6 +379,11 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createAmethystCluster(ModBlocks.MEDIUM_RUBY_BUD.get());
         blockModels.createAmethystCluster(ModBlocks.LARGE_RUBY_BUD.get());
         blockModels.createAmethystCluster(ModBlocks.RUBY_CLUSTER.get());
+        // Ruby crystals - Item Models (2D)
+        itemModels.generateFlatItem(ModItems.SMALL_RUBY_BUD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MEDIUM_RUBY_BUD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.LARGE_RUBY_BUD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.RUBY_CLUSTER.get(), ModelTemplates.FLAT_ITEM);
 
         // Ruby Shard
         itemModels.generateFlatItem(

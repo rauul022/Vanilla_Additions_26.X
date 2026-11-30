@@ -1,10 +1,7 @@
 package com.ragon.vanillaadditions.block;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
-import com.ragon.vanillaadditions.block.custom.AlloyFurnaceBlock;
-import com.ragon.vanillaadditions.block.custom.PedestalBlock;
-import com.ragon.vanillaadditions.block.custom.PizzaBlock;
-import com.ragon.vanillaadditions.block.custom.RubyBuddingBlock;
+import com.ragon.vanillaadditions.block.custom.*;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -73,6 +70,29 @@ public class ModBlocks {
                             .requiresCorrectToolForDrops()
                             .sound(SoundType.IRON)
             );
+
+
+
+
+
+
+
+    /* ======================================================= */
+    /* FRUIT LEAVES */
+    /* ======================================================= */
+
+    public static final DeferredBlock<FruitLeavesBlock> APPLE_LEAVES =
+            registerFruitLeaves("apple_leaves",
+                    FruitLeavesBlock.FruitType.APPLE);
+
+    public static final DeferredBlock<FruitLeavesBlock> PEAR_LEAVES =
+            registerFruitLeaves("pear_leaves",
+                    FruitLeavesBlock.FruitType.PEAR);
+
+    public static final DeferredBlock<FruitLeavesBlock> ORANGE_LEAVES =
+            registerFruitLeaves("orange_leaves",
+                    FruitLeavesBlock.FruitType.ORANGE);
+
 
 
 
@@ -385,6 +405,27 @@ public class ModBlocks {
 
 
     /* OTHER REGISTERS */
+    private static DeferredBlock<FruitLeavesBlock> registerFruitLeaves(
+            String name,
+            FruitLeavesBlock.FruitType fruitType
+    ) {
+        DeferredBlock<FruitLeavesBlock> block =
+                BLOCKS.registerBlock(
+                        name,
+                        properties -> new FruitLeavesBlock(
+                                fruitType,
+                                properties
+                        ),
+                        () -> BlockBehaviour.Properties.ofFullCopy(
+                                Blocks.OAK_LEAVES
+                        )
+                );
+
+        registerBlockItem(name, block);
+
+        return block;
+    }
+
     public static ResourceKey<Block> getRk(Block block) {
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();
     }

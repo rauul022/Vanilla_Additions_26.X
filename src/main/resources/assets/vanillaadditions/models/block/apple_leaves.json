@@ -1,0 +1,7 @@
+{
+  "parent": "vanillaadditions:block/template_fruit_leaves",
+  "textures": {
+    "leaves": "minecraft:block/oak_leaves",
+    "fruit": "vanillaadditions:block/apple_leaves_overlay"
+  }
+}

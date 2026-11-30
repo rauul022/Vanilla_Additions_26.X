@@ -7,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -39,6 +40,85 @@ public class ModItems {
                     "alloy_furnace",
                     ModBlocks.ALLOY_FURNACE
             );
+
+
+
+
+
+
+    /* ======================================================= */
+    /* NORMAL FRUITS */
+    /* ======================================================= */
+
+    public static final DeferredItem<Item> PEAR =
+            ITEMS.registerSimpleItem("pear",
+                    properties -> properties
+                            .food(ModFoods.PEAR));
+
+    public static final DeferredItem<Item> ORANGE =
+            ITEMS.registerSimpleItem("orange",
+                    properties -> properties
+                            .food(ModFoods.ORANGE));
+
+
+    /* ======================================================= */
+    /* GOLDEN FRUITS */
+    /* ======================================================= */
+
+    public static final DeferredItem<Item> GOLDEN_PEAR =
+            ITEMS.registerSimpleItem("golden_pear",
+                    properties -> properties
+                            .food(
+                                    ModFoods.GOLDEN_FRUIT,
+                                    ModFoods.GOLDEN_PEAR_CONSUMABLE
+                            )
+                            .rarity(Rarity.RARE));
+
+    public static final DeferredItem<Item> GOLDEN_ORANGE =
+            ITEMS.registerSimpleItem("golden_orange",
+                    properties -> properties
+                            .food(
+                                    ModFoods.GOLDEN_FRUIT,
+                                    ModFoods.GOLDEN_ORANGE_CONSUMABLE
+                            )
+                            .rarity(Rarity.RARE));
+
+
+    /* ======================================================= */
+    /* ROTTEN FRUITS */
+    /* ======================================================= */
+
+    public static final DeferredItem<Item> ROTTEN_APPLE =
+            ITEMS.registerSimpleItem("rotten_apple",
+                    properties -> properties
+                            .food(
+                                    ModFoods.ROTTEN_FRUIT,
+                                    ModFoods.ROTTEN_FRUIT_CONSUMABLE
+                            ));
+
+    public static final DeferredItem<Item> ROTTEN_PEAR =
+            ITEMS.registerSimpleItem("rotten_pear",
+                    properties -> properties
+                            .food(
+                                    ModFoods.ROTTEN_FRUIT,
+                                    ModFoods.ROTTEN_FRUIT_CONSUMABLE
+                            ));
+
+    public static final DeferredItem<Item> ROTTEN_ORANGE =
+            ITEMS.registerSimpleItem("rotten_orange",
+                    properties -> properties
+                            .food(
+                                    ModFoods.ROTTEN_FRUIT,
+                                    ModFoods.ROTTEN_FRUIT_CONSUMABLE
+                            ));
+
+
+
+
+
+
+
+
 
 
 

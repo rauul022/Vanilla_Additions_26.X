@@ -16,6 +16,21 @@
   "block.vanillaadditions.raw_lead_block": "Bloque de plomo en bruto",
 
 
+  "item.vanillaadditions.pear": "Pera",
+  "item.vanillaadditions.orange": "Naranja",
+
+  "item.vanillaadditions.golden_pear": "Pera dorada",
+  "item.vanillaadditions.golden_orange": "Naranja dorada",
+
+  "item.vanillaadditions.rotten_apple": "Manzana podrida",
+  "item.vanillaadditions.rotten_pear": "Pera podrida",
+  "item.vanillaadditions.rotten_orange": "Naranja podrida",
+
+  "block.vanillaadditions.apple_leaves": "Hojas de manzano",
+  "block.vanillaadditions.pear_leaves": "Hojas de peral",
+  "block.vanillaadditions.orange_leaves": "Hojas de naranjo",
+
+
   "item.vanillaadditions.ruby_shard": "Fragmento de rubí",
   "block.vanillaadditions.ruby_block": "Bloque de rubí",
   "block.vanillaadditions.budding_ruby": "Rubí en ciernes",

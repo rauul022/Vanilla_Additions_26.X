@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#leaves"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down": {
+          "texture": "#leaves",
+          "tintindex": 0,
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#leaves",
+          "tintindex": 0,
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#leaves",
+          "tintindex": 0,
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#leaves",
+          "tintindex": 0,
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#leaves",
+          "tintindex": 0,
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#leaves",
+          "tintindex": 0,
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [-0.01, -0.01, -0.01],
+      "to": [16.01, 16.01, 16.01],
+      "faces": {
+        "down": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#fruit",
+          "cullface": "down"
+        },
+        "up": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#fruit",
+          "cullface": "up"
+        },
+        "north": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#fruit",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#fruit",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#fruit",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#fruit",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

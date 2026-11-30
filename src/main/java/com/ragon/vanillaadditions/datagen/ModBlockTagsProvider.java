@@ -41,6 +41,18 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
 
         /* ======================================================= */
+        /* FRUIT LEAVES */
+        /* ======================================================= */
+
+        tag(BlockTags.LEAVES)
+                .add(
+                        ModBlocks.APPLE_LEAVES.getKey(),
+                        ModBlocks.PEAR_LEAVES.getKey(),
+                        ModBlocks.ORANGE_LEAVES.getKey()
+                );
+
+
+        /* ======================================================= */
         /* METAL FRAMED GLASS - BLOCK TAGS */
         /* ======================================================= */
         // Normal glass

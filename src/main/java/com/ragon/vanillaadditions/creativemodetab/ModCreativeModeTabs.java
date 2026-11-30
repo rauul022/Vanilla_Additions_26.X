@@ -63,6 +63,36 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.RUBY_SHARD.get());
 
 
+                                /* ======================================================= */
+                                /* NORMAL FRUITS */
+                                /* ======================================================= */
+
+                                output.accept(ModItems.PEAR.get());
+                                output.accept(ModItems.ORANGE.get());
+
+
+                                /* ======================================================= */
+                                /* GOLDEN FRUITS */
+                                /* ======================================================= */
+
+                                output.accept(ModItems.GOLDEN_PEAR.get());
+                                output.accept(ModItems.GOLDEN_ORANGE.get());
+
+
+                                /* ======================================================= */
+                                /* ROTTEN FRUITS */
+                                /* ======================================================= */
+
+                                output.accept(ModItems.ROTTEN_APPLE.get());
+                                output.accept(ModItems.ROTTEN_PEAR.get());
+                                output.accept(ModItems.ROTTEN_ORANGE.get());
+
+
+
+
+
+
+
 
                                 /* ======================================================= */
                                 /* ======================================================= */
@@ -91,6 +121,16 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.LARGE_RUBY_BUD.get());
                                 output.accept(ModItems.RUBY_CLUSTER.get());
 
+
+
+
+                                /* ======================================================= */
+                                /* FRUIT LEAVES */
+                                /* ======================================================= */
+
+                                output.accept(ModBlocks.APPLE_LEAVES.get());
+                                output.accept(ModBlocks.PEAR_LEAVES.get());
+                                output.accept(ModBlocks.ORANGE_LEAVES.get());
 
 
 

@@ -16,6 +16,21 @@
   "block.vanillaadditions.deepslate_lead_ore": "Deepslate Lead Ore",
   "block.vanillaadditions.raw_lead_block": "Block of Raw Lead",
 
+
+  "item.vanillaadditions.pear": "Pear",
+  "item.vanillaadditions.orange": "Orange",
+
+  "item.vanillaadditions.golden_pear": "Golden Pear",
+  "item.vanillaadditions.golden_orange": "Golden Orange",
+
+  "item.vanillaadditions.rotten_apple": "Rotten Apple",
+  "item.vanillaadditions.rotten_pear": "Rotten Pear",
+  "item.vanillaadditions.rotten_orange": "Rotten Orange",
+
+  "block.vanillaadditions.apple_leaves": "Apple Leaves",
+  "block.vanillaadditions.pear_leaves": "Pear Leaves",
+  "block.vanillaadditions.orange_leaves": "Orange Leaves",
+
   
   "item.vanillaadditions.ruby_shard": "Ruby Shard",
   "block.vanillaadditions.ruby_block": "Block of Ruby",

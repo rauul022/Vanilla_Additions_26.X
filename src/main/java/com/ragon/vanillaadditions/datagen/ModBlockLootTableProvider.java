@@ -12,6 +12,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
@@ -45,6 +46,43 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         // ALLOY FURNACE
         dropSelf(ModBlocks.ALLOY_FURNACE.get());
 
+
+
+
+
+
+
+
+        /* ======================================================= */
+        /* FRUIT LEAVES */
+        /* ======================================================= */
+
+        add(
+                ModBlocks.APPLE_LEAVES.get(),
+                block -> createLeavesDrops(
+                        block,
+                        Blocks.OAK_SAPLING,
+                        NORMAL_LEAVES_SAPLING_CHANCES
+                )
+        );
+
+        add(
+                ModBlocks.PEAR_LEAVES.get(),
+                block -> createLeavesDrops(
+                        block,
+                        Blocks.OAK_SAPLING,
+                        NORMAL_LEAVES_SAPLING_CHANCES
+                )
+        );
+
+        add(
+                ModBlocks.ORANGE_LEAVES.get(),
+                block -> createLeavesDrops(
+                        block,
+                        Blocks.OAK_SAPLING,
+                        NORMAL_LEAVES_SAPLING_CHANCES
+                )
+        );
 
 
 
