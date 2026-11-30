@@ -53,6 +53,7 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.FRIED_EGG);
                                 output.accept(ModItems.TOMATO);
                                 output.accept(ModBlocks.PIZZA);
+                                output.accept(ModItems.BLUE_BERRIES.get());
 
                                 /* LEAD */
                                 output.accept(ModItems.RAW_LEAD);

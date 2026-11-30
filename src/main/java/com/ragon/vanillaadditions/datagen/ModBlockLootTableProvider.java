@@ -1,7 +1,9 @@
 package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.custom.BlueBerryBushBlock;
 import com.ragon.vanillaadditions.item.ModItems;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -13,10 +15,12 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
@@ -48,6 +52,21 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
 
 
+
+
+
+
+
+
+
+        /* ======================================================= */
+        /* BLUE BERRY BUSH                                         */
+        /* ======================================================= */
+
+        this.add(
+                ModBlocks.BLUE_BERRY_BUSH.get(),
+                this::createBlueBerryBushDrops
+        );
 
 
 
@@ -196,6 +215,60 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         }
     }
 
+
+    private LootTable.Builder createBlueBerryBushDrops(Block block) {
+
+        LootTable.Builder table = LootTable.lootTable();
+
+        for (int age = 2; age <= 3; age++) {
+
+            table.withPool(
+                    LootPool.lootPool()
+
+                            // Check growth stage
+                            .when(
+                                    LootItemBlockStatePropertyCondition
+                                            .hasBlockStateProperties(block)
+                                            .setProperties(
+                                                    StatePropertiesPredicate.Builder
+                                                            .properties()
+                                                            .hasProperty(
+                                                                    BlueBerryBushBlock.AGE,
+                                                                    age
+                                                            )
+                                            )
+                            )
+
+                            // Drop blueberries
+                            .add(
+                                    LootItem.lootTableItem(
+                                            ModItems.BLUE_BERRIES.get()
+                                    )
+                            )
+
+                            // Set number of berries
+                            .apply(
+                                    SetItemCountFunction.setCount(
+                                            UniformGenerator.between(
+                                                    age - 1,
+                                                    age
+                                            )
+                                    )
+                            )
+
+                            // Fortune enchantment
+                            .apply(
+                                    ApplyBonusCount.addUniformBonusCount(
+                                            registries
+                                                    .lookupOrThrow(Registries.ENCHANTMENT)
+                                                    .getOrThrow(Enchantments.FORTUNE)
+                                    )
+                            )
+            );
+        }
+
+        return this.applyExplosionDecay(block, table);
+    }
 
 
 

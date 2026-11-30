@@ -40,6 +40,16 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
 
 
+
+        /* ======================================================= */
+        /* BLUE BERRY BUSH                                         */
+        /* ======================================================= */
+
+        tag(BlockTags.BEE_GROWABLES)
+                .add(ModBlocks.BLUE_BERRY_BUSH.getKey());
+
+
+
         /* ======================================================= */
         /* FRUIT LEAVES */
         /* ======================================================= */

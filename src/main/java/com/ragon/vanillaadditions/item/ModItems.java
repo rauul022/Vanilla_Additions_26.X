@@ -46,6 +46,29 @@ public class ModItems {
 
 
 
+
+
+
+
+
+    /* ======================================================= */
+    /* BLUE BERRIES                                            */
+    /* ======================================================= */
+
+    public static final DeferredItem<BlockItem> BLUE_BERRIES =
+            ITEMS.registerItem(
+                    "blue_berries",
+                    properties -> new BlockItem(
+                            ModBlocks.BLUE_BERRY_BUSH.get(),
+                            properties
+                                    .useItemDescriptionPrefix()
+                                    .food(ModFoods.BLUE_BERRIES)
+                    )
+            );
+
+
+
+
     /* ======================================================= */
     /* NORMAL FRUITS */
     /* ======================================================= */

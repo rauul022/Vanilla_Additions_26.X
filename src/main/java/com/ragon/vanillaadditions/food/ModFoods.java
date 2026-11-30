@@ -9,6 +9,21 @@ import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 public class ModFoods {
 
+
+
+
+
+    /* ======================================================= */
+    /* BLUE BERRIES                                            */
+    /* ======================================================= */
+
+    public static final FoodProperties BLUE_BERRIES =
+            new FoodProperties.Builder()
+                    .nutrition(2)
+                    .saturationModifier(0.1f)
+                    .build();
+
+
     /* ======================================================= */
     /* FOOD PROPERTIES */
     /* ======================================================= */

@@ -10,6 +10,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -74,6 +75,28 @@ public class ModBlocks {
 
 
 
+
+
+
+
+
+
+    /* ======================================================= */
+    /* BLUE BERRY BUSH                                         */
+    /* ======================================================= */
+
+    public static final DeferredBlock<BlueBerryBushBlock> BLUE_BERRY_BUSH =
+            BLOCKS.registerBlock(
+                    "blue_berry_bush",
+                    BlueBerryBushBlock::new,
+                    properties -> properties
+                            .mapColor(MapColor.PLANT)
+                            .randomTicks()
+                            .noCollision()
+                            .noOcclusion()
+                            .sound(SoundType.SWEET_BERRY_BUSH)
+                            .pushReaction(PushReaction.DESTROY)
+            );
 
 
 

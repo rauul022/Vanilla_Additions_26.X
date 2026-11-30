@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.custom.BlueBerryBushBlock;
 import com.ragon.vanillaadditions.block.custom.FruitLeavesBlock;
 import com.ragon.vanillaadditions.block.custom.PizzaBlock;
 import com.ragon.vanillaadditions.item.ModItems;
@@ -279,6 +280,21 @@ public class ModModelProvider extends ModelProvider {
         );
 
 
+
+
+
+
+
+        /* ======================================================= */
+        /* BLUE BERRY BUSH                                         */
+        /* ======================================================= */
+
+        blockModels.createCrossBlock(
+                ModBlocks.BLUE_BERRY_BUSH.get(),
+                BlockModelGenerators.PlantType.NOT_TINTED,
+                BlueBerryBushBlock.AGE,
+                0, 1, 2, 3
+        );
 
 
 
