@@ -1,6 +1,7 @@
 package com.ragon.vanillaadditions;
 
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.entity.ModBlockEntities;
 import com.ragon.vanillaadditions.creativemodetab.ModCreativeModeTabs;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -71,6 +72,9 @@ public class VanillaAdditions {
         // Register the Deferred Register to the mod event bus so blocks get registered
         ModBlocks.register(modEventBus);
 
+        // Register Block Entities
+        ModBlockEntities.register(modEventBus);
+
 
 
 
@@ -88,18 +92,6 @@ public class VanillaAdditions {
 
     private void commonSetup(FMLCommonSetupEvent event) {
 
-
-
-        // Some common setup code
-        //LOGGER.info("HELLO FROM COMMON SETUP");
-
-        //if (Config.LOG_DIRT_BLOCK.getAsBoolean()) {
-        //    LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
-        //}
-
-        //LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
-
-        //Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
     }
 
     // Add the example block item to the building blocks tab
