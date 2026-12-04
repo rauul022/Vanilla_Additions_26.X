@@ -3,6 +3,7 @@ package com.ragon.vanillaadditions.datagen;
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.block.custom.BlueBerryBushBlock;
+import com.ragon.vanillaadditions.block.custom.FoulBerryBushBlock;
 import com.ragon.vanillaadditions.block.custom.FruitLeavesBlock;
 import com.ragon.vanillaadditions.block.custom.PizzaBlock;
 import com.ragon.vanillaadditions.item.ModItems;
@@ -24,6 +25,7 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
@@ -120,6 +122,119 @@ public class ModModelProvider extends ModelProvider {
         blockModels.registerSimpleItemModel(pane, paneItemModel);
     }
 
+
+
+    /* ======================================================= */
+    /* DOUBLE HEIGHT BERRY BUSH MODEL                          */
+    /* ======================================================= */
+
+    private void createFoulBerryBush(
+            BlockModelGenerators blockModels,
+            Block block) {
+
+        int maxAge = FoulBerryBushBlock.MAX_AGE;
+
+        int doubleHeightAge =
+                FoulBerryBushBlock.DOUBLE_HEIGHT_AGE;
+
+        Identifier[] lowerModels =
+                new Identifier[maxAge + 1];
+
+        Identifier[] upperModels =
+                new Identifier[maxAge + 1];
+
+        /* =================================================== */
+        /* SINGLE HEIGHT STAGES: 0, 1                          */
+        /* =================================================== */
+
+        for (int age = 0; age < doubleHeightAge; age++) {
+
+            String suffix = "_stage" + age;
+
+            lowerModels[age] =
+                    ModelTemplates.CROSS.createWithSuffix(
+                            block,
+                            suffix,
+                            TextureMapping.cross(
+                                    TextureMapping.getBlockTexture(
+                                            block,
+                                            suffix
+                                    )
+                            ),
+                            blockModels.modelOutput
+                    );
+
+            // Fallback for unused upper states.
+            upperModels[age] = lowerModels[age];
+        }
+
+        /* =================================================== */
+        /* DOUBLE HEIGHT STAGES: 2, 3, 4, 5                    */
+        /* =================================================== */
+
+        for (int age = doubleHeightAge; age <= maxAge; age++) {
+
+            String bottomSuffix =
+                    "_stage" + age + "_bottom";
+
+            String topSuffix =
+                    "_stage" + age + "_top";
+
+            // Lower half model
+            lowerModels[age] =
+                    ModelTemplates.CROSS.createWithSuffix(
+                            block,
+                            bottomSuffix,
+                            TextureMapping.cross(
+                                    TextureMapping.getBlockTexture(
+                                            block,
+                                            bottomSuffix
+                                    )
+                            ),
+                            blockModels.modelOutput
+                    );
+
+            // Upper half model
+            upperModels[age] =
+                    ModelTemplates.CROSS.createWithSuffix(
+                            block,
+                            topSuffix,
+                            TextureMapping.cross(
+                                    TextureMapping.getBlockTexture(
+                                            block,
+                                            topSuffix
+                                    )
+                            ),
+                            blockModels.modelOutput
+                    );
+        }
+
+        /* =================================================== */
+        /* BLOCKSTATE GENERATION                               */
+        /* =================================================== */
+
+        blockModels.blockStateOutput.accept(
+
+                MultiVariantGenerator.dispatch(block)
+
+                        .with(
+                                PropertyDispatch.initial(
+                                                FoulBerryBushBlock.AGE,
+                                                FoulBerryBushBlock.HALF
+                                        )
+
+                                        .generate((age, half) ->
+
+                                                BlockModelGenerators.plainVariant(
+
+                                                        half == DoubleBlockHalf.LOWER
+                                                                ? lowerModels[age]
+                                                                : upperModels[age]
+                                                )
+                                        )
+                        )
+        );
+    }
 
 
 
@@ -295,6 +410,25 @@ public class ModModelProvider extends ModelProvider {
                 BlueBerryBushBlock.AGE,
                 0, 1, 2, 3
         );
+
+        /* ======================================================= */
+        /* FOUL BERRY BUSH                                         */
+        /* ======================================================= */
+
+        createFoulBerryBush(
+                blockModels,
+                ModBlocks.FOUL_BERRY_BUSH.get()
+        );
+
+        /* ======================================================= */
+        /* FOUL BERRIES - ITEM                                     */
+        /* ======================================================= */
+
+        itemModels.generateFlatItem(
+                ModItems.FOUL_BERRIES.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
 
 
 

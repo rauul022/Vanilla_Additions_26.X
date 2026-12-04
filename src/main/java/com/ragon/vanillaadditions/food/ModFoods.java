@@ -23,6 +23,16 @@ public class ModFoods {
                     .saturationModifier(0.1f)
                     .build();
 
+    /* ======================================================= */
+    /* FOUL BERRIES                                            */
+    /* ======================================================= */
+
+    public static final FoodProperties FOUL_BERRIES =
+            new FoodProperties.Builder()
+                    .nutrition(2)
+                    .saturationModifier(0.1f)
+                    .build();
+
 
     /* ======================================================= */
     /* FOOD PROPERTIES */

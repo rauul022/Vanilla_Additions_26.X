@@ -98,6 +98,29 @@ public class ModBlocks {
                             .pushReaction(PushReaction.DESTROY)
             );
 
+    /* ======================================================= */
+    /* FOUL BERRY BUSH                                         */
+    /* ======================================================= */
+
+    public static final DeferredBlock<FoulBerryBushBlock> FOUL_BERRY_BUSH =
+            BLOCKS.registerBlock(
+                    "foul_berry_bush",
+                    FoulBerryBushBlock::new,
+                    properties -> properties
+                            .mapColor(MapColor.PLANT)
+                            .randomTicks()
+                            .noCollision()
+                            .noOcclusion()
+                            .sound(SoundType.SWEET_BERRY_BUSH)
+                            .pushReaction(PushReaction.DESTROY)
+            );
+
+
+
+
+
+
+
 
 
     /* ======================================================= */

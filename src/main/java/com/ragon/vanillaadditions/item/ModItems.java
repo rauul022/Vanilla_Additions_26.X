@@ -66,6 +66,21 @@ public class ModItems {
                     )
             );
 
+    /* ======================================================= */
+    /* FOUL BERRIES                                            */
+    /* ======================================================= */
+
+    public static final DeferredItem<BlockItem> FOUL_BERRIES =
+            ITEMS.registerItem(
+                    "foul_berries",
+                    properties -> new BlockItem(
+                            ModBlocks.FOUL_BERRY_BUSH.get(),
+                            properties
+                                    .useItemDescriptionPrefix()
+                                    .food(ModFoods.FOUL_BERRIES)
+                    )
+            );
+
 
 
 

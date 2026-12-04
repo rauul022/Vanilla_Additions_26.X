@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.block.custom.BlueBerryBushBlock;
+import com.ragon.vanillaadditions.block.custom.FoulBerryBushBlock;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
@@ -15,6 +16,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -66,6 +68,15 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         this.add(
                 ModBlocks.BLUE_BERRY_BUSH.get(),
                 this::createBlueBerryBushDrops
+        );
+
+        /* ======================================================= */
+        /* FOUL BERRY BUSH                                         */
+        /* ======================================================= */
+
+        this.add(
+                ModBlocks.FOUL_BERRY_BUSH.get(),
+                this::createFoulBerryBushDrops
         );
 
 
@@ -269,6 +280,67 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
         return this.applyExplosionDecay(block, table);
     }
+
+    private LootTable.Builder createFoulBerryBushDrops(
+            Block block) {
+
+        LootTable.Builder table = LootTable.lootTable();
+
+        for (int age = FoulBerryBushBlock.HARVEST_AGE;
+             age <= FoulBerryBushBlock.MAX_AGE;
+             age++) {
+
+            int minBerries =
+                    age == FoulBerryBushBlock.MAX_AGE ? 4 : 2;
+
+            int maxBerries =
+                    age == FoulBerryBushBlock.MAX_AGE ? 6 : 4;
+
+            table.withPool(
+
+                    LootPool.lootPool()
+
+                            .when(
+                                    LootItemBlockStatePropertyCondition
+                                            .hasBlockStateProperties(block)
+
+                                            .setProperties(
+                                                    StatePropertiesPredicate.Builder
+                                                            .properties()
+
+                                                            .hasProperty(
+                                                                    FoulBerryBushBlock.AGE,
+                                                                    age
+                                                            )
+
+                                                            .hasProperty(
+                                                                    FoulBerryBushBlock.HALF,
+                                                                    DoubleBlockHalf.LOWER
+                                                            )
+                                            )
+                            )
+
+                            .add(
+                                    LootItem.lootTableItem(
+                                            ModItems.FOUL_BERRIES.get()
+                                    )
+                            )
+
+                            .apply(
+                                    SetItemCountFunction.setCount(
+                                            UniformGenerator.between(
+                                                    minBerries,
+                                                    maxBerries
+                                            )
+                                    )
+                            )
+            );
+        }
+
+        return this.applyExplosionDecay(block, table);
+    }
+
+
 
 
 
