@@ -118,32 +118,76 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
 
 
-
         /* ======================================================= */
-        /* RUBY LOOT TABLES                                         */
+        /* GEODES                                                  */
         /* ======================================================= */
-
+        /* ======================================================= */
+        /* RUBY LOOT TABLES                                        */
+        /* ======================================================= */
         // Ruby Block
         dropSelf(ModBlocks.RUBY_BLOCK.get());
-
         // Budding Ruby: no drops
         add(ModBlocks.BUDDING_RUBY.get(), LootTable.lootTable());
-
         // Ruby Buds: Silk Touch
         add(ModBlocks.SMALL_RUBY_BUD.get(),
                 createSilkTouchOnlyTable(ModBlocks.SMALL_RUBY_BUD.get()));
-
         add(ModBlocks.MEDIUM_RUBY_BUD.get(),
                 createSilkTouchOnlyTable(ModBlocks.MEDIUM_RUBY_BUD.get()));
-
         add(ModBlocks.LARGE_RUBY_BUD.get(),
                 createSilkTouchOnlyTable(ModBlocks.LARGE_RUBY_BUD.get()));
-
         // Ruby Cluster: drops 4 shards (or the cluster with Silk Touch)
         add(ModBlocks.RUBY_CLUSTER.get(),
                 createSilkTouchDispatchTable(
                         ModBlocks.RUBY_CLUSTER.get(),
                         LootItem.lootTableItem(ModItems.RUBY_SHARD.get())
+                                .apply(SetItemCountFunction.setCount(
+                                        ConstantValue.exactly(4)
+                                ))
+                )
+        );
+        /* ======================================================= */
+        /* MORION LOOT TABLES                                      */
+        /* ======================================================= */
+        // Morion Block
+        dropSelf(ModBlocks.MORION_BLOCK.get());
+        // Budding Morion: no drops
+        add(ModBlocks.BUDDING_MORION.get(), LootTable.lootTable());
+        // Morion Buds: Silk Touch
+        add(ModBlocks.SMALL_MORION_BUD.get(),
+                createSilkTouchOnlyTable(ModBlocks.SMALL_MORION_BUD.get()));
+        add(ModBlocks.MEDIUM_MORION_BUD.get(),
+                createSilkTouchOnlyTable(ModBlocks.MEDIUM_MORION_BUD.get()));
+        add(ModBlocks.LARGE_MORION_BUD.get(),
+                createSilkTouchOnlyTable(ModBlocks.LARGE_MORION_BUD.get()));
+        // Morion Cluster: drops 4 shards (or the cluster with Silk Touch)
+        add(ModBlocks.MORION_CLUSTER.get(),
+                createSilkTouchDispatchTable(
+                        ModBlocks.MORION_CLUSTER.get(),
+                        LootItem.lootTableItem(ModItems.MORION_SHARD.get())
+                                .apply(SetItemCountFunction.setCount(
+                                        ConstantValue.exactly(4)
+                                ))
+                )
+        );
+        /* ======================================================= */
+        /* SAPPHIRE LOOT TABLES                                    */
+        /* ======================================================= */
+        // Sapphire Block
+        dropSelf(ModBlocks.SAPPHIRE_BLOCK.get());
+        // Budding Sapphire: no drops
+        add(ModBlocks.BUDDING_SAPPHIRE.get(), LootTable.lootTable());
+        // Sapphire Buds: Silk Touch
+        add(ModBlocks.SMALL_SAPPHIRE_BUD.get(),
+                createSilkTouchOnlyTable(ModBlocks.SMALL_SAPPHIRE_BUD.get()));
+        add(ModBlocks.MEDIUM_SAPPHIRE_BUD.get(),
+                createSilkTouchOnlyTable(ModBlocks.MEDIUM_SAPPHIRE_BUD.get()));
+        add(ModBlocks.LARGE_SAPPHIRE_BUD.get(),
+                createSilkTouchOnlyTable(ModBlocks.LARGE_SAPPHIRE_BUD.get()));
+        // Sapphire Cluster: drops 4 shards (or the cluster with Silk Touch)
+        add(ModBlocks.SAPPHIRE_CLUSTER.get(),
+                createSilkTouchDispatchTable(
+                        ModBlocks.SAPPHIRE_CLUSTER.get(),
+                        LootItem.lootTableItem(ModItems.SAPPHIRE_SHARD.get())
                                 .apply(SetItemCountFunction.setCount(
                                         ConstantValue.exactly(4)
                                 ))

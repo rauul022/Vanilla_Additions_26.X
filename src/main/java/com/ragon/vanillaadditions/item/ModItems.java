@@ -159,33 +159,66 @@ public class ModItems {
 
 
 
-
     /* ======================================================= */
-    /* RUBY ITEMS                                               */
+    /* GEODES                                                  */
     /* ======================================================= */
-
+    /* ======================================================= */
+    /* RUBY ITEMS                                              */
+    /* ======================================================= */
     // Ruby Shard
     public static final DeferredItem<Item> RUBY_SHARD =
             ITEMS.registerSimpleItem("ruby_shard");
-
     // Block Items
     public static final DeferredItem<BlockItem> RUBY_BLOCK =
             ITEMS.registerSimpleBlockItem("ruby_block", ModBlocks.RUBY_BLOCK);
-
     public static final DeferredItem<BlockItem> BUDDING_RUBY =
             ITEMS.registerSimpleBlockItem("budding_ruby", ModBlocks.BUDDING_RUBY);
-
     public static final DeferredItem<BlockItem> SMALL_RUBY_BUD =
             ITEMS.registerSimpleBlockItem("small_ruby_bud", ModBlocks.SMALL_RUBY_BUD);
-
     public static final DeferredItem<BlockItem> MEDIUM_RUBY_BUD =
             ITEMS.registerSimpleBlockItem("medium_ruby_bud", ModBlocks.MEDIUM_RUBY_BUD);
-
     public static final DeferredItem<BlockItem> LARGE_RUBY_BUD =
             ITEMS.registerSimpleBlockItem("large_ruby_bud", ModBlocks.LARGE_RUBY_BUD);
-
     public static final DeferredItem<BlockItem> RUBY_CLUSTER =
             ITEMS.registerSimpleBlockItem("ruby_cluster", ModBlocks.RUBY_CLUSTER);
+    /* ======================================================= */
+    /* MORION ITEMS                                              */
+    /* ======================================================= */
+    // Morion Shard
+    public static final DeferredItem<Item> MORION_SHARD =
+            ITEMS.registerSimpleItem("morion_shard");
+    // Block Items
+    public static final DeferredItem<BlockItem> MORION_BLOCK =
+            ITEMS.registerSimpleBlockItem("morion_block", ModBlocks.MORION_BLOCK);
+    public static final DeferredItem<BlockItem> BUDDING_MORION =
+            ITEMS.registerSimpleBlockItem("budding_morion", ModBlocks.BUDDING_MORION);
+    public static final DeferredItem<BlockItem> SMALL_MORION_BUD =
+            ITEMS.registerSimpleBlockItem("small_morion_bud", ModBlocks.SMALL_MORION_BUD);
+    public static final DeferredItem<BlockItem> MEDIUM_MORION_BUD =
+            ITEMS.registerSimpleBlockItem("medium_morion_bud", ModBlocks.MEDIUM_MORION_BUD);
+    public static final DeferredItem<BlockItem> LARGE_MORION_BUD =
+            ITEMS.registerSimpleBlockItem("large_morion_bud", ModBlocks.LARGE_MORION_BUD);
+    public static final DeferredItem<BlockItem> MORION_CLUSTER =
+            ITEMS.registerSimpleBlockItem("morion_cluster", ModBlocks.MORION_CLUSTER);
+    /* ======================================================= */
+    /* SAPPHIRE ITEMS                                              */
+    /* ======================================================= */
+    // Sapphire Shard
+    public static final DeferredItem<Item> SAPPHIRE_SHARD =
+            ITEMS.registerSimpleItem("sapphire_shard");
+    // Block Items
+    public static final DeferredItem<BlockItem> SAPPHIRE_BLOCK =
+            ITEMS.registerSimpleBlockItem("sapphire_block", ModBlocks.SAPPHIRE_BLOCK);
+    public static final DeferredItem<BlockItem> BUDDING_SAPPHIRE =
+            ITEMS.registerSimpleBlockItem("budding_sapphire", ModBlocks.BUDDING_SAPPHIRE);
+    public static final DeferredItem<BlockItem> SMALL_SAPPHIRE_BUD =
+            ITEMS.registerSimpleBlockItem("small_sapphire_bud", ModBlocks.SMALL_SAPPHIRE_BUD);
+    public static final DeferredItem<BlockItem> MEDIUM_SAPPHIRE_BUD =
+            ITEMS.registerSimpleBlockItem("medium_sapphire_bud", ModBlocks.MEDIUM_SAPPHIRE_BUD);
+    public static final DeferredItem<BlockItem> LARGE_SAPPHIRE_BUD =
+            ITEMS.registerSimpleBlockItem("large_sapphire_bud", ModBlocks.LARGE_SAPPHIRE_BUD);
+    public static final DeferredItem<BlockItem> SAPPHIRE_CLUSTER =
+            ITEMS.registerSimpleBlockItem("sapphire_cluster", ModBlocks.SAPPHIRE_CLUSTER);
 
 
 

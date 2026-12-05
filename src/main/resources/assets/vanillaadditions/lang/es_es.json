@@ -37,6 +37,7 @@
   "block.vanillaadditions.orange_leaves": "Hojas de naranjo",
 
 
+
   "item.vanillaadditions.ruby_shard": "Fragmento de rubí",
   "block.vanillaadditions.ruby_block": "Bloque de rubí",
   "block.vanillaadditions.budding_ruby": "Rubí en ciernes",
@@ -44,6 +45,21 @@
   "block.vanillaadditions.medium_ruby_bud": "Brote mediano de rubí",
   "block.vanillaadditions.large_ruby_bud": "Brote grande de rubí",
   "block.vanillaadditions.ruby_cluster": "Cúmulo de rubí",
+  "item.vanillaadditions.morion_shard": "Fragmento de morión",
+  "block.vanillaadditions.morion_block": "Bloque de morión",
+  "block.vanillaadditions.budding_morion": "Morión en ciernes",
+  "block.vanillaadditions.small_morion_bud": "Brote pequeño de morión",
+  "block.vanillaadditions.medium_morion_bud": "Brote mediano de morión",
+  "block.vanillaadditions.large_morion_bud": "Brote grande de morión",
+  "block.vanillaadditions.morion_cluster": "Cúmulo de morión",
+  "item.vanillaadditions.sapphire_shard": "Fragmento de zafiro",
+  "block.vanillaadditions.sapphire_block": "Bloque de zafiro",
+  "block.vanillaadditions.budding_sapphire": "Zafiro en ciernes",
+  "block.vanillaadditions.small_sapphire_bud": "Brote pequeño de zafiro",
+  "block.vanillaadditions.medium_sapphire_bud": "Brote mediano de zafiro",
+  "block.vanillaadditions.large_sapphire_bud": "Brote grande de zafiro",
+  "block.vanillaadditions.sapphire_cluster": "Cúmulo de zafiro",
+
 
 
   "block.vanillaadditions.metal_framed_glass": "Cristal con marco metálico",

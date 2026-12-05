@@ -146,11 +146,12 @@ public class ModBlocks {
 
 
 
-
     /* ======================================================= */
-    /* RUBY BLOCKS                                              */
+    /* GEODES                                                  */
     /* ======================================================= */
-
+    /* ======================================================= */
+    /* RUBY BLOCKS                                             */
+    /* ======================================================= */
     // Ruby Block
     public static final DeferredBlock<Block> RUBY_BLOCK =
             BLOCKS.registerBlock("ruby_block",
@@ -160,7 +161,6 @@ public class ModBlocks {
                                     .sound(SoundType.AMETHYST)
                     )
             );
-
     // Budding Ruby
     public static final DeferredBlock<RubyBuddingBlock> BUDDING_RUBY =
             BLOCKS.registerBlock("budding_ruby",
@@ -171,7 +171,6 @@ public class ModBlocks {
                                     .randomTicks()
                     )
             );
-
     // Small Ruby Bud
     public static final DeferredBlock<AmethystClusterBlock> SMALL_RUBY_BUD =
             BLOCKS.registerBlock("small_ruby_bud",
@@ -185,7 +184,6 @@ public class ModBlocks {
                                     .pushReaction(PushReaction.DESTROY)
                     )
             );
-
     // Medium Ruby Bud
     public static final DeferredBlock<AmethystClusterBlock> MEDIUM_RUBY_BUD =
             BLOCKS.registerBlock("medium_ruby_bud",
@@ -199,7 +197,6 @@ public class ModBlocks {
                                     .pushReaction(PushReaction.DESTROY)
                     )
             );
-
     // Large Ruby Bud
     public static final DeferredBlock<AmethystClusterBlock> LARGE_RUBY_BUD =
             BLOCKS.registerBlock("large_ruby_bud",
@@ -213,7 +210,6 @@ public class ModBlocks {
                                     .pushReaction(PushReaction.DESTROY)
                     )
             );
-
     // Ruby Cluster
     public static final DeferredBlock<AmethystClusterBlock> RUBY_CLUSTER =
             BLOCKS.registerBlock("ruby_cluster",
@@ -228,6 +224,155 @@ public class ModBlocks {
                     )
             );
 
+    /* ======================================================= */
+    /* MORION BLOCKS                                           */
+    /* ======================================================= */
+    // Morion Block
+    public static final DeferredBlock<Block> MORION_BLOCK =
+            BLOCKS.registerBlock("morion_block",
+                    properties -> new Block(
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.AMETHYST)
+                    )
+            );
+    // Budding Morion
+    public static final DeferredBlock<MorionBuddingBlock> BUDDING_MORION =
+            BLOCKS.registerBlock("budding_morion",
+                    properties -> new MorionBuddingBlock(
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.AMETHYST)
+                                    .randomTicks()
+                    )
+            );
+    // Small Morion Bud
+    public static final DeferredBlock<AmethystClusterBlock> SMALL_MORION_BUD =
+            BLOCKS.registerBlock("small_morion_bud",
+                    properties -> new AmethystClusterBlock(
+                            3, 4,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.SMALL_AMETHYST_BUD)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 1)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
+    // Medium Morion Bud
+    public static final DeferredBlock<AmethystClusterBlock> MEDIUM_MORION_BUD =
+            BLOCKS.registerBlock("medium_morion_bud",
+                    properties -> new AmethystClusterBlock(
+                            4, 3,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.MEDIUM_AMETHYST_BUD)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 2)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
+    // Large Morion Bud
+    public static final DeferredBlock<AmethystClusterBlock> LARGE_MORION_BUD =
+            BLOCKS.registerBlock("large_morion_bud",
+                    properties -> new AmethystClusterBlock(
+                            5, 3,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.LARGE_AMETHYST_BUD)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 4)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
+    // Morion Cluster
+    public static final DeferredBlock<AmethystClusterBlock> MORION_CLUSTER =
+            BLOCKS.registerBlock("morion_cluster",
+                    properties -> new AmethystClusterBlock(
+                            7, 3,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.AMETHYST_CLUSTER)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 5)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
+
+    /* ======================================================= */
+    /* SAPPHIRE BLOCKS                                         */
+    /* ======================================================= */
+    // Sapphire Block
+    public static final DeferredBlock<Block> SAPPHIRE_BLOCK =
+            BLOCKS.registerBlock("sapphire_block",
+                    properties -> new Block(
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.AMETHYST)
+                    )
+            );
+    // Budding Sapphire
+    public static final DeferredBlock<SapphireBuddingBlock> BUDDING_SAPPHIRE =
+            BLOCKS.registerBlock("budding_sapphire",
+                    properties -> new SapphireBuddingBlock(
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.AMETHYST)
+                                    .randomTicks()
+                    )
+            );
+    // Small Sapphire Bud
+    public static final DeferredBlock<AmethystClusterBlock> SMALL_SAPPHIRE_BUD =
+            BLOCKS.registerBlock("small_sapphire_bud",
+                    properties -> new AmethystClusterBlock(
+                            3, 4,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.SMALL_AMETHYST_BUD)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 1)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
+    // Medium Sapphire Bud
+    public static final DeferredBlock<AmethystClusterBlock> MEDIUM_SAPPHIRE_BUD =
+            BLOCKS.registerBlock("medium_sapphire_bud",
+                    properties -> new AmethystClusterBlock(
+                            4, 3,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.MEDIUM_AMETHYST_BUD)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 2)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
+    // Large Sapphire Bud
+    public static final DeferredBlock<AmethystClusterBlock> LARGE_SAPPHIRE_BUD =
+            BLOCKS.registerBlock("large_sapphire_bud",
+                    properties -> new AmethystClusterBlock(
+                            5, 3,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.LARGE_AMETHYST_BUD)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 4)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
+    // Sapphire Cluster
+    public static final DeferredBlock<AmethystClusterBlock> SAPPHIRE_CLUSTER =
+            BLOCKS.registerBlock("sapphire_cluster",
+                    properties -> new AmethystClusterBlock(
+                            7, 3,
+                            properties
+                                    .strength(1.5f)
+                                    .sound(SoundType.AMETHYST_CLUSTER)
+                                    .noOcclusion()
+                                    .lightLevel(state -> 5)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
 
 
 

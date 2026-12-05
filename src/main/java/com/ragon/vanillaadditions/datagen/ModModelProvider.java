@@ -515,15 +515,15 @@ public class ModModelProvider extends ModelProvider {
 
 
 
-
         /* ======================================================= */
-        /* RUBY MODELS                                              */
+        /* GEODES                                                  */
         /* ======================================================= */
-
+        /* ======================================================= */
+        /* RUBY MODELS                                             */
+        /* ======================================================= */
         // Solid blocks
         blockModels.createTrivialCube(ModBlocks.RUBY_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.BUDDING_RUBY.get());
-
         // Ruby crystals
         blockModels.createAmethystCluster(ModBlocks.SMALL_RUBY_BUD.get());
         blockModels.createAmethystCluster(ModBlocks.MEDIUM_RUBY_BUD.get());
@@ -534,10 +534,51 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.MEDIUM_RUBY_BUD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.LARGE_RUBY_BUD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.RUBY_CLUSTER.get(), ModelTemplates.FLAT_ITEM);
-
         // Ruby Shard
         itemModels.generateFlatItem(
                 ModItems.RUBY_SHARD.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+        /* ======================================================= */
+        /* MORION MODELS                                           */
+        /* ======================================================= */
+        // Solid blocks
+        blockModels.createTrivialCube(ModBlocks.MORION_BLOCK.get());
+        blockModels.createTrivialCube(ModBlocks.BUDDING_MORION.get());
+        // Morion crystals
+        blockModels.createAmethystCluster(ModBlocks.SMALL_MORION_BUD.get());
+        blockModels.createAmethystCluster(ModBlocks.MEDIUM_MORION_BUD.get());
+        blockModels.createAmethystCluster(ModBlocks.LARGE_MORION_BUD.get());
+        blockModels.createAmethystCluster(ModBlocks.MORION_CLUSTER.get());
+        // Morion crystals - Item Models (2D)
+        itemModels.generateFlatItem(ModItems.SMALL_MORION_BUD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MEDIUM_MORION_BUD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.LARGE_MORION_BUD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MORION_CLUSTER.get(), ModelTemplates.FLAT_ITEM);
+        // Morion Shard
+        itemModels.generateFlatItem(
+                ModItems.MORION_SHARD.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+        /* ======================================================= */
+        /* SAPPHIRE MODELS                                         */
+        /* ======================================================= */
+        // Solid blocks
+        blockModels.createTrivialCube(ModBlocks.SAPPHIRE_BLOCK.get());
+        blockModels.createTrivialCube(ModBlocks.BUDDING_SAPPHIRE.get());
+        // Sapphire crystals
+        blockModels.createAmethystCluster(ModBlocks.SMALL_SAPPHIRE_BUD.get());
+        blockModels.createAmethystCluster(ModBlocks.MEDIUM_SAPPHIRE_BUD.get());
+        blockModels.createAmethystCluster(ModBlocks.LARGE_SAPPHIRE_BUD.get());
+        blockModels.createAmethystCluster(ModBlocks.SAPPHIRE_CLUSTER.get());
+        // Sapphire crystals - Item Models (2D)
+        itemModels.generateFlatItem(ModItems.SMALL_SAPPHIRE_BUD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MEDIUM_SAPPHIRE_BUD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.LARGE_SAPPHIRE_BUD.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.SAPPHIRE_CLUSTER.get(), ModelTemplates.FLAT_ITEM);
+        // Sapphire Shard
+        itemModels.generateFlatItem(
+                ModItems.SAPPHIRE_SHARD.get(),
                 ModelTemplates.FLAT_ITEM
         );
 

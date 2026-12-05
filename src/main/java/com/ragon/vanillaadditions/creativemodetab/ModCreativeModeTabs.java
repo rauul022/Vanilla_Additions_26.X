@@ -61,9 +61,13 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.RAW_LEAD);
                                 output.accept(ModItems.LEAD_INGOT);
 
-
+                                /* GEODES */
                                 /* RUBY */
                                 output.accept(ModItems.RUBY_SHARD.get());
+                                /* MORION */
+                                output.accept(ModItems.MORION_SHARD.get());
+                                /* SAPPHIRE */
+                                output.accept(ModItems.SAPPHIRE_SHARD.get());
 
 
                                 /* ======================================================= */
@@ -115,7 +119,7 @@ public class ModCreativeModeTabs {
 
 
 
-
+                                /* GEODES */
                                 /* RUBY */
                                 output.accept(ModItems.RUBY_BLOCK.get());
                                 output.accept(ModItems.BUDDING_RUBY.get());
@@ -123,6 +127,20 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.MEDIUM_RUBY_BUD.get());
                                 output.accept(ModItems.LARGE_RUBY_BUD.get());
                                 output.accept(ModItems.RUBY_CLUSTER.get());
+                                /* MORION */
+                                output.accept(ModItems.MORION_BLOCK.get());
+                                output.accept(ModItems.BUDDING_MORION.get());
+                                output.accept(ModItems.SMALL_MORION_BUD.get());
+                                output.accept(ModItems.MEDIUM_MORION_BUD.get());
+                                output.accept(ModItems.LARGE_MORION_BUD.get());
+                                output.accept(ModItems.MORION_CLUSTER.get());
+                                /* SAPPHIRE */
+                                output.accept(ModItems.SAPPHIRE_BLOCK.get());
+                                output.accept(ModItems.BUDDING_SAPPHIRE.get());
+                                output.accept(ModItems.SMALL_SAPPHIRE_BUD.get());
+                                output.accept(ModItems.MEDIUM_SAPPHIRE_BUD.get());
+                                output.accept(ModItems.LARGE_SAPPHIRE_BUD.get());
+                                output.accept(ModItems.SAPPHIRE_CLUSTER.get());
 
 
 
