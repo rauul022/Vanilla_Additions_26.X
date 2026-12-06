@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -177,49 +178,111 @@ public class ModCreativeModeTabs {
 
 
 
-                                /* ======================================================= */
-                                /* TERRACOTTA & TERRACOTTA BRICKS */
-                                /* ======================================================= */
-                                /* VANILLA TERRACOTTA - STAIRS AND SLABS */
-                                output.accept(ModBlocks.TERRACOTTA_STAIRS);
-                                output.accept(ModBlocks.TERRACOTTA_SLAB);
-                                for (DyeColor color : COLOR_ORDER) {
-                                    output.accept(ModBlocks.VANILLA_TERRACOTTA_STAIRS.get(color));
-                                    output.accept(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color));
-                                }
-                                /* TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
-                                output.accept(ModBlocks.TERRACOTTA_BRICKS);
-                                output.accept(ModBlocks.TERRACOTTA_BRICK_STAIRS);
-                                output.accept(ModBlocks.TERRACOTTA_BRICK_SLAB);
-                                for (DyeColor color : COLOR_ORDER) {
-                                    // Full block
-                                    output.accept(ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color));
-                                    // Stairs
-                                    output.accept(ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color));
-                                    // Slab
-                                    output.accept(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color));
-                                }
-
-
 
 
                             }).build());
 
-// PARA HACER UNA PARA LOS BLOQUES:
-//    public static final Supplier<CreativeModeTab> AZURITE_BLOCKS_TAB = CREATIVE_MODE_TABS.register("azurite_blocks_tab",
-//            () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.AZURITE_BLOCK.get()))
-//                    .title(Component.translatable("creativetab.tutorialmod.azurite_blocks"))
-//                    .displayItems((itemDisplayParameters, output) -> {
-//                        output.accept(ModBlocks.AZURITE_BLOCK);
-//                        output.accept(ModBlocks.RAW_AZURITE_BLOCK);
-//
-//                        output.accept(ModBlocks.AZURITE_ORE);
-//                        output.accept(ModBlocks.AZURITE_DEEPSLATE_ORE);
-//                        output.accept(ModBlocks.AZURITE_NETHER_ORE);
-//                        output.accept(ModBlocks.AZURITE_END_ORE);
-//
-//
-//                    }).build());
+
+
+    /* ======================================================= */
+    /* TERRACOTTA CREATIVE TAB                                  */
+    /* ======================================================= */
+
+    public static final Supplier<CreativeModeTab> TERRACOTTA_TAB =
+            CREATIVE_MODE_TABS.register(
+                    "terracotta_tab",
+                    () -> CreativeModeTab.builder()
+
+                            .icon(() -> new ItemStack(
+                                    ModBlocks.TERRACOTTA_BRICKS.get()))
+
+                            .title(Component.translatable(
+                                    "creativetab.vanillaadditions.terracotta"))
+
+                            .displayItems((parameters, output) -> {
+
+                                /* ============================== */
+                                /* UNCOLOURED TERRACOTTA          */
+                                /* ============================== */
+
+                                output.accept(Blocks.TERRACOTTA);
+
+                                output.accept(
+                                        ModBlocks.TERRACOTTA_STAIRS.get());
+
+                                output.accept(
+                                        ModBlocks.TERRACOTTA_SLAB.get());
+
+                                output.accept(
+                                        ModBlocks.TERRACOTTA_WALL.get());
+
+                                output.accept(
+                                        ModBlocks.TERRACOTTA_BRICKS.get());
+
+                                output.accept(
+                                        ModBlocks.TERRACOTTA_BRICK_STAIRS.get());
+
+                                output.accept(
+                                        ModBlocks.TERRACOTTA_BRICK_SLAB.get());
+
+                                output.accept(
+                                        ModBlocks.TERRACOTTA_BRICK_WALL.get());
+
+                                output.accept(
+                                        ModBlocks.TERRACOTTA_SHINGLES.get());
+
+
+                                /* ============================== */
+                                /* COLOURED TERRACOTTA            */
+                                /* ============================== */
+
+                                for (DyeColor color : COLOR_ORDER) {
+
+                                    // Vanilla terracotta
+                                    output.accept(
+                                            ModBlocks.getVanillaTerracotta(color));
+
+                                    output.accept(
+                                            ModBlocks.VANILLA_TERRACOTTA_STAIRS
+                                                    .get(color).get());
+
+                                    output.accept(
+                                            ModBlocks.VANILLA_TERRACOTTA_SLABS
+                                                    .get(color).get());
+
+                                    output.accept(
+                                            ModBlocks.VANILLA_TERRACOTTA_WALLS
+                                                    .get(color).get());
+
+
+                                    // Terracotta bricks
+                                    output.accept(
+                                            ModBlocks.COLOURED_TERRACOTTA_BRICKS
+                                                    .get(color).get());
+
+                                    output.accept(
+                                            ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS
+                                                    .get(color).get());
+
+                                    output.accept(
+                                            ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS
+                                                    .get(color).get());
+
+                                    output.accept(
+                                            ModBlocks.COLOURED_TERRACOTTA_BRICK_WALLS
+                                                    .get(color).get());
+
+
+                                    // Terracotta shingles
+                                    output.accept(
+                                            ModBlocks.COLOURED_TERRACOTTA_SHINGLES
+                                                    .get(color).get());
+                                }
+
+                            })
+
+                            .build()
+            );
 
 
     public static void register(IEventBus eventBus) {

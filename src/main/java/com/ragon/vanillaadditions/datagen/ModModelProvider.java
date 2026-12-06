@@ -616,18 +616,33 @@ public class ModModelProvider extends ModelProvider {
         );
 
         /* ======================================================= */
+        /* TERRACOTTA SHINGLES                                      */
+        /* ======================================================= */
+        // Uncoloured terracotta shingles
+        blockModels.createTrivialCube(
+                ModBlocks.TERRACOTTA_SHINGLES.get());
+        // Coloured terracotta shingles
+        for (DyeColor color : DyeColor.values()) {
+
+            blockModels.createTrivialCube(
+                    ModBlocks.COLOURED_TERRACOTTA_SHINGLES.get(color).get());
+        }
+
+        /* ======================================================= */
         /* VANILLA TERRACOTTA - STAIRS AND SLABS */
         /* ======================================================= */
         /* NORMAL VANILLA TERRACOTTA  */
         blockModels.familyWithExistingFullBlock(Blocks.TERRACOTTA)
                 .stairs(ModBlocks.TERRACOTTA_STAIRS.get())
-                .slab(ModBlocks.TERRACOTTA_SLAB.get());
+                .slab(ModBlocks.TERRACOTTA_SLAB.get())
+                .wall(ModBlocks.TERRACOTTA_WALL.get());
         /* COLOURED VANILLA TERRACOTTA STAIRS AND SLABS */
         for (DyeColor color : DyeColor.values()) {
             Block baseBlock = ModBlocks.getVanillaTerracotta(color);
             blockModels.familyWithExistingFullBlock(baseBlock)
                     .stairs(ModBlocks.VANILLA_TERRACOTTA_STAIRS.get(color).get())
-                    .slab(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get());
+                    .slab(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get())
+                    .wall(ModBlocks.VANILLA_TERRACOTTA_WALLS.get(color).get());
         }
 
         /* ======================================================= */
@@ -637,15 +652,16 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.TERRACOTTA_BRICKS.get());
         blockModels.familyWithExistingFullBlock(ModBlocks.TERRACOTTA_BRICKS.get())
                 .stairs(ModBlocks.TERRACOTTA_BRICK_STAIRS.get())
-                .slab(ModBlocks.TERRACOTTA_BRICK_SLAB.get());
-
+                .slab(ModBlocks.TERRACOTTA_BRICK_SLAB.get())
+                .wall(ModBlocks.TERRACOTTA_BRICK_WALL.get());
         /* COLOURED TERRACOTTA BRICKS BLOCK, STAIRS AND SLABS */
         for (DyeColor color : DyeColor.values()) {
             blockModels.familyWithExistingFullBlock(
                             ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get()
                     )
                     .stairs(ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color).get())
-                    .slab(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get());
+                    .slab(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get())
+                    .wall(ModBlocks.COLOURED_TERRACOTTA_BRICK_WALLS.get(color).get());
         }
 
 

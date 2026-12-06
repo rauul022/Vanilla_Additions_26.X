@@ -458,6 +458,33 @@ public class ModBlocks {
 
 
 
+
+    /* ======================================================= */
+    /* TERRACOTTA SHINGLES                                      */
+    /* ======================================================= */
+    /* NORMAL TERRACOTTA SHINGLES - BLOCK */
+    public static final DeferredBlock<Block> TERRACOTTA_SHINGLES =
+            registerBlock("terracotta_shingles",
+                    properties -> new Block(properties.strength(4f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.STONE)));
+    /* COLOURED TERRACOTTA SHINGLES - BLOCKS */
+    public static final Map<DyeColor, DeferredBlock<Block>>
+            COLOURED_TERRACOTTA_SHINGLES = new EnumMap<>(DyeColor.class);
+    static {
+        for (DyeColor color : DyeColor.values()) {
+            String name = color.getName() + "_terracotta_shingles";
+            DeferredBlock<Block> block = registerBlock(
+                    name,
+                    properties -> new Block(properties
+                            .strength(4f)
+                            .requiresCorrectToolForDrops()
+                            .sound(SoundType.STONE))
+            );
+            COLOURED_TERRACOTTA_SHINGLES.put(color, block);
+        }
+    }
+
     /* ======================================================= */
     /* VANILLA TERRACOTTA - STAIRS AND SLABS */
     /* ======================================================= */
@@ -485,11 +512,21 @@ public class ModBlocks {
                             .sound(SoundType.STONE)
             )
     );
+    public static final DeferredBlock<WallBlock> TERRACOTTA_WALL =
+            registerBlock("terracotta_wall",
+                    properties -> new WallBlock(
+                            properties
+                                    .strength(1.25f, 4.2f)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.STONE)
+                    ));
     /* COLOURED VANILLA TERRACOTTA STAIRS AND SLABS */
     public static final Map<DyeColor, DeferredBlock<StairBlock>>
             VANILLA_TERRACOTTA_STAIRS = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, DeferredBlock<SlabBlock>>
             VANILLA_TERRACOTTA_SLABS = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, DeferredBlock<WallBlock>>
+            VANILLA_TERRACOTTA_WALLS = new EnumMap<>(DyeColor.class);
     static {
         for (DyeColor color : DyeColor.values()) {
             // Get vanilla terracotta block
@@ -515,6 +552,16 @@ public class ModBlocks {
                     )
             );
             VANILLA_TERRACOTTA_SLABS.put(color, slab);
+            // Walls
+            DeferredBlock<WallBlock> wall = registerBlock(
+                    color.getName() + "_terracotta_wall",
+                    properties -> new WallBlock(
+                            properties.strength(1.25f, 4.2f)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.STONE)
+                    )
+            );
+            VANILLA_TERRACOTTA_WALLS.put(color, wall);
         }
     }
 
@@ -544,6 +591,14 @@ public class ModBlocks {
                             .sound(SoundType.STONE)
             )
     );
+    public static final DeferredBlock<WallBlock> TERRACOTTA_BRICK_WALL =
+            registerBlock("terracotta_brick_wall",
+                    properties -> new WallBlock(
+                            properties
+                                    .strength(4.0f)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.STONE)
+                    ));
     /* COLOURED TERRACOTTA BRICKS - BLOCKS */
     public static final Map<DyeColor, DeferredBlock<Block>>
             COLOURED_TERRACOTTA_BRICKS = new EnumMap<>(DyeColor.class);
@@ -565,6 +620,8 @@ public class ModBlocks {
             COLOURED_TERRACOTTA_BRICK_STAIRS = new EnumMap<>(DyeColor.class);
     public static final Map<DyeColor, DeferredBlock<SlabBlock>>
             COLOURED_TERRACOTTA_BRICK_SLABS = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, DeferredBlock<WallBlock>>
+            COLOURED_TERRACOTTA_BRICK_WALLS = new EnumMap<>(DyeColor.class);
     static {
         for (DyeColor color : DyeColor.values()) {
             // Base block
@@ -590,6 +647,16 @@ public class ModBlocks {
                     )
             );
             COLOURED_TERRACOTTA_BRICK_SLABS.put(color, slab);
+            // Walls
+            DeferredBlock<WallBlock> wall = registerBlock(
+                    color.getName() + "_terracotta_brick_wall",
+                    properties -> new WallBlock(
+                            properties.strength(4f)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.STONE)
+                    )
+            );
+            COLOURED_TERRACOTTA_BRICK_WALLS.put(color, wall);
         }
     }
 

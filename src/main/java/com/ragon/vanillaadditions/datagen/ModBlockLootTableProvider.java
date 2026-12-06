@@ -238,6 +238,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.TERRACOTTA_STAIRS.get());
         // Slab
         add(ModBlocks.TERRACOTTA_SLAB.get(),createSlabItemTable(ModBlocks.TERRACOTTA_SLAB.get()));
+        // Wall
+        dropSelf(ModBlocks.TERRACOTTA_WALL.get());
         /* COLOURED VANILLA TERRACOTTA */
         for (DyeColor color : DyeColor.values()) {
             // Stairs
@@ -245,6 +247,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
             // Slabs
             add(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get(),
                     createSlabItemTable(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get()));
+            // Walls
+            dropSelf(ModBlocks.VANILLA_TERRACOTTA_WALLS.get(color).get());
         }
 
         /* ======================================================= */
@@ -258,6 +262,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         // Slab
         add(ModBlocks.TERRACOTTA_BRICK_SLAB.get(),
                 createSlabItemTable(ModBlocks.TERRACOTTA_BRICK_SLAB.get()));
+        // Wall
+        dropSelf(ModBlocks.TERRACOTTA_BRICK_WALL.get());
         /* COLOURED TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
         for (DyeColor color : DyeColor.values()) {
             // Full block
@@ -267,6 +273,17 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
             // Slabs
             add(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get(),
                     createSlabItemTable(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get()));
+            // Walls
+            dropSelf(ModBlocks.COLOURED_TERRACOTTA_BRICK_WALLS.get(color).get());
+        }
+
+        /* ======================================================= */
+        /* TERRACOTTA SHINGLES - LOOT TABLES                        */
+        /* ======================================================= */
+        dropSelf(ModBlocks.TERRACOTTA_SHINGLES.get());
+        for (DyeColor color : DyeColor.values()) {
+            dropSelf(
+                    ModBlocks.COLOURED_TERRACOTTA_SHINGLES.get(color).get());
         }
     }
 

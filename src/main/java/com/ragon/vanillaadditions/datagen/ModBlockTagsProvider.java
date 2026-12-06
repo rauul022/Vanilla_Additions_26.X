@@ -84,12 +84,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         // Normal terracotta - stairs and slabs
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.getRk(ModBlocks.TERRACOTTA_STAIRS.get()))
-                .add(ModBlocks.getRk(ModBlocks.TERRACOTTA_SLAB.get()));
+                .add(ModBlocks.getRk(ModBlocks.TERRACOTTA_SLAB.get()))
+                .add(ModBlocks.getRk(ModBlocks.TERRACOTTA_WALL.get()));
         // Coloured vanilla terracotta - stairs and slabs
         for (DyeColor color : DyeColor.values()) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
                     .add(ModBlocks.getRk(ModBlocks.VANILLA_TERRACOTTA_STAIRS.get(color).get()))
-                    .add(ModBlocks.getRk(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get()));
+                    .add(ModBlocks.getRk(ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get()))
+                    .add(ModBlocks.getRk(ModBlocks.VANILLA_TERRACOTTA_WALLS.get(color).get()));
         }
         /* ======================================================= */
         /* TERRACOTTA BRICKS */
@@ -98,13 +100,33 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.getRk(ModBlocks.TERRACOTTA_BRICKS.get()))
                 .add(ModBlocks.getRk(ModBlocks.TERRACOTTA_BRICK_STAIRS.get()))
-                .add(ModBlocks.getRk(ModBlocks.TERRACOTTA_BRICK_SLAB.get()));
+                .add(ModBlocks.getRk(ModBlocks.TERRACOTTA_BRICK_SLAB.get()))
+                .add(ModBlocks.getRk(ModBlocks.TERRACOTTA_BRICK_WALL.get()));
         /* COLOURED TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
         for (DyeColor color : DyeColor.values()) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
                     .add(ModBlocks.getRk(ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get()))
                     .add(ModBlocks.getRk(ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color).get()))
-                    .add(ModBlocks.getRk(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get()));
+                    .add(ModBlocks.getRk(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get()))
+                    .add(ModBlocks.getRk(ModBlocks.COLOURED_TERRACOTTA_BRICK_WALLS.get(color).get()));
+        }
+        /* ======================================================= */
+        /* TERRACOTTA - WALLS                                      */
+        /* ======================================================= */
+        /* NORMAL TERRACOTTA WALLS */
+        tag(BlockTags.WALLS).add(ModBlocks.TERRACOTTA_WALL.getKey(),ModBlocks.TERRACOTTA_BRICK_WALL.getKey());
+        /* COLOURED TERRACOTTA WALLS */
+        for (DyeColor color : DyeColor.values()) {
+            tag(BlockTags.WALLS).add(
+                            ModBlocks.VANILLA_TERRACOTTA_WALLS.get(color).getKey(),
+                            ModBlocks.COLOURED_TERRACOTTA_BRICK_WALLS.get(color).getKey());
+        }
+        /* ======================================================= */
+        /* TERRACOTTA SHINGLES */
+        /* ======================================================= */
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.getRk(ModBlocks.TERRACOTTA_SHINGLES.get()));
+        for (DyeColor color : DyeColor.values()) {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.getRk(ModBlocks.COLOURED_TERRACOTTA_SHINGLES.get(color).get()));
         }
     }
 }

@@ -33,6 +33,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 Identifier.withDefaultNamespace("sulfur_cube_swallowable")
         ))
                 .add(ModItems.getRK(ModBlocks.TERRACOTTA_BRICKS.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.TERRACOTTA_SHINGLES.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.LEAD_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.DEEPSLATE_LEAD_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.RAW_LEAD_BLOCK.get().asItem()));
@@ -53,16 +54,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             tag(ItemTags.create(
                     Identifier.withDefaultNamespace("sulfur_cube_swallowable")
             ))
-                    .add(ModItems.getRK(
-                            ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get().asItem()
-                    ));
+                    .add(ModItems.getRK(ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get().asItem()))
+                    .add(ModItems.getRK(ModBlocks.COLOURED_TERRACOTTA_SHINGLES.get(color).get().asItem()));
             // Asignar comportamiento normal
             tag(ItemTags.create(
                     Identifier.withDefaultNamespace("sulfur_cube_archetype/regular")
             ))
-                    .add(ModItems.getRK(
-                            ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get().asItem()
-                    ));
+                    .add(ModItems.getRK(ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get().asItem()))
+                    .add(ModItems.getRK(ModBlocks.COLOURED_TERRACOTTA_SHINGLES.get(color).get().asItem()));
         }
 
 

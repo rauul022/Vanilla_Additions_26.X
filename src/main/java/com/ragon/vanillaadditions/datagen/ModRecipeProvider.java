@@ -76,6 +76,7 @@ public class ModRecipeProvider extends RecipeProvider {
         /* NORMAL VANILLA TERRACOTTA */
         createStairsRecipe(Blocks.TERRACOTTA,ModBlocks.TERRACOTTA_STAIRS.get());
         createSlabsRecipe(Blocks.TERRACOTTA,ModBlocks.TERRACOTTA_SLAB.get());
+        createTerracottaWallRecipes(Blocks.TERRACOTTA,ModBlocks.TERRACOTTA_WALL.get());
         /* COLOURED VANILLA TERRACOTTA */
         for (DyeColor color : DyeColor.values()) {
             Block baseBlock = ModBlocks.getVanillaTerracotta(color);
@@ -83,6 +84,8 @@ public class ModRecipeProvider extends RecipeProvider {
             createStairsRecipe(baseBlock,ModBlocks.VANILLA_TERRACOTTA_STAIRS.get(color).get());
             // Slabs
             createSlabsRecipe(baseBlock,ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get());
+            // Walls
+            createTerracottaWallRecipes(ModBlocks.getVanillaTerracotta(color),ModBlocks.VANILLA_TERRACOTTA_WALLS.get(color).get());
         }
 
         /* ======================================================= */
@@ -95,7 +98,8 @@ public class ModRecipeProvider extends RecipeProvider {
         createStairsRecipe(ModBlocks.TERRACOTTA_BRICKS.get(),ModBlocks.TERRACOTTA_BRICK_STAIRS.get());
         // Slabs
         createSlabsRecipe(ModBlocks.TERRACOTTA_BRICKS.get(),ModBlocks.TERRACOTTA_BRICK_SLAB.get());
-
+        // Walls
+        createTerracottaWallRecipes(ModBlocks.TERRACOTTA_BRICKS.get(),ModBlocks.TERRACOTTA_BRICK_WALL.get());
         /* COLOURED TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
         for (DyeColor color : DyeColor.values()) {
             // Vanilla terracotta of the corresponding color
@@ -108,16 +112,29 @@ public class ModRecipeProvider extends RecipeProvider {
             createStairsRecipe(bricks,ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color).get());
             // Slabs: 3 bricks -> 6 slabs
             createSlabsRecipe(bricks,ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get());
+            // Walls: 6 bricks -> 6 walls
+            createTerracottaWallRecipes(ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get(),ModBlocks.COLOURED_TERRACOTTA_BRICK_WALLS.get(color).get());
+        }
+
+        /* ======================================================= */
+        /* TERRACOTTA SHINGLES - RECIPES                             */
+        /* ======================================================= */
+        createTerracottaShinglesRecipes(
+                Blocks.TERRACOTTA,
+                ModBlocks.TERRACOTTA_SHINGLES.get());
+        for (DyeColor color : DyeColor.values()) {
+            createTerracottaShinglesRecipes(
+                    ModBlocks.getVanillaTerracotta(color),
+                    ModBlocks.COLOURED_TERRACOTTA_SHINGLES.get(color).get());
         }
 
 
         /* ======================================================= */
-        /* STONE CUTTER RECIPES */
+        /* STONE CUTTER RECIPES                                    */
         /* ======================================================= */
 
-
         /* ======================================================= */
-        /* VANILLA TERRACOTTA - STAIRS AND SLABS */
+        /* VANILLA TERRACOTTA - STAIRS, SLABS AND WALLS              */
         /* ======================================================= */
         /* NORMAL VANILLA TERRACOTTA */
         // Stairs: 1 terracotta -> 1 stair
@@ -132,7 +149,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 ModBlocks.TERRACOTTA_SLAB.get(),
                 2
         );
-
+        // Walls: 1 terracotta -> 1 wall
+        createStonecuttingRecipe(
+                Blocks.TERRACOTTA,
+                ModBlocks.TERRACOTTA_WALL.get(),
+                1
+        );
         /* COLOURED VANILLA TERRACOTTA */
         for (DyeColor color : DyeColor.values()) {
             Block baseBlock = ModBlocks.getVanillaTerracotta(color);
@@ -148,34 +170,99 @@ public class ModRecipeProvider extends RecipeProvider {
                     ModBlocks.VANILLA_TERRACOTTA_SLABS.get(color).get(),
                     2
             );
+            // Walls
+            createStonecuttingRecipe(
+                    baseBlock,
+                    ModBlocks.VANILLA_TERRACOTTA_WALLS.get(color).get(),
+                    1
+            );
         }
 
         /* ======================================================= */
-        /* TERRACOTTA BRICKS */
+        /* TERRACOTTA BRICKS                                       */
         /* ======================================================= */
-        /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
+        /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS, SLABS AND WALLS */
         // Bricks: 1 terracotta -> 1 terracotta bricks
-        createStonecuttingRecipe(Blocks.TERRACOTTA,ModBlocks.TERRACOTTA_BRICKS.get(),1);
-        // Stairs
-        createStonecuttingRecipe(ModBlocks.TERRACOTTA_BRICKS.get(),ModBlocks.TERRACOTTA_BRICK_STAIRS.get(),1);
-        // Slabs
-        createStonecuttingRecipe(ModBlocks.TERRACOTTA_BRICKS.get(),ModBlocks.TERRACOTTA_BRICK_SLAB.get(),2);
-
-        /* COLOURED TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
+        createStonecuttingRecipe(
+                Blocks.TERRACOTTA,
+                ModBlocks.TERRACOTTA_BRICKS.get(),
+                1
+        );
+        // Stairs: 1 brick block -> 1 stair
+        createStonecuttingRecipe(
+                ModBlocks.TERRACOTTA_BRICKS.get(),
+                ModBlocks.TERRACOTTA_BRICK_STAIRS.get(),
+                1
+        );
+        // Slabs: 1 brick block -> 2 slabs
+        createStonecuttingRecipe(
+                ModBlocks.TERRACOTTA_BRICKS.get(),
+                ModBlocks.TERRACOTTA_BRICK_SLAB.get(),
+                2
+        );
+        // Walls: 1 brick block -> 1 wall
+        createStonecuttingRecipe(
+                ModBlocks.TERRACOTTA_BRICKS.get(),
+                ModBlocks.TERRACOTTA_BRICK_WALL.get(),
+                1
+        );
+        /* COLOURED TERRACOTTA BRICKS - BLOCKS, STAIRS, SLABS AND WALLS */
         for (DyeColor color : DyeColor.values()) {
             // Vanilla terracotta
             Block baseBlock = ModBlocks.getVanillaTerracotta(color);
             // Terracotta bricks
-            Block bricks = ModBlocks.COLOURED_TERRACOTTA_BRICKS.get(color).get();
+            Block bricks = ModBlocks.COLOURED_TERRACOTTA_BRICKS
+                    .get(color).get();
             // Bricks: 1 terracotta -> 1 brick block
-            createStonecuttingRecipe(baseBlock,bricks,1);
+            createStonecuttingRecipe(
+                    baseBlock,
+                    bricks,
+                    1
+            );
             // Stairs: 1 brick block -> 1 stair
-            createStonecuttingRecipe(bricks,ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color).get(),1);
+            createStonecuttingRecipe(
+                    bricks,
+                    ModBlocks.COLOURED_TERRACOTTA_BRICK_STAIRS.get(color).get(),
+                    1
+            );
             // Slabs: 1 brick block -> 2 slabs
-            createStonecuttingRecipe(bricks,ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get(),2);
+            createStonecuttingRecipe(
+                    bricks,
+                    ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get(),
+                    2
+            );
+            // Walls: 1 brick block -> 1 wall
+            createStonecuttingRecipe(
+                    bricks,
+                    ModBlocks.COLOURED_TERRACOTTA_BRICK_WALLS.get(color).get(),
+                    1
+            );
         }
 
-
+        /* ======================================================= */
+        /* TERRACOTTA SHINGLES                                      */
+        /* ======================================================= */
+        /* NORMAL TERRACOTTA SHINGLES */
+        // Shingles: 1 terracotta -> 1 terracotta shingles
+        createStonecuttingRecipe(
+                Blocks.TERRACOTTA,
+                ModBlocks.TERRACOTTA_SHINGLES.get(),
+                1
+        );
+        /* COLOURED TERRACOTTA SHINGLES */
+        for (DyeColor color : DyeColor.values()) {
+            // Vanilla terracotta
+            Block baseBlock = ModBlocks.getVanillaTerracotta(color);
+            // Terracotta shingles
+            Block shingles = ModBlocks.COLOURED_TERRACOTTA_SHINGLES
+                    .get(color).get();
+            // Shingles: 1 terracotta -> 1 terracotta shingles
+            createStonecuttingRecipe(
+                    baseBlock,
+                    shingles,
+                    1
+            );
+        }
 
 
 
@@ -221,17 +308,26 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(baseBlock), has(baseBlock))
                 .save(output);
     }
+    /* WALLS: 6 BLOCKS -> 6 WALLS */
+    private void createTerracottaWallRecipes(
+            Block baseBlock,
+            Block wallBlock) {
+        shaped(RecipeCategory.BUILDING_BLOCKS, wallBlock, 6)
+                .pattern("AAA")
+                .pattern("AAA")
+                .define('A', baseBlock)
+                .unlockedBy(getHasName(baseBlock), has(baseBlock))
+                .save(output);
+    }
 
     /* ======================================================= */
     /* STONECUTTER RECIPE HELPER */
     /* ======================================================= */
-
     private void createStonecuttingRecipe(
             ItemLike baseBlock,
             ItemLike result,
             int count
     ) {
-
         SingleItemRecipeBuilder.stonecutting(
                         Ingredient.of(baseBlock),
                         RecipeCategory.BUILDING_BLOCKS,
@@ -245,6 +341,21 @@ public class ModRecipeProvider extends RecipeProvider {
                                 getItemName(result) + "_from_" +
                                 getItemName(baseBlock) + "_stonecutting"
                 );
+    }
+
+    /* ======================================================= */
+    /* TERRACOTTA SHINGLES RECIPE HELPER */
+    /* ======================================================= */
+    private void createTerracottaShinglesRecipes(
+            Block baseBlock,
+            Block shinglesBlock) {
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, shinglesBlock, 2)
+                .pattern("A")
+                .pattern("A")
+                .define('A', baseBlock)
+                .unlockedBy(getHasName(baseBlock), has(baseBlock))
+                .save(output);
     }
 
 
