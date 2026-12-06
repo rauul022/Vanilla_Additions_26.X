@@ -17,6 +17,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Function;
 
@@ -138,6 +139,38 @@ public class ModBlocks {
     public static final DeferredBlock<FruitLeavesBlock> ORANGE_LEAVES =
             registerFruitLeaves("orange_leaves",
                     FruitLeavesBlock.FruitType.ORANGE);
+
+
+
+    /* ======================================================= */
+    /* TALL FLOWERS                                            */
+    /* ======================================================= */
+    public static final DeferredBlock<TallFlowerBlock> DAHLIA =
+            BLOCKS.registerBlock("dahlia",
+                    TallFlowerBlock::new,
+                    properties -> properties
+                            .mapColor(MapColor.PLANT)
+                            .noCollision()
+                            .noOcclusion()
+                            .instabreak()
+                            .sound(SoundType.GRASS)
+                            .offsetType(BlockBehaviour.OffsetType.XZ)
+                            .pushReaction(PushReaction.DESTROY)
+            );
+    public static final DeferredBlock<TallFlowerBlock> BLACK_DAHLIA =
+            BLOCKS.registerBlock("black_dahlia",
+                    TallFlowerBlock::new,
+                    properties -> properties
+                            .mapColor(MapColor.PLANT)
+                            .noCollision()
+                            .noOcclusion()
+                            .instabreak()
+                            .sound(SoundType.GRASS)
+                            .offsetType(BlockBehaviour.OffsetType.XZ)
+                            .pushReaction(PushReaction.DESTROY)
+            );
+
+
 
 
 
@@ -380,6 +413,98 @@ public class ModBlocks {
 
 
 
+
+
+    /* ======================================================= */
+    /* VANILLA LOG WALLS                                       */
+    /* ======================================================= */
+
+    public static final Map<Block, DeferredBlock<WallBlock>> LOG_WALLS =
+            new LinkedHashMap<>();
+
+    /* OAK */
+    public static final DeferredBlock<WallBlock> OAK_LOG_WALL =
+            registerLogWall(Blocks.OAK_LOG);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_OAK_LOG_WALL =
+            registerLogWall(Blocks.STRIPPED_OAK_LOG);
+
+    /* SPRUCE */
+    public static final DeferredBlock<WallBlock> SPRUCE_LOG_WALL =
+            registerLogWall(Blocks.SPRUCE_LOG);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_SPRUCE_LOG_WALL =
+            registerLogWall(Blocks.STRIPPED_SPRUCE_LOG);
+
+    /* BIRCH */
+    public static final DeferredBlock<WallBlock> BIRCH_LOG_WALL =
+            registerLogWall(Blocks.BIRCH_LOG);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_BIRCH_LOG_WALL =
+            registerLogWall(Blocks.STRIPPED_BIRCH_LOG);
+
+    /* JUNGLE */
+    public static final DeferredBlock<WallBlock> JUNGLE_LOG_WALL =
+            registerLogWall(Blocks.JUNGLE_LOG);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_JUNGLE_LOG_WALL =
+            registerLogWall(Blocks.STRIPPED_JUNGLE_LOG);
+
+    /* ACACIA */
+    public static final DeferredBlock<WallBlock> ACACIA_LOG_WALL =
+            registerLogWall(Blocks.ACACIA_LOG);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_ACACIA_LOG_WALL =
+            registerLogWall(Blocks.STRIPPED_ACACIA_LOG);
+
+    /* DARK OAK */
+    public static final DeferredBlock<WallBlock> DARK_OAK_LOG_WALL =
+            registerLogWall(Blocks.DARK_OAK_LOG);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_DARK_OAK_LOG_WALL =
+            registerLogWall(Blocks.STRIPPED_DARK_OAK_LOG);
+
+    /* MANGROVE */
+    public static final DeferredBlock<WallBlock> MANGROVE_LOG_WALL =
+            registerLogWall(Blocks.MANGROVE_LOG);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_MANGROVE_LOG_WALL =
+            registerLogWall(Blocks.STRIPPED_MANGROVE_LOG);
+
+    /* CHERRY */
+    public static final DeferredBlock<WallBlock> CHERRY_LOG_WALL =
+            registerLogWall(Blocks.CHERRY_LOG);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_CHERRY_LOG_WALL =
+            registerLogWall(Blocks.STRIPPED_CHERRY_LOG);
+
+    /* PALE OAK */
+    public static final DeferredBlock<WallBlock> PALE_OAK_LOG_WALL =
+            registerLogWall(Blocks.PALE_OAK_LOG);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_PALE_OAK_LOG_WALL =
+            registerLogWall(Blocks.STRIPPED_PALE_OAK_LOG);
+
+    /* CRIMSON */
+    public static final DeferredBlock<WallBlock> CRIMSON_STEM_WALL =
+            registerLogWall(Blocks.CRIMSON_STEM);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_CRIMSON_STEM_WALL =
+            registerLogWall(Blocks.STRIPPED_CRIMSON_STEM);
+
+    /* WARPED */
+    public static final DeferredBlock<WallBlock> WARPED_STEM_WALL =
+            registerLogWall(Blocks.WARPED_STEM);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_WARPED_STEM_WALL =
+            registerLogWall(Blocks.STRIPPED_WARPED_STEM);
+
+    /* BAMBOO */
+    public static final DeferredBlock<WallBlock> BAMBOO_BLOCK_WALL =
+            registerLogWall(Blocks.BAMBOO_BLOCK);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_BAMBOO_BLOCK_WALL =
+            registerLogWall(Blocks.STRIPPED_BAMBOO_BLOCK);
 
 
 
@@ -663,6 +788,38 @@ public class ModBlocks {
 
 
     /* OTHER REGISTERS */
+    private static DeferredBlock<WallBlock> registerLogWall(Block log) {
+
+        String name = BuiltInRegistries.BLOCK
+                .getKey(log)
+                .getPath() + "_wall";
+
+        boolean netherWood =
+                log == Blocks.CRIMSON_STEM ||
+                        log == Blocks.STRIPPED_CRIMSON_STEM ||
+                        log == Blocks.WARPED_STEM ||
+                        log == Blocks.STRIPPED_WARPED_STEM;
+
+        DeferredBlock<WallBlock> wall =
+                registerBlock(name, properties -> {
+
+                    properties
+                            .strength(2.0F, 3.0F)
+                            .sound(log.defaultBlockState().getSoundType())
+                            .forceSolidOn();
+
+                    if (!netherWood) {
+                        properties.ignitedByLava();
+                    }
+
+                    return new WallBlock(properties);
+                });
+
+        LOG_WALLS.put(log, wall);
+
+        return wall;
+    }
+
     private static DeferredBlock<FruitLeavesBlock> registerFruitLeaves(
             String name,
             FruitLeavesBlock.FruitType fruitType

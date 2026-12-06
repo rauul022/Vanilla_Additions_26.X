@@ -33,6 +33,61 @@ public class ModModelProvider extends ModelProvider {
     }
 
 
+
+
+    private void createLogWall(
+            BlockModelGenerators blockModels,
+            Block log,
+            Block wall
+    ) {
+
+        TextureMapping texture = new TextureMapping()
+                .put(
+                        TextureSlot.WALL,
+                        TextureMapping.getBlockTexture(log)
+                );
+
+        Identifier post = ModelTemplates.WALL_POST.create(
+                wall,
+                texture,
+                blockModels.modelOutput
+        );
+
+        Identifier side = ModelTemplates.WALL_LOW_SIDE.create(
+                wall,
+                texture,
+                blockModels.modelOutput
+        );
+
+        Identifier sideTall = ModelTemplates.WALL_TALL_SIDE.create(
+                wall,
+                texture,
+                blockModels.modelOutput
+        );
+
+        Identifier inventory = ModelTemplates.WALL_INVENTORY.create(
+                wall,
+                texture,
+                blockModels.modelOutput
+        );
+
+        blockModels.blockStateOutput.accept(
+                BlockModelGenerators.createWall(
+                        wall,
+                        BlockModelGenerators.plainVariant(post),
+                        BlockModelGenerators.plainVariant(side),
+                        BlockModelGenerators.plainVariant(sideTall)
+                )
+        );
+
+        blockModels.registerSimpleItemModel(
+                wall,
+                inventory
+        );
+    }
+
+
+
     private static void createMetalFramedGlass(
             BlockModelGenerators blockModels,
             Block glass,
@@ -509,6 +564,21 @@ public class ModModelProvider extends ModelProvider {
 
 
 
+        /* ======================================================= */
+        /* TALL FLOWERS                                            */
+        /* ======================================================= */
+
+        blockModels.createDoublePlantWithDefaultItem(
+                ModBlocks.DAHLIA.get(),
+                BlockModelGenerators.PlantType.NOT_TINTED
+        );
+
+        blockModels.createDoublePlantWithDefaultItem(
+                ModBlocks.BLACK_DAHLIA.get(),
+                BlockModelGenerators.PlantType.NOT_TINTED
+        );
+
+
 
 
 
@@ -587,6 +657,18 @@ public class ModModelProvider extends ModelProvider {
 
 
 
+
+        /* ======================================================= */
+        /* VANILLA LOG WALLS                                       */
+        /* ======================================================= */
+
+        ModBlocks.LOG_WALLS.forEach((log, wall) ->
+                createLogWall(
+                        blockModels,
+                        log,
+                        wall.get()
+                )
+        );
 
 
         /* ======================================================= */

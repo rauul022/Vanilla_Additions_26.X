@@ -36,6 +36,9 @@
   "block.vanillaadditions.pear_leaves": "Hojas de peral",
   "block.vanillaadditions.orange_leaves": "Hojas de naranjo",
 
+  "block.vanillaadditions.dahlia": "Dalia",
+  "block.vanillaadditions.black_dahlia": "Dalia negra",
+
 
 
   "item.vanillaadditions.ruby_shard": "Fragmento de rubí",
@@ -60,6 +63,31 @@
   "block.vanillaadditions.large_sapphire_bud": "Brote grande de zafiro",
   "block.vanillaadditions.sapphire_cluster": "Cúmulo de zafiro",
 
+
+  "block.vanillaadditions.oak_log_wall": "Muro de tronco de roble",
+  "block.vanillaadditions.stripped_oak_log_wall": "Muro de tronco de roble sin corteza",
+  "block.vanillaadditions.spruce_log_wall": "Muro de tronco de abeto",
+  "block.vanillaadditions.stripped_spruce_log_wall": "Muro de tronco de abeto sin corteza",
+  "block.vanillaadditions.birch_log_wall": "Muro de tronco de abedul",
+  "block.vanillaadditions.stripped_birch_log_wall": "Muro de tronco de abedul sin corteza",
+  "block.vanillaadditions.jungle_log_wall": "Muro de tronco de jungla",
+  "block.vanillaadditions.stripped_jungle_log_wall": "Muro de tronco de jungla sin corteza",
+  "block.vanillaadditions.acacia_log_wall": "Muro de tronco de acacia",
+  "block.vanillaadditions.stripped_acacia_log_wall": "Muro de tronco de acacia sin corteza",
+  "block.vanillaadditions.dark_oak_log_wall": "Muro de tronco de roble oscuro",
+  "block.vanillaadditions.stripped_dark_oak_log_wall": "Muro de tronco de roble oscuro sin corteza",
+  "block.vanillaadditions.mangrove_log_wall": "Muro de tronco de mangle",
+  "block.vanillaadditions.stripped_mangrove_log_wall": "Muro de tronco de mangle sin corteza",
+  "block.vanillaadditions.cherry_log_wall": "Muro de tronco de cerezo",
+  "block.vanillaadditions.stripped_cherry_log_wall": "Muro de tronco de cerezo sin corteza",
+  "block.vanillaadditions.pale_oak_log_wall": "Muro de tronco de roble pálido",
+  "block.vanillaadditions.stripped_pale_oak_log_wall": "Muro de tronco de roble pálido sin corteza",
+  "block.vanillaadditions.crimson_stem_wall": "Muro de tallo carmesí",
+  "block.vanillaadditions.stripped_crimson_stem_wall": "Muro de tallo carmesí sin corteza",
+  "block.vanillaadditions.warped_stem_wall": "Muro de tallo distorsionado",
+  "block.vanillaadditions.stripped_warped_stem_wall": "Muro de tallo distorsionado sin corteza",
+  "block.vanillaadditions.bamboo_block_wall": "Muro de bloque de bambú",
+  "block.vanillaadditions.stripped_bamboo_block_wall": "Muro de bloque de bambú sin corteza",
 
 
   "block.vanillaadditions.metal_framed_glass": "Cristal con marco metálico",

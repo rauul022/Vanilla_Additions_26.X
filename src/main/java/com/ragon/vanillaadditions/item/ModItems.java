@@ -151,6 +151,23 @@ public class ModItems {
                             ));
 
 
+    /* ======================================================= */
+    /* TALL FLOWERS                                            */
+    /* ======================================================= */
+
+    public static final DeferredItem<BlockItem> DAHLIA =
+            ITEMS.registerSimpleBlockItem(
+                    "dahlia",
+                    ModBlocks.DAHLIA
+            );
+
+    public static final DeferredItem<BlockItem> BLACK_DAHLIA =
+            ITEMS.registerSimpleBlockItem(
+                    "black_dahlia",
+                    ModBlocks.BLACK_DAHLIA
+            );
+
+
 
 
 

@@ -7,6 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -68,6 +69,48 @@ public class ModRecipeProvider extends RecipeProvider {
         oreBlasting(LEAD_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.LEAD_INGOT.get(), 0.25f, 100, "azurite");
 
 
+
+
+        /* ======================================================= */
+        /* TALL FLOWER DYES                                        */
+        /* ======================================================= */
+        // Dahlia -> 2 Magenta Dye
+        shapeless(
+                RecipeCategory.MISC,
+                Items.DYE.pick(DyeColor.RED),
+                2
+        )
+                .requires(ModBlocks.DAHLIA.get())
+                .unlockedBy("has_dahlia",
+                        has(ModBlocks.DAHLIA.get()))
+                .save(output, "vanillaadditions:red_dye_from_dahlia");
+        // Black Dahlia -> 2 Black Dye
+        shapeless(
+                RecipeCategory.MISC,
+                Items.DYE.pick(DyeColor.BLACK),
+                2
+        )
+                .requires(ModBlocks.BLACK_DAHLIA.get())
+                .unlockedBy("has_black_dahlia",
+                        has(ModBlocks.BLACK_DAHLIA.get()))
+                .save(output, "vanillaadditions:black_dye_from_black_dahlia");
+
+
+
+
+
+
+
+
+        /* ======================================================= */
+        /* VANILLA LOG WALLS                                       */
+        /* ======================================================= */
+        ModBlocks.LOG_WALLS.forEach((log, wall) ->
+                createLogWallRecipe(
+                        log,
+                        wall.get()
+                )
+        );
 
 
         /* ======================================================= */
@@ -275,6 +318,15 @@ public class ModRecipeProvider extends RecipeProvider {
     /* ======================================================= */
     /* RECIPE HELPERS */
     /* ======================================================= */
+    private void createLogWallRecipe(Block log, Block wall) {
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, wall, 6)
+                .pattern("###")
+                .pattern("###")
+                .define('#', log)
+                .unlockedBy(getHasName(log), has(log))
+                .save(output);
+    }
 
     /* STAIRS: 6 BLOCKS -> 4 STAIRS */
     private void createStairsRecipe(ItemLike baseBlock, ItemLike stairs) {
@@ -357,6 +409,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(baseBlock), has(baseBlock))
                 .save(output);
     }
+
 
 
 

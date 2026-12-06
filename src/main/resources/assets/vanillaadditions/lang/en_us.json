@@ -36,6 +36,9 @@
   "block.vanillaadditions.pear_leaves": "Pear Leaves",
   "block.vanillaadditions.orange_leaves": "Orange Leaves",
 
+  "block.vanillaadditions.dahlia": "Dahlia",
+  "block.vanillaadditions.black_dahlia": "Black Dahlia",
+
   
   "item.vanillaadditions.ruby_shard": "Ruby Shard",
   "block.vanillaadditions.ruby_block": "Block of Ruby",
@@ -58,6 +61,32 @@
   "block.vanillaadditions.medium_sapphire_bud": "Medium Sapphire Bud",
   "block.vanillaadditions.large_sapphire_bud": "Large Sapphire Bud",
   "block.vanillaadditions.sapphire_cluster": "Sapphire Cluster",
+
+
+  "block.vanillaadditions.oak_log_wall": "Oak Log Wall",
+  "block.vanillaadditions.stripped_oak_log_wall": "Stripped Oak Log Wall",
+  "block.vanillaadditions.spruce_log_wall": "Spruce Log Wall",
+  "block.vanillaadditions.stripped_spruce_log_wall": "Stripped Spruce Log Wall",
+  "block.vanillaadditions.birch_log_wall": "Birch Log Wall",
+  "block.vanillaadditions.stripped_birch_log_wall": "Stripped Birch Log Wall",
+  "block.vanillaadditions.jungle_log_wall": "Jungle Log Wall",
+  "block.vanillaadditions.stripped_jungle_log_wall": "Stripped Jungle Log Wall",
+  "block.vanillaadditions.acacia_log_wall": "Acacia Log Wall",
+  "block.vanillaadditions.stripped_acacia_log_wall": "Stripped Acacia Log Wall",
+  "block.vanillaadditions.dark_oak_log_wall": "Dark Oak Log Wall",
+  "block.vanillaadditions.stripped_dark_oak_log_wall": "Stripped Dark Oak Log Wall",
+  "block.vanillaadditions.mangrove_log_wall": "Mangrove Log Wall",
+  "block.vanillaadditions.stripped_mangrove_log_wall": "Stripped Mangrove Log Wall",
+  "block.vanillaadditions.cherry_log_wall": "Cherry Log Wall",
+  "block.vanillaadditions.stripped_cherry_log_wall": "Stripped Cherry Log Wall",
+  "block.vanillaadditions.pale_oak_log_wall": "Pale Oak Log Wall",
+  "block.vanillaadditions.stripped_pale_oak_log_wall": "Stripped Pale Oak Log Wall",
+  "block.vanillaadditions.crimson_stem_wall": "Crimson Stem Wall",
+  "block.vanillaadditions.stripped_crimson_stem_wall": "Stripped Crimson Stem Wall",
+  "block.vanillaadditions.warped_stem_wall": "Warped Stem Wall",
+  "block.vanillaadditions.stripped_warped_stem_wall": "Stripped Warped Stem Wall",
+  "block.vanillaadditions.bamboo_block_wall": "Bamboo Block Wall",
+  "block.vanillaadditions.stripped_bamboo_block_wall": "Stripped Bamboo Block Wall",
 
 
   "block.vanillaadditions.metal_framed_glass": "Metal Framed Glass",

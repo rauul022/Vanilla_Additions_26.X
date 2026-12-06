@@ -64,6 +64,19 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                     .add(ModItems.getRK(ModBlocks.COLOURED_TERRACOTTA_SHINGLES.get(color).get().asItem()));
         }
 
+        /* ======================================================= */
+        /* TALL FLOWERS                                            */
+        /* ======================================================= */
+        // Para poder alimentar y reproducir abejas utilizando nuestras flores
+        tag(ItemTags.BEE_FOOD)
+                .add(
+                        ModBlocks.DAHLIA.get().asItem()
+                                .builtInRegistryHolder().key(),
+
+                        ModBlocks.BLACK_DAHLIA.get().asItem()
+                                .builtInRegistryHolder().key()
+                );
+
 
 
         // NO ES 100% NECESARIO!!

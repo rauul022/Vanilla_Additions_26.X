@@ -149,13 +149,26 @@ public class ModCreativeModeTabs {
                                 /* ======================================================= */
                                 /* FRUIT LEAVES */
                                 /* ======================================================= */
-
                                 output.accept(ModBlocks.APPLE_LEAVES.get());
                                 output.accept(ModBlocks.PEAR_LEAVES.get());
                                 output.accept(ModBlocks.ORANGE_LEAVES.get());
 
 
+                                /* ======================================================= */
+                                /* TALL FLOWERS                                            */
+                                /* ======================================================= */
+                                output.accept(ModBlocks.DAHLIA.get());
+                                output.accept(ModBlocks.BLACK_DAHLIA.get());
 
+
+
+
+                                /* ======================================================= */
+                                /* VANILLA LOG WALLS                                       */
+                                /* ======================================================= */
+                                ModBlocks.LOG_WALLS.values().forEach(wall ->
+                                        output.accept(wall.get())
+                                );
 
 
                                 /* ======================================================= */

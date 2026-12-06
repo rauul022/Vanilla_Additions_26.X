@@ -61,6 +61,43 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
 
         /* ======================================================= */
+        /* TALL FLOWERS                                            */
+        /* ======================================================= */
+        tag(BlockTags.FLOWERS).add(
+                        ModBlocks.DAHLIA.getKey(),
+                        ModBlocks.BLACK_DAHLIA.getKey()
+                );
+        tag(BlockTags.BEE_ATTRACTIVE).add(
+                        ModBlocks.DAHLIA.getKey(),
+                        ModBlocks.BLACK_DAHLIA.getKey()
+                );
+
+
+
+
+
+
+
+
+
+        /* ======================================================= */
+        /* VANILLA LOG WALLS                                       */
+        /* ======================================================= */
+        // Wall connections
+        ModBlocks.LOG_WALLS.values().forEach(wall ->
+                tag(BlockTags.WALLS)
+                        .add(wall.getKey())
+        );
+        // Mineable with axe
+        ModBlocks.LOG_WALLS.values().forEach(wall ->
+                tag(BlockTags.MINEABLE_WITH_AXE)
+                        .add(wall.getKey())
+        );
+
+
+
+
+        /* ======================================================= */
         /* METAL FRAMED GLASS - BLOCK TAGS */
         /* ======================================================= */
         // Normal glass
