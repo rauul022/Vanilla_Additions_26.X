@@ -10,6 +10,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
@@ -38,7 +39,22 @@ public class ModCreativeModeTabs {
             DyeColor.PINK
     );
 
-    public static final Supplier<CreativeModeTab> VANILLA_ADDITIONS_TAB =
+    /* ======================================================= */
+    /* CHALK BLOCK SET HELPER                                  */
+    /* ======================================================= */
+
+    private static void addChalkSet(
+            CreativeModeTab.Output output,
+            ModBlocks.ChalkBlockSet set
+    ) {
+
+        output.accept(set.block().get());
+        output.accept(set.stairs().get());
+        output.accept(set.slab().get());
+        output.accept(set.wall().get());
+    }
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> VANILLA_ADDITIONS_TAB =
             CREATIVE_MODE_TABS.register("vanilla_additions_tab",
                     () -> CreativeModeTab.builder()
                             .icon(() -> new ItemStack(ModItems.FRIED_EGG.get()))
@@ -52,7 +68,6 @@ public class ModCreativeModeTabs {
                                 /* ======================================================= */
                                 /* OTHER */
                                 output.accept(ModItems.FRIED_EGG);
-                                output.accept(ModItems.TOMATO);
                                 output.accept(ModBlocks.PIZZA);
                                 output.accept(ModItems.BLUE_BERRIES.get());
                                 output.accept(ModItems.FOUL_BERRIES.get());
@@ -197,14 +212,127 @@ public class ModCreativeModeTabs {
 
 
 
+
+
+
+
+
+
+
+    /* ======================================================= */
+    /* FARMING CREATIVE TAB                                    */
+    /* ======================================================= */
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FARMING_TAB =
+            CREATIVE_MODE_TABS.register("farming_tab",
+                    () -> CreativeModeTab.builder()
+                            .withTabsBefore(VANILLA_ADDITIONS_TAB.getId())
+                            .icon(() -> new ItemStack(
+                                    ModItems.CABBAGE.get()
+                            ))
+
+                            .title(Component.translatable(
+                                    "creativetab.vanillaadditions.farming"
+                            ))
+
+                            .displayItems((itemDisplayParameters, output) -> {
+
+                                /* =========================================== */
+                                /* CABBAGE                                     */
+                                /* =========================================== */
+
+                                output.accept(ModItems.CABBAGE.get());
+                                output.accept(ModItems.CABBAGE_SEEDS.get());
+
+                                /* =========================================== */
+                                /* RICE                                        */
+                                /* =========================================== */
+
+                                output.accept(ModItems.RICE.get());
+                                output.accept(ModItems.RICE_PANICLE.get());
+
+                                /* =========================================== */
+                                /* CORN                                        */
+                                /* =========================================== */
+
+                                output.accept(ModItems.CORN.get());
+                                output.accept(ModItems.CORN_SEEDS.get());
+                                output.accept(ModItems.POPPED_CORN.get());
+
+                                /* =========================================== */
+                                /* ONION                                       */
+                                /* =========================================== */
+
+                                output.accept(ModItems.ONION.get());
+
+                                /* =========================================== */
+                                /* TOMATO                                      */
+                                /* =========================================== */
+
+                                output.accept(ModItems.TOMATO.get());
+                                output.accept(ModItems.TOMATO_SEEDS.get());
+                                output.accept(ModItems.ROTTEN_TOMATO.get());
+
+                                /* =========================================== */
+                                /* CROP CRATES                                 */
+                                /* =========================================== */
+
+                                output.accept(ModBlocks.POTATO_CRATE.get());
+                                output.accept(ModBlocks.CARROT_CRATE.get());
+                                output.accept(ModBlocks.BEETROOT_CRATE.get());
+
+                                output.accept(ModBlocks.CABBAGE_CRATE.get());
+                                output.accept(ModBlocks.ONION_CRATE.get());
+                                output.accept(ModBlocks.TOMATO_CRATE.get());
+                                output.accept(ModBlocks.CORN_CRATE.get());
+
+                                output.accept(ModBlocks.RICE_BAG.get());
+
+                                /* =========================================== */
+                                /* FRUIT BLOCKS                                */
+                                /* =========================================== */
+
+                                output.accept(ModBlocks.APPLE_BLOCK.get());
+                                output.accept(ModBlocks.GOLDEN_APPLE_BLOCK.get());
+                                output.accept(ModBlocks.ORANGE_BLOCK.get());
+                                output.accept(ModBlocks.PEAR_BLOCK.get());
+
+                                /* =========================================== */
+                                /* WILD CROPS                                  */
+                                /* =========================================== */
+
+                                output.accept(ModBlocks.WILD_CARROTS.get());
+                                output.accept(ModBlocks.WILD_POTATOES.get());
+                                output.accept(ModBlocks.WILD_BEETROOTS.get());
+
+                                output.accept(ModBlocks.WILD_CABBAGES.get());
+                                output.accept(ModBlocks.WILD_ONIONS.get());
+                                output.accept(ModBlocks.WILD_CORN.get());
+                                output.accept(ModBlocks.WILD_TOMATOES.get());
+
+                                output.accept(ModItems.WILD_RICE.get());
+
+                            })
+
+                            .build()
+            );
+
+
+
+
+
+
+
     /* ======================================================= */
     /* TERRACOTTA CREATIVE TAB                                  */
     /* ======================================================= */
 
-    public static final Supplier<CreativeModeTab> TERRACOTTA_TAB =
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TERRACOTTA_TAB =
             CREATIVE_MODE_TABS.register(
                     "terracotta_tab",
                     () -> CreativeModeTab.builder()
+
+                            .withTabsBefore(FARMING_TAB.getId())
 
                             .icon(() -> new ItemStack(
                                     ModBlocks.TERRACOTTA_BRICKS.get()))
@@ -296,6 +424,109 @@ public class ModCreativeModeTabs {
 
                             .build()
             );
+
+
+    /* ======================================================= */
+    /* CHALK CREATIVE TAB                                      */
+    /* ======================================================= */
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CHALK_TAB =
+            CREATIVE_MODE_TABS.register("chalk_tab",
+                    () -> CreativeModeTab.builder()
+
+                            .withTabsBefore(TERRACOTTA_TAB.getId())
+
+                            .icon(() -> new ItemStack(
+                                    ModItems.CHALK_STICK.get()
+                            ))
+
+                            .title(Component.translatable(
+                                    "creativetab.vanillaadditions.chalk"
+                            ))
+
+                            .displayItems((itemDisplayParameters, output) -> {
+
+                                /* =========================================== */
+                                /* CHALK STICKS                                */
+                                /* =========================================== */
+
+                                output.accept(ModItems.CHALK_STICK.get());
+
+                                for (DyeColor color : DyeColor.values()) {
+
+                                    output.accept(
+                                            ModItems.COLOURED_CHALK_STICKS
+                                                    .get(color).get()
+                                    );
+                                }
+
+                                /* =========================================== */
+                                /* NATURAL CHALK                               */
+                                /* =========================================== */
+
+                                addChalkSet(output, ModBlocks.CHALK_SET);
+
+                                /* =========================================== */
+                                /* COLOURED CHALK                              */
+                                /* =========================================== */
+
+                                for (DyeColor color : DyeColor.values()) {
+
+                                    addChalkSet(
+                                            output,
+                                            ModBlocks.COLOURED_CHALK.get(color)
+                                    );
+                                }
+
+                                /* =========================================== */
+                                /* NATURAL POLISHED CHALK                      */
+                                /* =========================================== */
+
+                                addChalkSet(
+                                        output,
+                                        ModBlocks.POLISHED_CHALK_SET
+                                );
+
+                                /* =========================================== */
+                                /* COLOURED POLISHED CHALK                     */
+                                /* =========================================== */
+
+                                for (DyeColor color : DyeColor.values()) {
+
+                                    addChalkSet(
+                                            output,
+                                            ModBlocks.COLOURED_POLISHED_CHALK
+                                                    .get(color)
+                                    );
+                                }
+
+                                /* =========================================== */
+                                /* NATURAL CHALK TILES                         */
+                                /* =========================================== */
+
+                                addChalkSet(
+                                        output,
+                                        ModBlocks.CHALK_TILES_SET
+                                );
+
+                                /* =========================================== */
+                                /* COLOURED CHALK TILES                        */
+                                /* =========================================== */
+
+                                for (DyeColor color : DyeColor.values()) {
+
+                                    addChalkSet(
+                                            output,
+                                            ModBlocks.COLOURED_CHALK_TILES
+                                                    .get(color)
+                                    );
+                                }
+
+                            })
+
+                            .build()
+            );
+
 
 
     public static void register(IEventBus eventBus) {

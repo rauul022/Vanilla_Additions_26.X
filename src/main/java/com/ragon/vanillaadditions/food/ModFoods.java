@@ -11,6 +11,52 @@ public class ModFoods {
 
 
 
+    /* ======================================================= */
+    /* CROPS - FOOD PROPERTIES                                 */
+    /* ======================================================= */
+
+    public static final FoodProperties CABBAGE =
+            new FoodProperties.Builder()
+                    .nutrition(3)
+                    .saturationModifier(0.3f)
+                    .build();
+
+    public static final FoodProperties RICE =
+            new FoodProperties.Builder()
+                    .nutrition(1)
+                    .saturationModifier(0.1f)
+                    .build();
+
+    public static final FoodProperties CORN =
+            new FoodProperties.Builder()
+                    .nutrition(3)
+                    .saturationModifier(0.3f)
+                    .build();
+
+    public static final FoodProperties ONION =
+            new FoodProperties.Builder()
+                    .nutrition(2)
+                    .saturationModifier(0.3f)
+                    .build();
+
+    public static final FoodProperties POPPED_CORN =
+            new FoodProperties.Builder()
+                    .nutrition(5)
+                    .saturationModifier(0.6f)
+                    .build();
+
+    public static final FoodProperties TOMATO =
+            new FoodProperties.Builder()
+                    .nutrition(3)
+                    .saturationModifier(0.6f)
+                    .build();
+
+    public static final FoodProperties ROTTEN_TOMATO =
+            new FoodProperties.Builder()
+                    .nutrition(1)
+                    .saturationModifier(0.1f)
+                    .build();
+
 
 
     /* ======================================================= */
@@ -43,12 +89,6 @@ public class ModFoods {
     public static final FoodProperties FRIED_EGG =
             new FoodProperties.Builder()
                     .nutrition(5)
-                    .saturationModifier(0.6f)
-                    .build();
-
-    public static final FoodProperties TOMATO =
-            new FoodProperties.Builder()
-                    .nutrition(3)
                     .saturationModifier(0.6f)
                     .build();
 

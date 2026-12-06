@@ -101,6 +101,68 @@ public class ModRecipeProvider extends RecipeProvider {
 
 
 
+        /* ======================================================= */
+        /* CHALK RECIPES                                           */
+        /* ======================================================= */
+
+        /* ======================================================= */
+        /* NATURAL CHALK                                           */
+        /* ======================================================= */
+
+        createChalkFamilyRecipes(
+                ModBlocks.CHALK_SET,
+                ModBlocks.POLISHED_CHALK_SET,
+                ModBlocks.CHALK_TILES_SET
+        );
+
+        /* ======================================================= */
+        /* COLOURED CHALK                                          */
+        /* ======================================================= */
+
+        for (DyeColor color : DyeColor.values()) {
+
+            /* GET BLOCK SETS */
+
+            ModBlocks.ChalkBlockSet chalk =
+                    ModBlocks.COLOURED_CHALK.get(color);
+
+            ModBlocks.ChalkBlockSet polished =
+                    ModBlocks.COLOURED_POLISHED_CHALK.get(color);
+
+            ModBlocks.ChalkBlockSet tiles =
+                    ModBlocks.COLOURED_CHALK_TILES.get(color);
+
+            /* NATURAL CHALK -> COLOURED CHALK */
+
+            shaped(
+                    RecipeCategory.BUILDING_BLOCKS,
+                    chalk.block().get(),
+                    8
+            )
+                    .pattern("CCC")
+                    .pattern("CDC")
+                    .pattern("CCC")
+                    .define('C', ModBlocks.CHALK.get())
+                    .define('D', Items.DYE.pick(color))
+                    .group("coloured_chalk")
+                    .unlockedBy(
+                            "has_chalk",
+                            has(ModBlocks.CHALK.get())
+                    )
+                    .save(output);
+
+            /* COLOURED BLOCK SET RECIPES */
+
+            createChalkFamilyRecipes(
+                    chalk,
+                    polished,
+                    tiles
+            );
+        }
+
+
+
+
 
         /* ======================================================= */
         /* VANILLA LOG WALLS                                       */
@@ -318,6 +380,195 @@ public class ModRecipeProvider extends RecipeProvider {
     /* ======================================================= */
     /* RECIPE HELPERS */
     /* ======================================================= */
+    /* ======================================================= */
+    /* CHALK STONECUTTER RECIPE HELPER                         */
+    /* ======================================================= */
+
+    private void createChalkStonecuttingRecipe(
+            ItemLike input,
+            ItemLike result,
+            int count
+    ) {
+
+        SingleItemRecipeBuilder.stonecutting(
+                        Ingredient.of(input),
+                        RecipeCategory.BUILDING_BLOCKS,
+                        result,
+                        count
+                )
+                .unlockedBy(
+                        getHasName(input),
+                        has(input)
+                )
+                .save(
+                        output,
+                        "vanillaadditions:"
+                                + getItemName(result)
+                                + "_from_"
+                                + getItemName(input)
+                                + "_stonecutting"
+                );
+    }
+
+    /* ======================================================= */
+    /* CHALK SHAPE RECIPES HELPER                              */
+    /* ======================================================= */
+
+    private void createChalkShapeRecipes(
+            ModBlocks.ChalkBlockSet set
+    ) {
+
+        Block base = set.block().get();
+        Block stairs = set.stairs().get();
+        Block slab = set.slab().get();
+        Block wall = set.wall().get();
+
+        /* =================================================== */
+        /* STAIRS - CRAFTING                                   */
+        /* =================================================== */
+
+        shaped(
+                RecipeCategory.BUILDING_BLOCKS,
+                stairs,
+                4
+        )
+                .pattern("C  ")
+                .pattern("CC ")
+                .pattern("CCC")
+                .define('C', base)
+                .unlockedBy(
+                        getHasName(base),
+                        has(base)
+                )
+                .save(output);
+
+        /* =================================================== */
+        /* SLABS - CRAFTING                                    */
+        /* =================================================== */
+
+        shaped(
+                RecipeCategory.BUILDING_BLOCKS,
+                slab,
+                6
+        )
+                .pattern("CCC")
+                .define('C', base)
+                .unlockedBy(
+                        getHasName(base),
+                        has(base)
+                )
+                .save(output);
+
+        /* =================================================== */
+        /* WALLS - CRAFTING                                    */
+        /* =================================================== */
+
+        shaped(
+                RecipeCategory.BUILDING_BLOCKS,
+                wall,
+                6
+        )
+                .pattern("CCC")
+                .pattern("CCC")
+                .define('C', base)
+                .unlockedBy(
+                        getHasName(base),
+                        has(base)
+                )
+                .save(output);
+
+        /* =================================================== */
+        /* STONECUTTER                                         */
+        /* =================================================== */
+
+        createChalkStonecuttingRecipe(
+                base,
+                stairs,
+                1
+        );
+
+        createChalkStonecuttingRecipe(
+                base,
+                slab,
+                2
+        );
+
+        createChalkStonecuttingRecipe(
+                base,
+                wall,
+                1
+        );
+    }
+
+    /* ======================================================= */
+    /* CHALK POLISHING RECIPE HELPER                           */
+    /* ======================================================= */
+
+    private void createChalkPolishingRecipe(
+            ItemLike input,
+            ItemLike result
+    ) {
+
+        shaped(
+                RecipeCategory.BUILDING_BLOCKS,
+                result,
+                4
+        )
+                .pattern("CC")
+                .pattern("CC")
+                .define('C', input)
+                .unlockedBy(
+                        getHasName(input),
+                        has(input)
+                )
+                .save(output);
+    }
+
+    /* ======================================================= */
+    /* CHALK FAMILY RECIPES HELPER                             */
+    /* ======================================================= */
+
+    private void createChalkFamilyRecipes(
+            ModBlocks.ChalkBlockSet chalk,
+            ModBlocks.ChalkBlockSet polished,
+            ModBlocks.ChalkBlockSet tiles
+    ) {
+
+        /* CHALK -> POLISHED CHALK */
+
+        createChalkPolishingRecipe(
+                chalk.block().get(),
+                polished.block().get()
+        );
+
+        /* POLISHED CHALK -> CHALK TILES */
+
+        createChalkPolishingRecipe(
+                polished.block().get(),
+                tiles.block().get()
+        );
+
+        /* STAIRS, SLABS AND WALLS */
+
+        createChalkShapeRecipes(chalk);
+        createChalkShapeRecipes(polished);
+        createChalkShapeRecipes(tiles);
+
+        /* STONECUTTER - FAMILY CONVERSIONS */
+
+        createChalkStonecuttingRecipe(
+                chalk.block().get(),
+                polished.block().get(),
+                1
+        );
+
+        createChalkStonecuttingRecipe(
+                polished.block().get(),
+                tiles.block().get(),
+                1
+        );
+    }
+
     private void createLogWallRecipe(Block log, Block wall) {
 
         shaped(RecipeCategory.BUILDING_BLOCKS, wall, 6)

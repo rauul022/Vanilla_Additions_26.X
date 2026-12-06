@@ -124,6 +124,250 @@ public class ModBlocks {
 
 
 
+
+
+    /* ======================================================= */
+    /* CROPS                                                   */
+    /* ======================================================= */
+
+    /* ======================================================= */
+    /* CABBAGE CROP                                            */
+    /* ======================================================= */
+
+    public static final DeferredBlock<SevenStageCrop> CABBAGE_CROP =
+            BLOCKS.registerBlock("cabbage_crop",
+                    properties -> new SevenStageCrop(
+                            properties
+                                    .noCollision()
+                                    .noOcclusion()
+                                    .instabreak()
+                                    .randomTicks()
+                                    .sound(SoundType.CROP)
+                                    .pushReaction(PushReaction.DESTROY)
+                    ));
+
+    /* ======================================================= */
+    /* ONION CROP                                              */
+    /* ======================================================= */
+
+    public static final DeferredBlock<SevenStageCrop> ONION_CROP =
+            BLOCKS.registerBlock("onion_crop",
+                    properties -> new SevenStageCrop(
+                            properties
+                                    .noCollision()
+                                    .noOcclusion()
+                                    .instabreak()
+                                    .randomTicks()
+                                    .sound(SoundType.CROP)
+                                    .pushReaction(PushReaction.DESTROY)
+                    ));
+
+    /* ======================================================= */
+    /* TOMATO CROP                                             */
+    /* ======================================================= */
+
+    public static final DeferredBlock<TomatoCrop> TOMATO_CROP =
+            BLOCKS.registerBlock("tomato_crop",
+                    properties -> new TomatoCrop(
+                            properties
+                                    .noCollision()
+                                    .noOcclusion()
+                                    .instabreak()
+                                    .randomTicks()
+                                    .sound(SoundType.CROP)
+                                    .pushReaction(PushReaction.DESTROY)
+                    ));
+
+    /* ======================================================= */
+    /* CORN CROP                                               */
+    /* ======================================================= */
+
+    public static final DeferredBlock<CornCrop> CORN_CROP =
+            BLOCKS.registerBlock("corn_crop",
+                    properties -> new CornCrop(
+                            properties
+                                    .noCollision()
+                                    .noOcclusion()
+                                    .instabreak()
+                                    .randomTicks()
+                                    .sound(SoundType.CROP)
+                                    .pushReaction(PushReaction.DESTROY)
+                    ));
+
+    /* ======================================================= */
+    /* RICE CROP - ROOT                                        */
+    /* ======================================================= */
+
+    public static final DeferredBlock<RiceRoot> RICE_CROP =
+            BLOCKS.registerBlock("rice_crop",
+                    properties -> new RiceRoot(
+                            properties
+                                    .noCollision()
+                                    .noOcclusion()
+                                    .instabreak()
+                                    .randomTicks()
+                                    .sound(SoundType.CROP)
+                                    .pushReaction(PushReaction.DESTROY)
+                    ));
+
+    /* ======================================================= */
+    /* RICE CROP - PANICLES                                    */
+    /* ======================================================= */
+
+    public static final DeferredBlock<RicePanicles> RICE_PANICLES =
+            BLOCKS.registerBlock("rice_panicles",
+                    properties -> new RicePanicles(
+                            properties
+                                    .noCollision()
+                                    .noOcclusion()
+                                    .instabreak()
+                                    .randomTicks()
+                                    .sound(SoundType.CROP)
+                                    .pushReaction(PushReaction.DESTROY)
+                    ));
+
+
+
+
+    /* ======================================================= */
+    /* WILD CROPS                                              */
+    /* ======================================================= */
+
+    /* WILD CARROTS */
+
+    public static final DeferredBlock<WildPlant> WILD_CARROTS =
+            registerWildCrop("wild_carrots");
+
+    /* WILD POTATOES */
+
+    public static final DeferredBlock<WildPlant> WILD_POTATOES =
+            registerWildCrop("wild_potatoes");
+
+    /* WILD BEETROOTS */
+
+    public static final DeferredBlock<WildPlant> WILD_BEETROOTS =
+            registerWildCrop("wild_beetroots");
+
+    /* WILD CABBAGES */
+
+    public static final DeferredBlock<WildPlant> WILD_CABBAGES =
+            registerWildCrop("wild_cabbages");
+
+    /* WILD ONIONS */
+
+    public static final DeferredBlock<WildPlant> WILD_ONIONS =
+            registerWildCrop("wild_onions");
+
+    /* WILD CORN */
+
+    public static final DeferredBlock<WildPlant> WILD_CORN =
+            registerWildCrop("wild_corn");
+
+    /* WILD TOMATOES */
+
+    public static final DeferredBlock<WildPlant> WILD_TOMATOES =
+            registerWildCrop("wild_tomatoes");
+
+    /* ======================================================= */
+    /* WILD RICE - DOUBLE HEIGHT                               */
+    /* ======================================================= */
+
+    public static final DeferredBlock<DoublePlantBlock> WILD_RICE =
+            BLOCKS.registerBlock("wild_rice",
+                    properties -> new DoublePlantBlock(
+                            properties
+                                    .noCollision()
+                                    .noOcclusion()
+                                    .instabreak()
+                                    .sound(SoundType.GRASS)
+                                    .pushReaction(PushReaction.DESTROY)
+                    ));
+
+
+
+
+
+
+    /* ======================================================= */
+    /* CROP CRATES                                             */
+    /* ======================================================= */
+
+    /* POTATO CRATE */
+
+    public static final DeferredBlock<Block> POTATO_CRATE =
+            registerCropCrate("potato_crate");
+
+    /* CARROT CRATE */
+
+    public static final DeferredBlock<Block> CARROT_CRATE =
+            registerCropCrate("carrot_crate");
+
+    /* BEETROOT CRATE */
+
+    public static final DeferredBlock<Block> BEETROOT_CRATE =
+            registerCropCrate("beetroot_crate");
+
+    /* CABBAGE CRATE */
+
+    public static final DeferredBlock<Block> CABBAGE_CRATE =
+            registerCropCrate("cabbage_crate");
+
+    /* ONION CRATE */
+
+    public static final DeferredBlock<Block> ONION_CRATE =
+            registerCropCrate("onion_crate");
+
+    /* TOMATO CRATE */
+
+    public static final DeferredBlock<Block> TOMATO_CRATE =
+            registerCropCrate("tomato_crate");
+
+    /* CORN CRATE */
+
+    public static final DeferredBlock<Block> CORN_CRATE =
+            registerCropCrate("corn_crate");
+
+    /* ======================================================= */
+    /* RICE BAG                                                */
+    /* ======================================================= */
+
+    public static final DeferredBlock<Block> RICE_BAG =
+            registerBlock("rice_bag",
+                    properties -> new Block(
+                            properties
+                                    .strength(0.8f)
+                                    .sound(SoundType.WOOL)
+                    ));
+
+
+    /* ======================================================= */
+    /* FRUIT BLOCKS                                            */
+    /* ======================================================= */
+
+    /* APPLE BLOCK */
+
+    public static final DeferredBlock<Block> APPLE_BLOCK =
+            registerFruitBlock("apple_block");
+
+    /* GOLDEN APPLE BLOCK */
+
+    public static final DeferredBlock<Block> GOLDEN_APPLE_BLOCK =
+            registerFruitBlock("golden_apple_block");
+
+    /* ORANGE BLOCK */
+
+    public static final DeferredBlock<Block> ORANGE_BLOCK =
+            registerFruitBlock("orange_block");
+
+    /* PEAR BLOCK */
+
+    public static final DeferredBlock<Block> PEAR_BLOCK =
+            registerFruitBlock("pear_block");
+
+
+
+
+
     /* ======================================================= */
     /* FRUIT LEAVES */
     /* ======================================================= */
@@ -175,6 +419,117 @@ public class ModBlocks {
 
 
 
+
+
+
+
+
+
+
+
+
+    /* ======================================================= */
+    /* CHALK BLOCK SETS                                        */
+    /* ======================================================= */
+
+    public record ChalkBlockSet(
+            DeferredBlock<Block> block,
+            DeferredBlock<StairBlock> stairs,
+            DeferredBlock<SlabBlock> slab,
+            DeferredBlock<WallBlock> wall
+    ) {}
+
+    /* ======================================================= */
+    /* NATURAL CHALK                                           */
+    /* ======================================================= */
+
+    public static final ChalkBlockSet CHALK_SET =
+            registerChalkSet("chalk");
+
+    public static final DeferredBlock<Block> CHALK =
+            CHALK_SET.block();
+
+    public static final DeferredBlock<StairBlock> CHALK_STAIRS =
+            CHALK_SET.stairs();
+
+    public static final DeferredBlock<SlabBlock> CHALK_SLAB =
+            CHALK_SET.slab();
+
+    public static final DeferredBlock<WallBlock> CHALK_WALL =
+            CHALK_SET.wall();
+
+    /* ======================================================= */
+    /* NATURAL POLISHED CHALK                                  */
+    /* ======================================================= */
+
+    public static final ChalkBlockSet POLISHED_CHALK_SET =
+            registerChalkSet("polished_chalk");
+
+    public static final DeferredBlock<Block> POLISHED_CHALK =
+            POLISHED_CHALK_SET.block();
+
+    public static final DeferredBlock<StairBlock> POLISHED_CHALK_STAIRS =
+            POLISHED_CHALK_SET.stairs();
+
+    public static final DeferredBlock<SlabBlock> POLISHED_CHALK_SLAB =
+            POLISHED_CHALK_SET.slab();
+
+    public static final DeferredBlock<WallBlock> POLISHED_CHALK_WALL =
+            POLISHED_CHALK_SET.wall();
+
+    /* ======================================================= */
+    /* NATURAL CHALK TILES                                      */
+    /* ======================================================= */
+
+    public static final ChalkBlockSet CHALK_TILES_SET =
+            registerChalkSet("chalk_tiles");
+
+    public static final DeferredBlock<Block> CHALK_TILES =
+            CHALK_TILES_SET.block();
+
+    public static final DeferredBlock<StairBlock> CHALK_TILES_STAIRS =
+            CHALK_TILES_SET.stairs();
+
+    public static final DeferredBlock<SlabBlock> CHALK_TILES_SLAB =
+            CHALK_TILES_SET.slab();
+
+    public static final DeferredBlock<WallBlock> CHALK_TILES_WALL =
+            CHALK_TILES_SET.wall();
+
+    /* ======================================================= */
+    /* COLOURED CHALK BLOCK SETS                                */
+    /* ======================================================= */
+
+    public static final Map<DyeColor, ChalkBlockSet> COLOURED_CHALK =
+            new EnumMap<>(DyeColor.class);
+
+    public static final Map<DyeColor, ChalkBlockSet> COLOURED_POLISHED_CHALK =
+            new EnumMap<>(DyeColor.class);
+
+    public static final Map<DyeColor, ChalkBlockSet> COLOURED_CHALK_TILES =
+            new EnumMap<>(DyeColor.class);
+
+    static {
+        for (DyeColor color : DyeColor.values()) {
+
+            String prefix = color.getSerializedName() + "_";
+
+            COLOURED_CHALK.put(
+                    color,
+                    registerChalkSet(prefix + "chalk")
+            );
+
+            COLOURED_POLISHED_CHALK.put(
+                    color,
+                    registerChalkSet(prefix + "polished_chalk")
+            );
+
+            COLOURED_CHALK_TILES.put(
+                    color,
+                    registerChalkSet(prefix + "chalk_tiles")
+            );
+        }
+    }
 
 
 
@@ -788,6 +1143,100 @@ public class ModBlocks {
 
 
     /* OTHER REGISTERS */
+    /* ======================================================= */
+    /* WILD CROP HELPER                                        */
+    /* ======================================================= */
+    private static DeferredBlock<WildPlant> registerWildCrop(String name) {
+
+        return registerBlock(name,
+                properties -> new WildPlant(
+                        properties
+                                .noCollision()
+                                .noOcclusion()
+                                .instabreak()
+                                .sound(SoundType.GRASS)
+                                .pushReaction(PushReaction.DESTROY)
+                ));
+    }
+
+    /* ======================================================= */
+    /* FRUIT BLOCK HELPER                                      */
+    /* ======================================================= */
+    private static DeferredBlock<Block> registerFruitBlock(String name) {
+
+        return registerBlock(name,
+                properties -> new Block(
+                        properties
+                                .strength(0.8f)
+                                .sound(SoundType.WOOL)
+                ));
+    }
+
+    /* ======================================================= */
+    /* CROP CRATE HELPER                                       */
+    /* ======================================================= */
+
+    private static DeferredBlock<Block> registerCropCrate(String name) {
+
+        return registerBlock(name,
+                properties -> new Block(
+                        properties
+                                .strength(2.0f, 3.0f)
+                                .sound(SoundType.WOOD)
+                ));
+    }
+
+    /* ======================================================= */
+    /* CHALK BLOCK SET HELPER                                   */
+    /* ======================================================= */
+
+    private static ChalkBlockSet registerChalkSet(String name) {
+
+        DeferredBlock<Block> block =
+                registerBlock(name,
+                        properties -> new Block(
+                                properties
+                                        .strength(1.25f, 4.0f)
+                                        .sound(SoundType.STONE)
+                                        .requiresCorrectToolForDrops()
+                        ));
+
+        DeferredBlock<StairBlock> stairs =
+                registerBlock(name + "_stairs",
+                        properties -> new StairBlock(
+                                block.get().defaultBlockState(),
+                                properties
+                                        .strength(1.25f, 4.0f)
+                                        .sound(SoundType.STONE)
+                                        .requiresCorrectToolForDrops()
+                        ));
+
+        DeferredBlock<SlabBlock> slab =
+                registerBlock(name + "_slab",
+                        properties -> new SlabBlock(
+                                properties
+                                        .strength(1.25f, 4.0f)
+                                        .sound(SoundType.STONE)
+                                        .requiresCorrectToolForDrops()
+                        ));
+
+        DeferredBlock<WallBlock> wall =
+                registerBlock(name + "_wall",
+                        properties -> new WallBlock(
+                                properties
+                                        .strength(1.25f, 4.0f)
+                                        .sound(SoundType.STONE)
+                                        .requiresCorrectToolForDrops()
+                        ));
+
+        return new ChalkBlockSet(
+                block,
+                stairs,
+                slab,
+                wall
+        );
+    }
+
     private static DeferredBlock<WallBlock> registerLogWall(Block log) {
 
         String name = BuiltInRegistries.BLOCK

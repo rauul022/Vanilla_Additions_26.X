@@ -2,14 +2,9 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
-import com.ragon.vanillaadditions.block.custom.BlueBerryBushBlock;
-import com.ragon.vanillaadditions.block.custom.FoulBerryBushBlock;
-import com.ragon.vanillaadditions.block.custom.FruitLeavesBlock;
-import com.ragon.vanillaadditions.block.custom.PizzaBlock;
+import com.ragon.vanillaadditions.block.custom.*;
 import com.ragon.vanillaadditions.item.ModItems;
-import net.minecraft.client.data.models.BlockModelGenerators;
-import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.*;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
@@ -24,8 +19,10 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
@@ -33,6 +30,435 @@ public class ModModelProvider extends ModelProvider {
     }
 
 
+
+
+
+    /* ======================================================= */
+    /* CUSTOM BLOCK TEXTURE HELPER                             */
+    /* ======================================================= */
+
+    private static Material updateBlockTexture(String name) {
+
+        return new Material(
+                Identifier.fromNamespaceAndPath(
+                        "vanillaadditions",
+                        "block/" + name
+                )
+        );
+    }
+
+    /* ======================================================= */
+    /* CROP MODEL VARIANT HELPER                               */
+    /* ======================================================= */
+
+    private static MultiVariant createCropVariant(
+            BlockModelGenerators blockModels,
+            String textureName,
+            boolean useCropModel
+    ) {
+
+        Identifier modelLocation =
+                Identifier.fromNamespaceAndPath(
+                        "vanillaadditions",
+                        "block/" + textureName
+                );
+
+        Material texture =
+                updateBlockTexture(textureName);
+
+        Identifier model;
+
+        if (useCropModel) {
+
+            model = ModelTemplates.CROP.create(
+                    modelLocation,
+                    TextureMapping.crop(texture),
+                    blockModels.modelOutput
+            );
+
+        } else {
+
+            model = ModelTemplates.CROSS.create(
+                    modelLocation,
+                    TextureMapping.cross(texture),
+                    blockModels.modelOutput
+            );
+        }
+
+        return BlockModelGenerators.plainVariant(model);
+    }
+
+
+    /* ======================================================= */
+    /* SINGLE HEIGHT CROP HELPER                               */
+    /* ======================================================= */
+
+    private static void createAgedCropModels(
+            BlockModelGenerators blockModels,
+            Block block,
+            IntegerProperty ageProperty,
+            String texturePrefix,
+            int maxAge,
+            boolean useCropModel
+    ) {
+
+        var dispatch =
+                PropertyDispatch.initial(ageProperty);
+
+        for (int age = 0; age <= maxAge; age++) {
+
+            String textureName =
+                    texturePrefix + age;
+
+            MultiVariant variant =
+                    createCropVariant(
+                            blockModels,
+                            textureName,
+                            useCropModel
+                    );
+
+            dispatch.select(
+                    age,
+                    variant
+            );
+        }
+
+        blockModels.blockStateOutput.accept(
+
+                MultiVariantGenerator.dispatch(block)
+                        .with(dispatch)
+        );
+    }
+
+
+    /* ======================================================= */
+    /* CORN CROP MODEL HELPER                                  */
+    /* ======================================================= */
+
+    private static void createCornCropModels(
+            BlockModelGenerators blockModels,
+            Block block
+    ) {
+
+        var dispatch = PropertyDispatch.initial(
+                CornCrop.AGE,
+                CornCrop.HALF
+        );
+
+        for (int age = 0; age <= 7; age++) {
+
+            /* =============================================== */
+            /* SINGLE HEIGHT - STAGES 0 TO 3                   */
+            /* =============================================== */
+
+            if (age < 4) {
+
+                MultiVariant variant =
+                        createCropVariant(
+                                blockModels,
+                                "corn_stage" + age,
+                                false
+                        );
+
+                dispatch.select(
+                        age,
+                        DoubleBlockHalf.LOWER,
+                        variant
+                );
+
+                /*
+                 * These upper states are never created
+                 * during normal gameplay.
+                 *
+                 * Nevertheless, they must be defined
+                 * for PropertyDispatch validation.
+                 */
+
+                dispatch.select(
+                        age,
+                        DoubleBlockHalf.UPPER,
+                        variant
+                );
+
+            } else {
+
+                /* =========================================== */
+                /* DOUBLE HEIGHT - STAGES 4 TO 7               */
+                /* =========================================== */
+
+                MultiVariant bottom =
+                        createCropVariant(
+                                blockModels,
+                                "corn_stage" + age + "_bottom",
+                                false
+                        );
+
+                MultiVariant top =
+                        createCropVariant(
+                                blockModels,
+                                "corn_stage" + age + "_top",
+                                false
+                        );
+
+                dispatch.select(
+                        age,
+                        DoubleBlockHalf.LOWER,
+                        bottom
+                );
+
+                dispatch.select(
+                        age,
+                        DoubleBlockHalf.UPPER,
+                        top
+                );
+            }
+        }
+
+        blockModels.blockStateOutput.accept(
+
+                MultiVariantGenerator.dispatch(block)
+                        .with(dispatch)
+        );
+    }
+
+
+
+    /* ======================================================= */
+    /* RICE ROOT MODEL HELPER                                  */
+    /* ======================================================= */
+
+    private static void createRiceRootModels(
+            BlockModelGenerators blockModels,
+            Block block
+    ) {
+
+        var dispatch =
+                PropertyDispatch.initial(RiceRoot.AGE);
+
+        for (int age = 0; age <= 4; age++) {
+
+            String textureName;
+
+            if (age == 4) {
+
+                textureName = "rice_supporting";
+
+            } else {
+
+                textureName = "rice_stage" + age;
+            }
+
+            MultiVariant variant =
+                    createCropVariant(
+                            blockModels,
+                            textureName,
+                            false
+                    );
+
+            dispatch.select(
+                    age,
+                    variant
+            );
+        }
+
+        blockModels.blockStateOutput.accept(
+
+                MultiVariantGenerator.dispatch(block)
+                        .with(dispatch)
+        );
+    }
+
+
+
+    /* ======================================================= */
+    /* STORAGE BLOCK MODEL HELPER                              */
+    /* ======================================================= */
+
+    private static void createStorageBlockModel(
+            BlockModelGenerators blockModels,
+            Block block,
+            String textureName,
+            String bottomTexture
+    ) {
+
+        TextureMapping mapping = new TextureMapping()
+
+                .put(
+                        TextureSlot.SIDE,
+                        updateBlockTexture(
+                                textureName + "_side"
+                        )
+                )
+
+                .put(
+                        TextureSlot.TOP,
+                        updateBlockTexture(
+                                textureName + "_top"
+                        )
+                )
+
+                .put(
+                        TextureSlot.BOTTOM,
+                        updateBlockTexture(
+                                bottomTexture
+                        )
+                );
+
+        Identifier model =
+                ModelTemplates.CUBE_BOTTOM_TOP.create(
+                        block,
+                        mapping,
+                        blockModels.modelOutput
+                );
+
+        /* BLOCKSTATE */
+
+        blockModels.blockStateOutput.accept(
+
+                MultiVariantGenerator.dispatch(
+                        block,
+                        BlockModelGenerators.plainVariant(model)
+                )
+        );
+
+        /* INVENTORY MODEL */
+
+        blockModels.registerSimpleItemModel(
+                block,
+                model
+        );
+    }
+
+
+    /* ======================================================= */
+    /* WILD CROP MODEL HELPER                                  */
+    /* ======================================================= */
+
+    private static void createWildCropModel(
+            BlockModelGenerators blockModels,
+            Block block
+    ) {
+
+        /* BLOCK MODEL */
+
+        Identifier model =
+                ModelTemplates.CROSS.create(
+                        block,
+                        TextureMapping.cross(block),
+                        blockModels.modelOutput
+                );
+
+        /* BLOCKSTATE */
+
+        blockModels.blockStateOutput.accept(
+
+                MultiVariantGenerator.dispatch(
+                        block,
+                        BlockModelGenerators.plainVariant(model)
+                )
+        );
+
+        /* FLAT INVENTORY MODEL */
+
+        Identifier itemModel =
+                blockModels.createFlatItemModelWithBlockTexture(
+                        block.asItem(),
+                        block
+                );
+
+        blockModels.registerSimpleItemModel(
+                block.asItem(),
+                itemModel
+        );
+    }
+
+
+    /* ======================================================= */
+    /* WILD RICE MODEL HELPER                                  */
+    /* ======================================================= */
+
+    private static void createWildRiceModel(
+            BlockModelGenerators blockModels,
+            Block block
+    ) {
+
+        /* BOTTOM MODEL */
+
+        MultiVariant bottom =
+                createCropVariant(
+                        blockModels,
+                        "wild_rice_bottom",
+                        false
+                );
+
+        /* TOP MODEL */
+
+        MultiVariant top =
+                createCropVariant(
+                        blockModels,
+                        "wild_rice_top",
+                        false
+                );
+
+        /* BLOCKSTATE */
+
+        blockModels.blockStateOutput.accept(
+
+                MultiVariantGenerator.dispatch(block)
+
+                        .with(
+                                PropertyDispatch.initial(
+                                                DoublePlantBlock.HALF
+                                        )
+
+                                        .select(
+                                                DoubleBlockHalf.LOWER,
+                                                bottom
+                                        )
+
+                                        .select(
+                                                DoubleBlockHalf.UPPER,
+                                                top
+                                        )
+                        )
+        );
+
+        /* FLAT INVENTORY MODEL - TOP TEXTURE */
+
+        Identifier itemModel =
+                blockModels.createFlatItemModelWithBlockTexture(
+                        ModItems.WILD_RICE.get(),
+                        block,
+                        "_top"
+                );
+
+        blockModels.registerSimpleItemModel(
+                ModItems.WILD_RICE.get(),
+                itemModel
+        );
+    }
+
+
+
+
+    /* ======================================================= */
+    /* CHALK BLOCK SET HELPER                                   */
+    /* ======================================================= */
+
+    private static void createChalkBlockSet(
+            BlockModelGenerators blockModels,
+            ModBlocks.ChalkBlockSet set
+    ) {
+
+        blockModels.family(set.block().get())
+
+                .stairs(set.stairs().get())
+
+                .slab(set.slab().get())
+
+                .wall(set.wall().get());
+
+    }
 
 
     private void createLogWall(
@@ -355,7 +781,73 @@ public class ModModelProvider extends ModelProvider {
         /* ======================================================= */
         /* ======================================================= */
         itemModels.generateFlatItem(ModItems.FRIED_EGG.get(), ModelTemplates.FLAT_ITEM);
+
+
+        /* ======================================================= */
+        /* CROP ITEMS                                              */
+        /* ======================================================= */
+
+        /* CABBAGE */
+
+        itemModels.generateFlatItem(
+                ModItems.CABBAGE.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        itemModels.generateFlatItem(
+                ModItems.CABBAGE_SEEDS.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        /* RICE */
+
+        itemModels.generateFlatItem(
+                ModItems.RICE.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        itemModels.generateFlatItem(
+                ModItems.RICE_PANICLE.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        /* CORN */
+
+        itemModels.generateFlatItem(
+                ModItems.CORN.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        itemModels.generateFlatItem(
+                ModItems.CORN_SEEDS.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        itemModels.generateFlatItem(
+                ModItems.POPPED_CORN.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        /* ONION */
+
+        itemModels.generateFlatItem(
+                ModItems.ONION.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        /* TOMATO */
         itemModels.generateFlatItem(ModItems.TOMATO.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(
+                ModItems.TOMATO_SEEDS.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        itemModels.generateFlatItem(
+                ModItems.ROTTEN_TOMATO.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+
 
         itemModels.generateFlatItem(ModItems.RAW_LEAD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.LEAD_INGOT.get(), ModelTemplates.FLAT_ITEM);
@@ -452,6 +944,219 @@ public class ModModelProvider extends ModelProvider {
 
 
 
+
+
+
+        /* ======================================================= */
+        /* CROPS                                                   */
+        /* ======================================================= */
+
+        /* CABBAGE */
+
+        createAgedCropModels(
+                blockModels,
+                ModBlocks.CABBAGE_CROP.get(),
+                SevenStageCrop.AGE,
+                "cabbage_stage",
+                6,
+                true
+        );
+
+        /* ONION */
+
+        createAgedCropModels(
+                blockModels,
+                ModBlocks.ONION_CROP.get(),
+                SevenStageCrop.AGE,
+                "onion_stage",
+                6,
+                true
+        );
+
+        /* TOMATO */
+
+        createAgedCropModels(
+                blockModels,
+                ModBlocks.TOMATO_CROP.get(),
+                TomatoCrop.AGE,
+                "tomato_stage",
+                7,
+                false
+        );
+
+        /* CORN */
+
+        createCornCropModels(
+                blockModels,
+                ModBlocks.CORN_CROP.get()
+        );
+
+        /* RICE - ROOT */
+
+        createRiceRootModels(
+                blockModels,
+                ModBlocks.RICE_CROP.get()
+        );
+
+        /* RICE - PANICLES */
+
+        createAgedCropModels(
+                blockModels,
+                ModBlocks.RICE_PANICLES.get(),
+                RicePanicles.AGE,
+                "rice_panicles_stage",
+                3,
+                false
+        );
+
+
+
+        /* ======================================================= */
+        /* CROP CRATES                                             */
+        /* ======================================================= */
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.POTATO_CRATE.get(),
+                "potato_crate",
+                "crate_bottom"
+        );
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.CARROT_CRATE.get(),
+                "carrot_crate",
+                "crate_bottom"
+        );
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.BEETROOT_CRATE.get(),
+                "beetroot_crate",
+                "crate_bottom"
+        );
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.CABBAGE_CRATE.get(),
+                "cabbage_crate",
+                "crate_bottom"
+        );
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.ONION_CRATE.get(),
+                "onion_crate",
+                "crate_bottom"
+        );
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.TOMATO_CRATE.get(),
+                "tomato_crate",
+                "crate_bottom"
+        );
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.CORN_CRATE.get(),
+                "corn_crate",
+                "crate_bottom"
+        );
+
+        /* ======================================================= */
+        /* RICE BAG                                                */
+        /* ======================================================= */
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.RICE_BAG.get(),
+                "rice_bag",
+                "rice_bag_bottom"
+        );
+
+        /* ======================================================= */
+        /* FRUIT BLOCKS                                            */
+        /* ======================================================= */
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.APPLE_BLOCK.get(),
+                "apple_block",
+                "apple_block_bottom"
+        );
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.GOLDEN_APPLE_BLOCK.get(),
+                "golden_apple_block",
+                "golden_apple_block_bottom"
+        );
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.ORANGE_BLOCK.get(),
+                "orange_block",
+                "orange_block_bottom"
+        );
+
+        createStorageBlockModel(
+                blockModels,
+                ModBlocks.PEAR_BLOCK.get(),
+                "pear_block",
+                "pear_block_bottom"
+        );
+
+
+
+
+        /* ======================================================= */
+        /* WILD CROPS                                              */
+        /* ======================================================= */
+
+        createWildCropModel(
+                blockModels,
+                ModBlocks.WILD_CARROTS.get()
+        );
+
+        createWildCropModel(
+                blockModels,
+                ModBlocks.WILD_POTATOES.get()
+        );
+
+        createWildCropModel(
+                blockModels,
+                ModBlocks.WILD_BEETROOTS.get()
+        );
+
+        createWildCropModel(
+                blockModels,
+                ModBlocks.WILD_CABBAGES.get()
+        );
+
+        createWildCropModel(
+                blockModels,
+                ModBlocks.WILD_ONIONS.get()
+        );
+
+        createWildCropModel(
+                blockModels,
+                ModBlocks.WILD_CORN.get()
+        );
+
+        createWildCropModel(
+                blockModels,
+                ModBlocks.WILD_TOMATOES.get()
+        );
+
+        /* ======================================================= */
+        /* WILD RICE - DOUBLE HEIGHT                               */
+        /* ======================================================= */
+
+        createWildRiceModel(
+                blockModels,
+                ModBlocks.WILD_RICE.get()
+        );
 
 
 
@@ -581,6 +1286,81 @@ public class ModModelProvider extends ModelProvider {
 
 
 
+
+
+
+
+
+
+        /* ======================================================= */
+        /* CHALK STICKS                                            */
+        /* ======================================================= */
+
+        /* NATURAL CHALK STICK */
+
+        itemModels.generateFlatItem(
+                ModItems.CHALK_STICK.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        /* COLOURED CHALK STICKS */
+
+        for (DyeColor color : DyeColor.values()) {
+
+            itemModels.generateFlatItem(
+                    ModItems.COLOURED_CHALK_STICKS.get(color).get(),
+                    ModelTemplates.FLAT_ITEM
+            );
+        }
+
+
+
+        /* ======================================================= */
+        /* CHALK BLOCK SETS                                        */
+        /* ======================================================= */
+
+        /* NATURAL CHALK */
+
+        createChalkBlockSet(
+                blockModels,
+                ModBlocks.CHALK_SET
+        );
+
+        /* NATURAL POLISHED CHALK */
+
+        createChalkBlockSet(
+                blockModels,
+                ModBlocks.POLISHED_CHALK_SET
+        );
+
+        /* NATURAL CHALK TILES */
+
+        createChalkBlockSet(
+                blockModels,
+                ModBlocks.CHALK_TILES_SET
+        );
+
+        /* ======================================================= */
+        /* COLOURED CHALK BLOCK SETS                                */
+        /* ======================================================= */
+
+        for (DyeColor color : DyeColor.values()) {
+
+            createChalkBlockSet(
+                    blockModels,
+                    ModBlocks.COLOURED_CHALK.get(color)
+            );
+
+            createChalkBlockSet(
+                    blockModels,
+                    ModBlocks.COLOURED_POLISHED_CHALK.get(color)
+            );
+
+            createChalkBlockSet(
+                    blockModels,
+                    ModBlocks.COLOURED_CHALK_TILES.get(color)
+            );
+        }
 
 
 

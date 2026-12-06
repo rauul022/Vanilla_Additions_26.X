@@ -5,12 +5,14 @@ import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.food.ModFoods;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.Consumables;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(VanillaAdditions.MOD_ID);
@@ -18,8 +20,6 @@ public class ModItems {
     /* ITEMS */
     public static final DeferredItem<Item> FRIED_EGG = ITEMS.registerItem("fried_egg",
             properties -> new Item(properties.food(ModFoods.FRIED_EGG, ModFoods.FRIED_EGG_CONSUMABLE)));
-    public static final DeferredItem<Item> TOMATO = ITEMS.registerItem("tomato",
-            properties -> new Item(properties.food(ModFoods.TOMATO, ModFoods.TOMATO_CONSUMABLE)));
 
     public static final DeferredItem<Item> RAW_LEAD = ITEMS.registerSimpleItem("raw_lead");
     public static final DeferredItem<Item> LEAD_INGOT = ITEMS.registerSimpleItem("lead_ingot");
@@ -46,6 +46,132 @@ public class ModItems {
 
 
 
+
+
+
+    /* ======================================================= */
+    /* CROPS                                                   */
+    /* ======================================================= */
+
+    /* ======================================================= */
+    /* CABBAGE                                                 */
+    /* ======================================================= */
+
+    public static final DeferredItem<Item> CABBAGE =
+            ITEMS.registerSimpleItem(
+                    "cabbage",
+                    properties -> properties
+                            .food(ModFoods.CABBAGE)
+            );
+
+    public static final DeferredItem<BlockItem> CABBAGE_SEEDS =
+            ITEMS.registerItem(
+                    "cabbage_seeds",
+                    properties -> new BlockItem(
+                            ModBlocks.CABBAGE_CROP.get(),
+                            properties.useItemDescriptionPrefix()
+                    )
+            );
+
+    /* ======================================================= */
+    /* RICE                                                    */
+    /* ======================================================= */
+
+    public static final DeferredItem<BlockItem> RICE =
+            ITEMS.registerItem(
+                    "rice",
+                    properties -> new BlockItem(
+                            ModBlocks.RICE_CROP.get(),
+                            properties
+                                    .useItemDescriptionPrefix()
+                                    .food(ModFoods.RICE)
+                    )
+            );
+
+    public static final DeferredItem<Item> RICE_PANICLE =
+            ITEMS.registerSimpleItem("rice_panicle");
+
+    /* ======================================================= */
+    /* CORN                                                    */
+    /* ======================================================= */
+
+    public static final DeferredItem<Item> CORN =
+            ITEMS.registerSimpleItem(
+                    "corn",
+                    properties -> properties
+                            .food(ModFoods.CORN)
+            );
+
+    public static final DeferredItem<BlockItem> CORN_SEEDS =
+            ITEMS.registerItem(
+                    "corn_seeds",
+                    properties -> new BlockItem(
+                            ModBlocks.CORN_CROP.get(),
+                            properties.useItemDescriptionPrefix()
+                    )
+            );
+
+    public static final DeferredItem<Item> POPPED_CORN =
+            ITEMS.registerSimpleItem(
+                    "popped_corn",
+                    properties -> properties
+                            .food(ModFoods.POPPED_CORN)
+            );
+
+    /* ======================================================= */
+    /* ONION                                                   */
+    /* ======================================================= */
+
+    public static final DeferredItem<BlockItem> ONION =
+            ITEMS.registerItem(
+                    "onion",
+                    properties -> new BlockItem(
+                            ModBlocks.ONION_CROP.get(),
+                            properties
+                                    .useItemDescriptionPrefix()
+                                    .food(ModFoods.ONION)
+                    )
+            );
+
+    /* ======================================================= */
+    /* TOMATO                                                  */
+    /* ======================================================= */
+
+    public static final DeferredItem<Item> TOMATO = ITEMS.registerItem("tomato",
+            properties -> new Item(properties.food(ModFoods.TOMATO, ModFoods.TOMATO_CONSUMABLE)));
+
+    public static final DeferredItem<BlockItem> TOMATO_SEEDS =
+            ITEMS.registerItem(
+                    "tomato_seeds",
+                    properties -> new BlockItem(
+                            ModBlocks.TOMATO_CROP.get(),
+                            properties.useItemDescriptionPrefix()
+                    )
+            );
+
+    public static final DeferredItem<Item> ROTTEN_TOMATO =
+            ITEMS.registerSimpleItem(
+                    "rotten_tomato",
+                    properties -> properties.food(
+                            ModFoods.ROTTEN_TOMATO,
+                            Consumables.ROTTEN_FLESH
+                    )
+            );
+
+
+
+    /* ======================================================= */
+    /* WILD CROPS - SPECIAL BLOCK ITEMS                        */
+    /* ======================================================= */
+
+    public static final DeferredItem<DoubleHighBlockItem> WILD_RICE =
+            ITEMS.registerItem(
+                    "wild_rice",
+                    properties -> new DoubleHighBlockItem(
+                            ModBlocks.WILD_RICE.get(),
+                            properties.useBlockDescriptionPrefix()
+                    )
+            );
 
 
 
@@ -171,6 +297,35 @@ public class ModItems {
 
 
 
+
+
+
+    /* ======================================================= */
+    /* CHALK STICKS                                            */
+    /* ======================================================= */
+
+    /* NATURAL CHALK STICK */
+
+    public static final DeferredItem<Item> CHALK_STICK =
+            ITEMS.registerSimpleItem("chalk_stick");
+
+    /* COLOURED CHALK STICKS */
+
+    public static final Map<DyeColor, DeferredItem<Item>>
+            COLOURED_CHALK_STICKS = new EnumMap<>(DyeColor.class);
+
+    static {
+        for (DyeColor color : DyeColor.values()) {
+
+            String name =
+                    color.getSerializedName() + "_chalk_stick";
+
+            COLOURED_CHALK_STICKS.put(
+                    color,
+                    ITEMS.registerSimpleItem(name)
+            );
+        }
+    }
 
 
 

@@ -6,6 +6,69 @@
     },
     "vanillaadditions:black_dahlia": {
       "chance": 0.65
+    },
+
+    "vanillaadditions:cabbage": {
+      "chance": 0.65
+    },
+    "vanillaadditions:cabbage_seeds": {
+      "chance": 0.30
+    },
+
+    "vanillaadditions:rice": {
+      "chance": 0.30
+    },
+    "vanillaadditions:rice_panicle": {
+      "chance": 0.65
+    },
+
+    "vanillaadditions:corn": {
+      "chance": 0.65
+    },
+    "vanillaadditions:corn_seeds": {
+      "chance": 0.30
+    },
+    "vanillaadditions:popped_corn": {
+      "chance": 0.65
+    },
+
+    "vanillaadditions:onion": {
+      "chance": 0.65
+    },
+
+    "vanillaadditions:tomato": {
+      "chance": 0.65
+    },
+    "vanillaadditions:tomato_seeds": {
+      "chance": 0.30
+    },
+    "vanillaadditions:rotten_tomato": {
+      "chance": 0.65
+    },
+
+    "vanillaadditions:wild_carrots": {
+      "chance": 0.65
+    },
+    "vanillaadditions:wild_potatoes": {
+      "chance": 0.65
+    },
+    "vanillaadditions:wild_beetroots": {
+      "chance": 0.65
+    },
+    "vanillaadditions:wild_cabbages": {
+      "chance": 0.65
+    },
+    "vanillaadditions:wild_onions": {
+      "chance": 0.65
+    },
+    "vanillaadditions:wild_corn": {
+      "chance": 0.65
+    },
+    "vanillaadditions:wild_tomatoes": {
+      "chance": 0.65
+    },
+    "vanillaadditions:wild_rice": {
+      "chance": 0.65
     }
   }
 }

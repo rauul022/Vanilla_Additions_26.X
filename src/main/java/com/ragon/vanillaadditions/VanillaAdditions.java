@@ -1,6 +1,7 @@
 package com.ragon.vanillaadditions;
 
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.custom.CornCrop;
 import com.ragon.vanillaadditions.block.entity.ModBlockEntities;
 import com.ragon.vanillaadditions.creativemodetab.ModCreativeModeTabs;
 import com.ragon.vanillaadditions.item.ModItems;
@@ -74,6 +75,11 @@ public class VanillaAdditions {
 
         // Register Block Entities
         ModBlockEntities.register(modEventBus);
+
+        /* ======================================================= */
+        /* CROP HARVEST EVENTS                                     */
+        /* ======================================================= */
+        NeoForge.EVENT_BUS.addListener(CornCrop::onBreak);
 
 
 

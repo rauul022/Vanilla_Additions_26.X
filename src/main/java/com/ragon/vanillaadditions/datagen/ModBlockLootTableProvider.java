@@ -1,8 +1,7 @@
 package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.block.ModBlocks;
-import com.ragon.vanillaadditions.block.custom.BlueBerryBushBlock;
-import com.ragon.vanillaadditions.block.custom.FoulBerryBushBlock;
+import com.ragon.vanillaadditions.block.custom.*;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
@@ -12,18 +11,23 @@ import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
@@ -143,6 +147,248 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
 
 
+
+        /* ======================================================= */
+        /* CROPS LOOT TABLES                                       */
+        /* ======================================================= */
+
+        /* ======================================================= */
+        /* CABBAGE CROP                                            */
+        /* ======================================================= */
+
+        add(
+                ModBlocks.CABBAGE_CROP.get(),
+
+                createSevenStageCropDrops(
+                        ModBlocks.CABBAGE_CROP.get(),
+                        ModItems.CABBAGE.get(),
+                        ModItems.CABBAGE_SEEDS.get()
+                )
+        );
+
+        /* ======================================================= */
+        /* ONION CROP                                              */
+        /* ======================================================= */
+
+        add(
+                ModBlocks.ONION_CROP.get(),
+
+                createSevenStageCropDrops(
+                        ModBlocks.ONION_CROP.get(),
+                        ModItems.ONION.get(),
+                        ModItems.ONION.get()
+                )
+        );
+
+        /* ======================================================= */
+        /* TOMATO CROP                                             */
+        /* ======================================================= */
+
+        dropOther(
+                ModBlocks.TOMATO_CROP.get(),
+                ModItems.TOMATO_SEEDS.get()
+        );
+
+        /* ======================================================= */
+        /* CORN CROP                                               */
+        /* ======================================================= */
+
+        add(
+                ModBlocks.CORN_CROP.get(),
+
+                createCornCropDrops(
+                        ModBlocks.CORN_CROP.get()
+                )
+        );
+
+        /* ======================================================= */
+        /* RICE ROOT                                               */
+        /* ======================================================= */
+
+        dropOther(
+                ModBlocks.RICE_CROP.get(),
+                ModItems.RICE.get()
+        );
+
+        /* ======================================================= */
+        /* RICE PANICLES                                           */
+        /* ======================================================= */
+
+        add(
+                ModBlocks.RICE_PANICLES.get(),
+
+                createRicePanicleDrops(
+                        ModBlocks.RICE_PANICLES.get()
+                )
+        );
+
+
+        /* ======================================================= */
+        /* WILD CROPS LOOT TABLES                                  */
+        /* ======================================================= */
+
+        /* WILD CARROTS */
+
+        add(
+                ModBlocks.WILD_CARROTS.get(),
+
+                createWildCropDrops(
+                        Items.CARROT,
+                        Items.CARROT
+                )
+        );
+
+        /* WILD POTATOES */
+
+        add(
+                ModBlocks.WILD_POTATOES.get(),
+
+                createWildCropDrops(
+                        Items.POTATO,
+                        Items.POTATO
+                )
+        );
+
+        /* WILD BEETROOTS */
+
+        add(
+                ModBlocks.WILD_BEETROOTS.get(),
+
+                createWildCropDrops(
+                        Items.BEETROOT_SEEDS,
+                        Items.BEETROOT
+                )
+        );
+
+        /* WILD CABBAGES */
+
+        add(
+                ModBlocks.WILD_CABBAGES.get(),
+
+                createWildCropDrops(
+                        ModItems.CABBAGE_SEEDS.get(),
+                        ModItems.CABBAGE.get()
+                )
+        );
+
+        /* WILD ONIONS */
+
+        add(
+                ModBlocks.WILD_ONIONS.get(),
+
+                createWildCropDrops(
+                        ModItems.ONION.get(),
+                        ModItems.ONION.get()
+                )
+        );
+
+        /* WILD CORN */
+
+        add(
+                ModBlocks.WILD_CORN.get(),
+
+                createWildCropDrops(
+                        ModItems.CORN_SEEDS.get(),
+                        ModItems.CORN.get()
+                )
+        );
+
+        /* WILD TOMATOES */
+
+        add(
+                ModBlocks.WILD_TOMATOES.get(),
+
+                createWildCropDrops(
+                        ModItems.TOMATO_SEEDS.get(),
+                        ModItems.TOMATO.get()
+                )
+        );
+
+        /* ======================================================= */
+        /* WILD RICE - DOUBLE HEIGHT                               */
+        /* ======================================================= */
+
+        add(
+                ModBlocks.WILD_RICE.get(),
+
+                createWildRiceDrops(
+                        ModBlocks.WILD_RICE.get()
+                )
+        );
+
+
+
+        /* ======================================================= */
+        /* CROP CRATES LOOT TABLES                                 */
+        /* ======================================================= */
+
+        dropSelf(ModBlocks.POTATO_CRATE.get());
+        dropSelf(ModBlocks.CARROT_CRATE.get());
+        dropSelf(ModBlocks.BEETROOT_CRATE.get());
+
+        dropSelf(ModBlocks.CABBAGE_CRATE.get());
+        dropSelf(ModBlocks.ONION_CRATE.get());
+        dropSelf(ModBlocks.TOMATO_CRATE.get());
+        dropSelf(ModBlocks.CORN_CRATE.get());
+
+        /* ======================================================= */
+        /* RICE BAG                                                */
+        /* ======================================================= */
+
+        dropSelf(ModBlocks.RICE_BAG.get());
+
+        /* ======================================================= */
+        /* FRUIT BLOCKS LOOT TABLES                                */
+        /* ======================================================= */
+
+        dropSelf(ModBlocks.APPLE_BLOCK.get());
+        dropSelf(ModBlocks.GOLDEN_APPLE_BLOCK.get());
+        dropSelf(ModBlocks.ORANGE_BLOCK.get());
+        dropSelf(ModBlocks.PEAR_BLOCK.get());
+
+
+
+
+        /* ======================================================= */
+        /* CHALK BLOCK SET LOOT TABLES                             */
+        /* ======================================================= */
+
+        /* NATURAL CHALK */
+
+        createChalkSetDrops(
+                ModBlocks.CHALK_SET
+        );
+
+        /* NATURAL POLISHED CHALK */
+
+        createChalkSetDrops(
+                ModBlocks.POLISHED_CHALK_SET
+        );
+
+        /* NATURAL CHALK TILES */
+
+        createChalkSetDrops(
+                ModBlocks.CHALK_TILES_SET
+        );
+
+        /* ======================================================= */
+        /* COLOURED CHALK BLOCK SETS                                */
+        /* ======================================================= */
+
+        for (DyeColor color : DyeColor.values()) {
+
+            createChalkSetDrops(
+                    ModBlocks.COLOURED_CHALK.get(color)
+            );
+
+            createChalkSetDrops(
+                    ModBlocks.COLOURED_POLISHED_CHALK.get(color)
+            );
+
+            createChalkSetDrops(
+                    ModBlocks.COLOURED_CHALK_TILES.get(color)
+            );
+        }
 
 
         /* ======================================================= */
@@ -321,6 +567,454 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
             dropSelf(
                     ModBlocks.COLOURED_TERRACOTTA_SHINGLES.get(color).get());
         }
+    }
+
+
+
+
+
+
+
+
+
+    /* ======================================================= */
+    /* WILD RICE DROPS HELPER                                  */
+    /* ======================================================= */
+
+    private LootTable.Builder createWildRiceDrops(
+            Block block
+    ) {
+
+        LootItemCondition.Builder lowerHalf =
+                LootItemBlockStatePropertyCondition
+
+                        .hasBlockStateProperties(block)
+
+                        .setProperties(
+                                StatePropertiesPredicate.Builder
+                                        .properties()
+                                        .hasProperty(
+                                                DoublePlantBlock.HALF,
+                                                DoubleBlockHalf.LOWER
+                                        )
+                        );
+
+        return LootTable.lootTable()
+
+                /* =========================================== */
+                /* RICE DROP - 80%                             */
+                /* =========================================== */
+
+                .withPool(
+                        applyExplosionCondition(
+                                ModItems.RICE.get(),
+
+                                LootPool.lootPool()
+
+                                        .setRolls(
+                                                ConstantValue.exactly(1)
+                                        )
+
+                                        .when(lowerHalf)
+
+                                        .when(
+                                                LootItemRandomChanceCondition
+                                                        .randomChance(0.80f)
+                                        )
+
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.RICE.get()
+                                                )
+                                        )
+                        )
+                )
+
+                /* =========================================== */
+                /* RICE PANICLE DROP - 20%                     */
+                /* =========================================== */
+
+                .withPool(
+                        applyExplosionCondition(
+                                ModItems.RICE_PANICLE.get(),
+
+                                LootPool.lootPool()
+
+                                        .setRolls(
+                                                ConstantValue.exactly(1)
+                                        )
+
+                                        .when(lowerHalf)
+
+                                        .when(
+                                                LootItemRandomChanceCondition
+                                                        .randomChance(0.20f)
+                                        )
+
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.RICE_PANICLE.get()
+                                                )
+                                        )
+                        )
+                );
+    }
+
+
+
+    /* ======================================================= */
+    /* WILD CROP DROPS HELPER                                  */
+    /* ======================================================= */
+
+    private LootTable.Builder createWildCropDrops(
+            ItemLike seed,
+            ItemLike crop
+    ) {
+
+        return LootTable.lootTable()
+
+                /* =========================================== */
+                /* SEED DROP - 80%                             */
+                /* =========================================== */
+
+                .withPool(
+                        applyExplosionCondition(
+                                seed,
+
+                                LootPool.lootPool()
+
+                                        .setRolls(
+                                                ConstantValue.exactly(1)
+                                        )
+
+                                        .when(
+                                                LootItemRandomChanceCondition
+                                                        .randomChance(0.80f)
+                                        )
+
+                                        .add(
+                                                LootItem.lootTableItem(seed)
+                                        )
+                        )
+                )
+
+                /* =========================================== */
+                /* CROP DROP - 20%                             */
+                /* =========================================== */
+
+                .withPool(
+                        applyExplosionCondition(
+                                crop,
+
+                                LootPool.lootPool()
+
+                                        .setRolls(
+                                                ConstantValue.exactly(1)
+                                        )
+
+                                        .when(
+                                                LootItemRandomChanceCondition
+                                                        .randomChance(0.20f)
+                                        )
+
+                                        .add(
+                                                LootItem.lootTableItem(crop)
+                                        )
+                        )
+                );
+    }
+
+
+    /* ======================================================= */
+    /* RICE PANICLES DROPS                                     */
+    /* ======================================================= */
+
+    private LootTable.Builder createRicePanicleDrops(
+            Block block
+    ) {
+
+        LootItemCondition.Builder mature =
+                cropAgeCondition(
+                        block,
+                        RicePanicles.AGE,
+                        3
+                );
+
+        return LootTable.lootTable()
+
+                .withPool(
+                        applyExplosionCondition(
+                                ModItems.RICE_PANICLE.get(),
+
+                                LootPool.lootPool()
+
+                                        .setRolls(
+                                                ConstantValue.exactly(1)
+                                        )
+
+                                        .when(mature)
+
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                                ModItems.RICE_PANICLE.get()
+                                                        )
+
+                                                        .apply(
+                                                                SetItemCountFunction.setCount(
+                                                                        UniformGenerator.between(1, 2)
+                                                                )
+                                                        )
+                                        )
+                        )
+                );
+    }
+
+
+
+
+
+    /* ======================================================= */
+    /* CORN CROP DROPS                                         */
+    /* ======================================================= */
+
+    private LootTable.Builder createCornCropDrops(
+            Block block
+    ) {
+
+        /* LOWER HALF CONDITION */
+
+        LootItemCondition.Builder lowerHalf =
+                LootItemBlockStatePropertyCondition
+
+                        .hasBlockStateProperties(block)
+
+                        .setProperties(
+                                StatePropertiesPredicate.Builder
+                                        .properties()
+                                        .hasProperty(
+                                                CornCrop.HALF,
+                                                DoubleBlockHalf.LOWER
+                                        )
+                        );
+
+        /* MATURE CORN CONDITION */
+
+        LootItemCondition.Builder mature =
+                cropAgeCondition(
+                        block,
+                        CornCrop.AGE,
+                        7
+                );
+
+        return LootTable.lootTable()
+
+                /* =========================================== */
+                /* IMMATURE CORN - SEEDS                       */
+                /* =========================================== */
+
+                .withPool(
+                        applyExplosionCondition(
+                                ModItems.CORN_SEEDS.get(),
+
+                                LootPool.lootPool()
+
+                                        .setRolls(
+                                                ConstantValue.exactly(1)
+                                        )
+
+                                        .when(lowerHalf)
+                                        .when(mature.invert())
+
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                        ModItems.CORN_SEEDS.get()
+                                                )
+                                        )
+                        )
+                )
+
+                /* =========================================== */
+                /* MATURE CORN - FALLBACK DROP                 */
+                /* =========================================== */
+
+                .withPool(
+                        applyExplosionCondition(
+                                ModItems.CORN.get(),
+
+                                LootPool.lootPool()
+
+                                        .setRolls(
+                                                ConstantValue.exactly(1)
+                                        )
+
+                                        .when(lowerHalf)
+                                        .when(mature)
+
+                                        .add(
+                                                LootItem.lootTableItem(
+                                                                ModItems.CORN.get()
+                                                        )
+
+                                                        .apply(
+                                                                SetItemCountFunction.setCount(
+                                                                        UniformGenerator.between(1, 3)
+                                                                )
+                                                        )
+                                        )
+                        )
+                );
+    }
+
+
+
+    /* ======================================================= */
+    /* SEVEN STAGE CROP DROPS                                  */
+    /* ======================================================= */
+
+    private LootTable.Builder createSevenStageCropDrops(
+            Block block,
+            ItemLike crop,
+            ItemLike seed
+    ) {
+
+        LootItemCondition.Builder mature =
+                cropAgeCondition(
+                        block,
+                        SevenStageCrop.AGE,
+                        6
+                );
+
+        LootTable.Builder table =
+                LootTable.lootTable()
+
+                        /* IMMATURE CROP - ONE SEED */
+
+                        .withPool(
+                                applyExplosionCondition(
+                                        seed,
+
+                                        LootPool.lootPool()
+
+                                                .setRolls(
+                                                        ConstantValue.exactly(1)
+                                                )
+
+                                                .when(mature.invert())
+
+                                                .add(
+                                                        LootItem.lootTableItem(seed)
+                                                )
+                                )
+                        )
+
+                        /* MATURE CROP - BETWEEN 2 AND 4 */
+
+                        .withPool(
+                                applyExplosionCondition(
+                                        crop,
+
+                                        LootPool.lootPool()
+
+                                                .setRolls(
+                                                        ConstantValue.exactly(1)
+                                                )
+
+                                                .when(mature)
+
+                                                .add(
+                                                        LootItem.lootTableItem(crop)
+
+                                                                .apply(
+                                                                        SetItemCountFunction.setCount(
+                                                                                UniformGenerator.between(2, 4)
+                                                                        )
+                                                                )
+                                                )
+                                )
+                        );
+
+        /* =================================================== */
+        /* EXTRA SEEDS - ONLY IF SEED AND CROP ARE DIFFERENT    */
+        /* =================================================== */
+
+        if (crop.asItem() != seed.asItem()) {
+
+            table.withPool(
+                    applyExplosionCondition(
+                            seed,
+
+                            LootPool.lootPool()
+
+                                    .setRolls(
+                                            ConstantValue.exactly(1)
+                                    )
+
+                                    .when(mature)
+
+                                    .add(
+                                            LootItem.lootTableItem(seed)
+
+                                                    .apply(
+                                                            SetItemCountFunction.setCount(
+                                                                    UniformGenerator.between(1, 3)
+                                                            )
+                                                    )
+                                    )
+                    )
+            );
+        }
+
+        return table;
+    }
+
+
+    /* ======================================================= */
+    /* CROP AGE CONDITION HELPER                               */
+    /* ======================================================= */
+
+    private LootItemCondition.Builder cropAgeCondition(
+            Block block,
+            IntegerProperty ageProperty,
+            int age
+    ) {
+
+        return LootItemBlockStatePropertyCondition
+                .hasBlockStateProperties(block)
+
+                .setProperties(
+                        StatePropertiesPredicate.Builder
+                                .properties()
+                                .hasProperty(ageProperty, age)
+                );
+    }
+
+
+    /* ======================================================= */
+    /* CHALK BLOCK SET DROP HELPER                             */
+    /* ======================================================= */
+
+    private void createChalkSetDrops(
+            ModBlocks.ChalkBlockSet set
+    ) {
+
+        /* BLOCK */
+
+        dropSelf(set.block().get());
+
+        /* STAIRS */
+
+        dropSelf(set.stairs().get());
+
+        /* SLABS */
+
+        add(
+                set.slab().get(),
+                createSlabItemTable(set.slab().get())
+        );
+
+        /* WALLS */
+
+        dropSelf(set.wall().get());
     }
 
 

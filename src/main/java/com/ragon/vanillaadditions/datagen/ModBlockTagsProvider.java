@@ -17,6 +17,49 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     }
 
 
+    /* ======================================================= */
+    /* CHALK BLOCK SET TAG HELPER                              */
+    /* ======================================================= */
+
+    private void addChalkSetTags(
+            ModBlocks.ChalkBlockSet set
+    ) {
+
+        /* =================================================== */
+        /* MINEABLE WITH PICKAXE                               */
+        /* =================================================== */
+
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(
+                        set.block().getKey(),
+                        set.stairs().getKey(),
+                        set.slab().getKey(),
+                        set.wall().getKey()
+                );
+
+        /* =================================================== */
+        /* STAIRS                                              */
+        /* =================================================== */
+
+        tag(BlockTags.STAIRS)
+                .add(set.stairs().getKey());
+
+        /* =================================================== */
+        /* SLABS                                               */
+        /* =================================================== */
+
+        tag(BlockTags.SLABS)
+                .add(set.slab().getKey());
+
+        /* =================================================== */
+        /* WALLS                                               */
+        /* =================================================== */
+
+        tag(BlockTags.WALLS)
+                .add(set.wall().getKey());
+    }
+
+
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         /* ======================================================= */
@@ -77,6 +120,98 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
 
 
+
+
+
+
+        /* ======================================================= */
+        /* CHALK BLOCK SET TAGS                                    */
+        /* ======================================================= */
+
+        /* NATURAL CHALK */
+
+        addChalkSetTags(ModBlocks.CHALK_SET);
+
+        /* NATURAL POLISHED CHALK */
+
+        addChalkSetTags(ModBlocks.POLISHED_CHALK_SET);
+
+        /* NATURAL CHALK TILES */
+
+        addChalkSetTags(ModBlocks.CHALK_TILES_SET);
+
+        /* ======================================================= */
+        /* COLOURED CHALK BLOCK SETS                                */
+        /* ======================================================= */
+
+        for (DyeColor color : DyeColor.values()) {
+
+            addChalkSetTags(
+                    ModBlocks.COLOURED_CHALK.get(color)
+            );
+
+            addChalkSetTags(
+                    ModBlocks.COLOURED_POLISHED_CHALK.get(color)
+            );
+
+            addChalkSetTags(
+                    ModBlocks.COLOURED_CHALK_TILES.get(color)
+            );
+        }
+
+        /* ======================================================= */
+        /* CROP CRATES                                             */
+        /* ======================================================= */
+
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(
+                        ModBlocks.POTATO_CRATE.getKey(),
+                        ModBlocks.CARROT_CRATE.getKey(),
+                        ModBlocks.BEETROOT_CRATE.getKey(),
+                        ModBlocks.CABBAGE_CRATE.getKey(),
+                        ModBlocks.ONION_CRATE.getKey(),
+                        ModBlocks.TOMATO_CRATE.getKey(),
+                        ModBlocks.CORN_CRATE.getKey(),
+                        ModBlocks.RICE_BAG.getKey()
+                );
+
+        /* ======================================================= */
+        /* FRUIT BLOCKS                                            */
+        /* ======================================================= */
+
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(
+                        ModBlocks.APPLE_BLOCK.getKey(),
+                        ModBlocks.GOLDEN_APPLE_BLOCK.getKey(),
+                        ModBlocks.ORANGE_BLOCK.getKey(),
+                        ModBlocks.PEAR_BLOCK.getKey()
+                );
+
+        /* ======================================================= */
+        /* CROPS                                                   */
+        /* ======================================================= */
+
+        tag(BlockTags.CROPS)
+                .add(
+                        ModBlocks.CABBAGE_CROP.getKey(),
+                        ModBlocks.ONION_CROP.getKey(),
+                        ModBlocks.TOMATO_CROP.getKey(),
+                        ModBlocks.CORN_CROP.getKey(),
+                        ModBlocks.RICE_CROP.getKey(),
+                        ModBlocks.RICE_PANICLES.getKey()
+                );
+
+        /* ======================================================= */
+        /* MAINTAINS FARMLAND                                      */
+        /* ======================================================= */
+
+        tag(BlockTags.MAINTAINS_FARMLAND)
+                .add(
+                        ModBlocks.CABBAGE_CROP.getKey(),
+                        ModBlocks.ONION_CROP.getKey(),
+                        ModBlocks.TOMATO_CROP.getKey(),
+                        ModBlocks.CORN_CROP.getKey()
+                );
 
 
 
