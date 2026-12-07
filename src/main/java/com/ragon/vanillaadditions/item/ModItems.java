@@ -2,7 +2,9 @@ package com.ragon.vanillaadditions.item;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.custom.ChalkMarkBlock;
 import com.ragon.vanillaadditions.food.ModFoods;
+import com.ragon.vanillaadditions.item.custom.ChalkStickItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
@@ -13,6 +15,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.Supplier;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(VanillaAdditions.MOD_ID);
@@ -304,25 +307,28 @@ public class ModItems {
     /* CHALK STICKS                                            */
     /* ======================================================= */
 
-    /* NATURAL CHALK STICK */
+    private static final int CHALK_DURABILITY = 64;
 
     public static final DeferredItem<Item> CHALK_STICK =
-            ITEMS.registerSimpleItem("chalk_stick");
-
-    /* COLOURED CHALK STICKS */
+            registerChalkStick(
+                    "chalk_stick",
+                    () -> ModBlocks.BLEACHED_CHALK_MARK.get()
+            );
 
     public static final Map<DyeColor, DeferredItem<Item>>
-            COLOURED_CHALK_STICKS = new EnumMap<>(DyeColor.class);
+            COLOURED_CHALK_STICKS =
+            new EnumMap<>(DyeColor.class);
 
     static {
         for (DyeColor color : DyeColor.values()) {
 
-            String name =
-                    color.getSerializedName() + "_chalk_stick";
-
             COLOURED_CHALK_STICKS.put(
                     color,
-                    ITEMS.registerSimpleItem(name)
+                    registerChalkStick(
+                            color.getSerializedName() + "_chalk_stick",
+                            () -> ModBlocks.COLOURED_CHALK_MARKS
+                                    .get(color).get()
+                    )
             );
         }
     }
@@ -391,6 +397,23 @@ public class ModItems {
             ITEMS.registerSimpleBlockItem("large_sapphire_bud", ModBlocks.LARGE_SAPPHIRE_BUD);
     public static final DeferredItem<BlockItem> SAPPHIRE_CLUSTER =
             ITEMS.registerSimpleBlockItem("sapphire_cluster", ModBlocks.SAPPHIRE_CLUSTER);
+
+
+
+    private static DeferredItem<Item> registerChalkStick(
+            String name,
+            Supplier<? extends ChalkMarkBlock> chalkMark
+    ) {
+        return ITEMS.registerItem(
+                name,
+                properties -> new ChalkStickItem(
+                        properties,
+                        chalkMark
+                ),
+                () -> new Item.Properties()
+                        .durability(CHALK_DURABILITY)
+        );
+    }
 
 
 

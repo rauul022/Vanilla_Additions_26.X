@@ -535,6 +535,35 @@ public class ModBlocks {
 
 
     /* ======================================================= */
+    /* CHALK MARKS                                             */
+    /* ======================================================= */
+
+    public static final DeferredBlock<ChalkMarkBlock>
+            BLEACHED_CHALK_MARK =
+            registerChalkMark("bleached_chalk_mark");
+
+    public static final Map<DyeColor, DeferredBlock<ChalkMarkBlock>>
+            COLOURED_CHALK_MARKS =
+            new EnumMap<>(DyeColor.class);
+
+    static {
+        for (DyeColor color : DyeColor.values()) {
+
+            COLOURED_CHALK_MARKS.put(
+                    color,
+                    registerChalkMark(
+                            color.getSerializedName() + "_chalk_mark"
+                    )
+            );
+        }
+    }
+
+
+
+
+
+
+    /* ======================================================= */
     /* GEODES                                                  */
     /* ======================================================= */
     /* ======================================================= */
@@ -1143,6 +1172,22 @@ public class ModBlocks {
 
 
     /* OTHER REGISTERS */
+    private static DeferredBlock<ChalkMarkBlock> registerChalkMark(
+            String name
+    ) {
+        return BLOCKS.registerBlock(
+                name,
+                ChalkMarkBlock::new,
+                () -> BlockBehaviour.Properties.of()
+                        .instabreak()
+                        .noCollision()
+                        .noOcclusion()
+                        .noLootTable()
+                        .sound(SoundType.STONE)
+                        .pushReaction(PushReaction.DESTROY)
+        );
+    }
+
     /* ======================================================= */
     /* WILD CROP HELPER                                        */
     /* ======================================================= */

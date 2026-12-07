@@ -8,6 +8,7 @@ import net.minecraft.client.data.models.*;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
@@ -23,6 +24,9 @@ import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import static net.minecraft.client.data.models.BlockModelGenerators.*;
+
+import java.util.Optional;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
@@ -30,6 +34,115 @@ public class ModModelProvider extends ModelProvider {
     }
 
 
+
+
+    private static final ModelTemplate CHALK_MARK_TEMPLATE =
+            new ModelTemplate(
+                    Optional.of(
+                            Identifier.fromNamespaceAndPath(
+                                    "vanillaadditions",
+                                    "block/chalk_mark_template"
+                            )
+                    ),
+                    Optional.empty(),
+                    TextureSlot.TEXTURE
+            );
+
+    private void createChalkMark(
+            BlockModelGenerators blockModels,
+            ChalkMarkBlock block,
+            String color
+    ) {
+
+        var patterns =
+                PropertyDispatch.initial(ChalkMarkBlock.PATTERN);
+
+        /* =================================================== */
+        /* GENERATE PATTERN MODELS                             */
+        /* =================================================== */
+
+        for (ChalkPattern pattern : ChalkPattern.values()) {
+
+            String textureName =
+                    color + "_" + pattern.getSerializedName();
+
+            Identifier textureId =
+                    Identifier.fromNamespaceAndPath(
+                            "vanillaadditions",
+                            "block/chalk_marks/" + textureName
+                    );
+
+            Identifier modelId =
+                    Identifier.fromNamespaceAndPath(
+                            "vanillaadditions",
+                            "block/chalk_marks/" + textureName
+                    );
+
+            TextureMapping textures =
+                    new TextureMapping()
+                            .put(
+                                    TextureSlot.TEXTURE,
+                                    new Material(textureId)
+                            );
+
+            Identifier model =
+                    CHALK_MARK_TEMPLATE.create(
+                            modelId,
+                            textures,
+                            blockModels.modelOutput
+                    );
+
+            patterns.select(
+                    pattern,
+                    variant(plainModel(model))
+            );
+        }
+
+        /* =================================================== */
+        /* GENERATE BLOCKSTATES                                */
+        /* =================================================== */
+
+        blockModels.blockStateOutput.accept(
+
+                MultiVariantGenerator.dispatch(block)
+
+                        .with(patterns)
+
+                        .with(
+                                PropertyDispatch
+                                        .modify(ChalkMarkBlock.FACING)
+
+                                        .select(
+                                                Direction.UP,
+                                                NOP
+                                        )
+
+                                        .select(
+                                                Direction.NORTH,
+                                                X_ROT_90
+                                        )
+
+                                        .select(
+                                                Direction.EAST,
+                                                X_ROT_90.then(Y_ROT_90)
+                                        )
+
+                                        .select(
+                                                Direction.SOUTH,
+                                                X_ROT_90.then(Y_ROT_180)
+                                        )
+
+                                        .select(
+                                                Direction.WEST,
+                                                X_ROT_90.then(Y_ROT_270)
+                                        )
+                                        .select(
+                                                Direction.DOWN,
+                                                X_ROT_180
+                                        )
+                        )
+        );
+    }
 
 
 
@@ -1312,6 +1425,33 @@ public class ModModelProvider extends ModelProvider {
                     ModelTemplates.FLAT_ITEM
             );
         }
+
+        /* ======================================================= */
+        /* CHALK MARKS                                             */
+        /* ======================================================= */
+
+        // Bleached
+
+        createChalkMark(
+                blockModels,
+                ModBlocks.BLEACHED_CHALK_MARK.get(),
+                "bleached"
+        );
+
+        // Coloured
+
+        for (DyeColor color : DyeColor.values()) {
+
+            createChalkMark(
+                    blockModels,
+                    ModBlocks.COLOURED_CHALK_MARKS.get(color).get(),
+                    color.getSerializedName()
+            );
+        }
+
+
+
+
 
 
 
