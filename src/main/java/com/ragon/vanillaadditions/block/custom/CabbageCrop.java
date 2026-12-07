@@ -6,15 +6,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
-public class SevenStageCrop extends CropBase {
+public class CabbageCrop extends CropBase {
 
-    public static final MapCodec<SevenStageCrop> CODEC =
-            simpleCodec(SevenStageCrop::new);
+    public static final MapCodec<CabbageCrop> CODEC =
+            simpleCodec(CabbageCrop::new);
 
     public static final IntegerProperty AGE =
             IntegerProperty.create("age", 0, 6);
 
-    public SevenStageCrop(Properties properties) {
+    public CabbageCrop(Properties properties) {
         super(properties);
 
         registerDefaultState(
@@ -24,7 +24,7 @@ public class SevenStageCrop extends CropBase {
     }
 
     @Override
-    public MapCodec<SevenStageCrop> codec() {
+    public MapCodec<CabbageCrop> codec() {
         return CODEC;
     }
 

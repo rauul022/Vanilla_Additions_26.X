@@ -1,7 +1,11 @@
 package com.ragon.vanillaadditions.item.custom;
 
+import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.custom.ChalkColor;
+import com.ragon.vanillaadditions.block.custom.ChalkFace;
 import com.ragon.vanillaadditions.block.custom.ChalkMarkBlock;
 import com.ragon.vanillaadditions.block.custom.ChalkPattern;
+import com.ragon.vanillaadditions.block.entity.ChalkMarkBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,24 +15,25 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.state.BlockState;
-
-import java.util.function.Supplier;
 
 public class ChalkStickItem extends Item {
 
-    private final Supplier<? extends ChalkMarkBlock> chalkMark;
+    private final ChalkColor color;
 
     public ChalkStickItem(
             Properties properties,
-            Supplier<? extends ChalkMarkBlock> chalkMark
+            ChalkColor color
     ) {
+
         super(properties);
-        this.chalkMark = chalkMark;
+
+        this.color = color;
     }
 
-    public ChalkMarkBlock getChalkMarkBlock() {
-        return chalkMark.get();
+    public ChalkColor getColor() {
+        return color;
     }
 
     @Override
@@ -41,7 +46,12 @@ public class ChalkStickItem extends Item {
             return InteractionResult.PASS;
         }
 
+        if (!player.mayBuild()) {
+            return InteractionResult.FAIL;
+        }
+
         BlockPos clickedPos = context.getClickedPos();
+
         Direction clickedFace = context.getClickedFace();
 
         BlockState clickedState =
@@ -51,20 +61,26 @@ public class ChalkStickItem extends Item {
         /* EXISTING CHALK MARK                                 */
         /* =================================================== */
 
-        if (clickedState.getBlock() instanceof ChalkMarkBlock mark) {
+        if (clickedState.getBlock()
+                instanceof ChalkMarkBlock chalk) {
 
-            if (mark == getChalkMarkBlock()) {
+            Direction targetFace =
+                    ChalkMarkBlock.getTargetFace(
+                            clickedState,
+                            clickedPos,
+                            clickedFace,
+                            context.getClickLocation()
+                    );
 
-                return mark.cyclePattern(
-                        clickedState,
-                        level,
-                        clickedPos,
-                        player,
-                        context.isSecondaryUseActive()
-                );
-            }
-
-            return InteractionResult.FAIL;
+            return chalk.cyclePattern(
+                    clickedState,
+                    level,
+                    clickedPos,
+                    player,
+                    targetFace,
+                    color,
+                    context.isSecondaryUseActive()
+            );
         }
 
         /* =================================================== */
@@ -73,6 +89,9 @@ public class ChalkStickItem extends Item {
 
         BlockPos placePos =
                 clickedPos.relative(clickedFace);
+
+        Direction supportDirection =
+                clickedFace.getOpposite();
 
         if (!level.isInWorldBounds(placePos)) {
             return InteractionResult.FAIL;
@@ -86,43 +105,103 @@ public class ChalkStickItem extends Item {
             return InteractionResult.FAIL;
         }
 
-        if (!level.mayInteract(player, placePos)) {
-            return InteractionResult.FAIL;
-        }
+        if (!level.mayInteract(player, placePos)
+                || !level.mayInteract(player, clickedPos)) {
 
-        if (!level.getBlockState(placePos).isAir()) {
-            return InteractionResult.FAIL;
-        }
-
-        /* =================================================== */
-        /* CREATE CHALK MARK                                   */
-        /* =================================================== */
-
-        BlockState markState =
-                getChalkMarkBlock()
-                        .defaultBlockState()
-                        .setValue(
-                                ChalkMarkBlock.PATTERN,
-                                ChalkPattern.DOT
-                        )
-                        .setValue(
-                                ChalkMarkBlock.FACING,
-                                clickedFace
-                        );
-
-        if (!markState.canSurvive(level, placePos)) {
             return InteractionResult.FAIL;
         }
 
         /* =================================================== */
-        /* PLACE AND DAMAGE ITEM                               */
+        /* CHECK SUPPORT                                       */
+        /* =================================================== */
+
+        if (!MultifaceBlock.canAttachTo(
+                level,
+                placePos,
+                supportDirection
+        )) {
+            return InteractionResult.FAIL;
+        }
+
+        /* =================================================== */
+        /* GET EXISTING BLOCK STATE                            */
+        /* =================================================== */
+
+        BlockState existingState =
+                level.getBlockState(placePos);
+
+        BlockState newState;
+
+        /* =================================================== */
+        /* ADD A FACE TO AN EXISTING CHALK BLOCK                */
+        /* =================================================== */
+
+        if (existingState.getBlock()
+                instanceof ChalkMarkBlock) {
+
+            // The selected face already has a mark
+
+            if (ChalkMarkBlock.isFacePresent(
+                    existingState,
+                    supportDirection
+            )) {
+
+                return InteractionResult.FAIL;
+            }
+
+            // Preserve all existing faces and add the new one
+
+            newState = existingState.setValue(
+
+                    MultifaceBlock.getFaceProperty(
+                            supportDirection
+                    ),
+
+                    true
+            );
+
+            /* =================================================== */
+            /* CREATE A NEW CHALK BLOCK                            */
+            /* =================================================== */
+
+        } else if (existingState.isAir()) {
+
+            newState = ModBlocks.CHALK_MARK.get()
+
+                    .defaultBlockState()
+
+                    .setValue(
+
+                            MultifaceBlock.getFaceProperty(
+                                    supportDirection
+                            ),
+
+                            true
+                    );
+
+        } else {
+
+            return InteractionResult.FAIL;
+        }
+
+        /* =================================================== */
+        /* VALIDATE NEW STATE                                  */
+        /* =================================================== */
+
+        if (!newState.canSurvive(level, placePos)) {
+
+            return InteractionResult.FAIL;
+        }
+
+        /* =================================================== */
+        /* PLACE NEW FACE                                      */
         /* =================================================== */
 
         if (!level.isClientSide()) {
 
             boolean placed = level.setBlock(
                     placePos,
-                    markState,
+                    newState,
                     Block.UPDATE_ALL
             );
 
@@ -130,7 +209,40 @@ public class ChalkStickItem extends Item {
                 return InteractionResult.FAIL;
             }
 
+            if (!(level.getBlockEntity(placePos)
+                    instanceof ChalkMarkBlockEntity chalk)) {
+
+                return InteractionResult.FAIL;
+            }
+
+            if (!ChalkMarkBlock.isFacePresent(
+                    level.getBlockState(placePos),
+                    supportDirection
+            )) {
+
+                return InteractionResult.FAIL;
+            }
+
+            /* =============================================== */
+            /* STORE COLOR AND PATTERN                         */
+            /* =============================================== */
+
+            chalk.setFace(
+
+                    supportDirection,
+
+                    new ChalkFace(
+                            color,
+                            ChalkPattern.DOT
+                    )
+            );
+
+            /* =============================================== */
+            /* CONSUME DURABILITY                              */
+            /* =============================================== */
+
             if (!player.isCreative()) {
+
                 context.getItemInHand().hurtAndBreak(
                         1,
                         player,

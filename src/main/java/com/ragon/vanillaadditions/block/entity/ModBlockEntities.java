@@ -8,6 +8,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.function.Supplier;
+
 public class ModBlockEntities {
 
     public static final DeferredRegister<BlockEntityType<?>>
@@ -31,6 +33,22 @@ public class ModBlockEntities {
                             ModBlocks.PEDESTAL.get()
                     )
             );
+
+    /* ======================================================= */
+    /* CHALK MARK BLOCK ENTITY                                 */
+    /* ======================================================= */
+
+    public static final Supplier<BlockEntityType<ChalkMarkBlockEntity>>
+            CHALK_MARK_BE = BLOCK_ENTITIES.register(
+
+            "chalk_mark_be",
+
+            () -> new BlockEntityType<>(
+                    ChalkMarkBlockEntity::new,
+                    false,
+                    ModBlocks.CHALK_MARK.get()
+            )
+    );
 
     /* ======================================================= */
     /* REGISTER                                                */

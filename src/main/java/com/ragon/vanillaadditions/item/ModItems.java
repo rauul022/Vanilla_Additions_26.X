@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.item;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.custom.ChalkColor;
 import com.ragon.vanillaadditions.block.custom.ChalkMarkBlock;
 import com.ragon.vanillaadditions.food.ModFoods;
 import com.ragon.vanillaadditions.item.custom.ChalkStickItem;
@@ -309,25 +310,39 @@ public class ModItems {
 
     private static final int CHALK_DURABILITY = 64;
 
+    /* ======================================================= */
+    /* BLEACHED CHALK STICK                                    */
+    /* ======================================================= */
+
     public static final DeferredItem<Item> CHALK_STICK =
+
             registerChalkStick(
                     "chalk_stick",
-                    () -> ModBlocks.BLEACHED_CHALK_MARK.get()
+                    ChalkColor.BLEACHED
             );
+
+    /* ======================================================= */
+    /* COLOURED CHALK STICKS                                    */
+    /* ======================================================= */
 
     public static final Map<DyeColor, DeferredItem<Item>>
             COLOURED_CHALK_STICKS =
             new EnumMap<>(DyeColor.class);
 
     static {
+
         for (DyeColor color : DyeColor.values()) {
 
             COLOURED_CHALK_STICKS.put(
+
                     color,
+
                     registerChalkStick(
-                            color.getSerializedName() + "_chalk_stick",
-                            () -> ModBlocks.COLOURED_CHALK_MARKS
-                                    .get(color).get()
+
+                            color.getSerializedName()
+                                    + "_chalk_stick",
+
+                            ChalkColor.fromDyeColor(color)
                     )
             );
         }
@@ -402,14 +417,18 @@ public class ModItems {
 
     private static DeferredItem<Item> registerChalkStick(
             String name,
-            Supplier<? extends ChalkMarkBlock> chalkMark
+            ChalkColor color
     ) {
+
         return ITEMS.registerItem(
+
                 name,
+
                 properties -> new ChalkStickItem(
                         properties,
-                        chalkMark
+                        color
                 ),
+
                 () -> new Item.Properties()
                         .durability(CHALK_DURABILITY)
         );

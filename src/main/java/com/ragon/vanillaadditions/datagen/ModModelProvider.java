@@ -8,25 +8,22 @@ import net.minecraft.client.data.models.*;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
-import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.*;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
@@ -48,100 +45,74 @@ public class ModModelProvider extends ModelProvider {
                     TextureSlot.TEXTURE
             );
 
-    private void createChalkMark(
-            BlockModelGenerators blockModels,
-            ChalkMarkBlock block,
-            String color
+
+
+
+    private void createChalkMarkModels(
+            BlockModelGenerators blockModels
     ) {
 
-        var patterns =
-                PropertyDispatch.initial(ChalkMarkBlock.PATTERN);
+        for (ChalkColor color : ChalkColor.values()) {
 
-        /* =================================================== */
-        /* GENERATE PATTERN MODELS                             */
-        /* =================================================== */
+            for (ChalkPattern pattern
+                    : ChalkPattern.values()) {
 
-        for (ChalkPattern pattern : ChalkPattern.values()) {
+                String textureName =
 
-            String textureName =
-                    color + "_" + pattern.getSerializedName();
+                        color.getSerializedName()
+                                + "_"
+                                + pattern.getSerializedName();
 
-            Identifier textureId =
-                    Identifier.fromNamespaceAndPath(
-                            "vanillaadditions",
-                            "block/chalk_marks/" + textureName
-                    );
+                Identifier textureId =
 
-            Identifier modelId =
-                    Identifier.fromNamespaceAndPath(
-                            "vanillaadditions",
-                            "block/chalk_marks/" + textureName
-                    );
+                        Identifier.fromNamespaceAndPath(
 
-            TextureMapping textures =
-                    new TextureMapping()
-                            .put(
-                                    TextureSlot.TEXTURE,
-                                    new Material(textureId)
-                            );
+                                "vanillaadditions",
 
-            Identifier model =
-                    CHALK_MARK_TEMPLATE.create(
-                            modelId,
-                            textures,
-                            blockModels.modelOutput
-                    );
+                                "block/chalk_marks/"
+                                        + textureName
+                        );
 
-            patterns.select(
-                    pattern,
-                    variant(plainModel(model))
-            );
+                Identifier modelId =
+
+                        Identifier.fromNamespaceAndPath(
+
+                                "vanillaadditions",
+
+                                "block/chalk_marks/"
+                                        + textureName
+                        );
+
+                TextureMapping textures =
+
+                        new TextureMapping()
+
+                                .put(
+                                        TextureSlot.TEXTURE,
+                                        new Material(textureId)
+                                );
+
+                CHALK_MARK_TEMPLATE.create(
+
+                        modelId,
+
+                        textures,
+
+                        blockModels.modelOutput
+                );
+            }
         }
+    }
 
-        /* =================================================== */
-        /* GENERATE BLOCKSTATES                                */
-        /* =================================================== */
+    @Override
+    protected Stream<? extends Holder<Block>> getKnownBlocks() {
 
-        blockModels.blockStateOutput.accept(
+        return super.getKnownBlocks()
 
-                MultiVariantGenerator.dispatch(block)
-
-                        .with(patterns)
-
-                        .with(
-                                PropertyDispatch
-                                        .modify(ChalkMarkBlock.FACING)
-
-                                        .select(
-                                                Direction.UP,
-                                                NOP
-                                        )
-
-                                        .select(
-                                                Direction.NORTH,
-                                                X_ROT_90
-                                        )
-
-                                        .select(
-                                                Direction.EAST,
-                                                X_ROT_90.then(Y_ROT_90)
-                                        )
-
-                                        .select(
-                                                Direction.SOUTH,
-                                                X_ROT_90.then(Y_ROT_180)
-                                        )
-
-                                        .select(
-                                                Direction.WEST,
-                                                X_ROT_90.then(Y_ROT_270)
-                                        )
-                                        .select(
-                                                Direction.DOWN,
-                                                X_ROT_180
-                                        )
-                        )
-        );
+                .filter(
+                        holder -> holder.value()
+                                != ModBlocks.CHALK_MARK.get()
+                );
     }
 
 
@@ -1069,7 +1040,7 @@ public class ModModelProvider extends ModelProvider {
         createAgedCropModels(
                 blockModels,
                 ModBlocks.CABBAGE_CROP.get(),
-                SevenStageCrop.AGE,
+                CabbageCrop.AGE,
                 "cabbage_stage",
                 6,
                 true
@@ -1080,9 +1051,9 @@ public class ModModelProvider extends ModelProvider {
         createAgedCropModels(
                 blockModels,
                 ModBlocks.ONION_CROP.get(),
-                SevenStageCrop.AGE,
+                BeetrootBlock.AGE,
                 "onion_stage",
-                6,
+                3,
                 true
         );
 
@@ -1427,29 +1398,10 @@ public class ModModelProvider extends ModelProvider {
         }
 
         /* ======================================================= */
-        /* CHALK MARKS                                             */
+        /* MULTIFACE CHALK MARK MODELS                             */
         /* ======================================================= */
 
-        // Bleached
-
-        createChalkMark(
-                blockModels,
-                ModBlocks.BLEACHED_CHALK_MARK.get(),
-                "bleached"
-        );
-
-        // Coloured
-
-        for (DyeColor color : DyeColor.values()) {
-
-            createChalkMark(
-                    blockModels,
-                    ModBlocks.COLOURED_CHALK_MARKS.get(color).get(),
-                    color.getSerializedName()
-            );
-        }
-
-
+        createChalkMarkModels(blockModels);
 
 
 

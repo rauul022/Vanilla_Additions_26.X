@@ -1,78 +1,34 @@
 package com.ragon.vanillaadditions.block.custom;
 
 import com.mojang.serialization.MapCodec;
+import com.ragon.vanillaadditions.block.entity.ChalkMarkBlockEntity;
 import com.ragon.vanillaadditions.item.custom.ChalkStickItem;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.MultifaceBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.Vec3;
 
-public class ChalkMarkBlock extends Block {
+public class ChalkMarkBlock extends MultifaceBlock
+        implements EntityBlock {
 
     public static final MapCodec<ChalkMarkBlock> CODEC =
             simpleCodec(ChalkMarkBlock::new);
 
-    public static final EnumProperty<ChalkPattern> PATTERN =
-            EnumProperty.create(
-                    "pattern",
-                    ChalkPattern.class
-            );
-
-    public static final EnumProperty<Direction> FACING =
-            EnumProperty.create(
-                    "facing",
-                    Direction.class
-            );
-
-    /* ======================================================= */
-    /* SHAPES                                                  */
-    /* ======================================================= */
-
-    private static final double THICKNESS = 1.0 / 16.0;
-
-    private static final VoxelShape FLOOR_SHAPE =
-            Shapes.box(0, 0, 0, 1, THICKNESS, 1);
-
-    private static final VoxelShape NORTH_SHAPE =
-            Shapes.box(0, 0, 1 - THICKNESS, 1, 1, 1);
-
-    private static final VoxelShape SOUTH_SHAPE =
-            Shapes.box(0, 0, 0, 1, 1, THICKNESS);
-
-    private static final VoxelShape EAST_SHAPE =
-            Shapes.box(0, 0, 0, THICKNESS, 1, 1);
-
-    private static final VoxelShape WEST_SHAPE =
-            Shapes.box(1 - THICKNESS, 0, 0, 1, 1, 1);
-
-    private static final VoxelShape CEILING_SHAPE =
-            Shapes.box(0, 1 - THICKNESS, 0,1, 1, 1);
-
     public ChalkMarkBlock(Properties properties) {
         super(properties);
-
-        registerDefaultState(
-                stateDefinition.any()
-                        .setValue(PATTERN, ChalkPattern.DOT)
-                        .setValue(FACING, Direction.UP)
-        );
     }
 
     @Override
@@ -80,82 +36,128 @@ public class ChalkMarkBlock extends Block {
         return CODEC;
     }
 
-    @Override
-    protected void createBlockStateDefinition(
-            StateDefinition.Builder<Block, BlockState> builder
-    ) {
-        builder.add(PATTERN, FACING);
-    }
-
     /* ======================================================= */
-    /* SHAPE                                                   */
+    /* BLOCK ENTITY                                            */
     /* ======================================================= */
 
     @Override
-    protected VoxelShape getShape(
-            BlockState state,
-            BlockGetter level,
+    public BlockEntity newBlockEntity(
             BlockPos pos,
-            CollisionContext context
+            BlockState state
     ) {
-        return switch (state.getValue(FACING)) {
-            case DOWN -> CEILING_SHAPE;
-            case NORTH -> NORTH_SHAPE;
-            case SOUTH -> SOUTH_SHAPE;
-            case EAST -> EAST_SHAPE;
-            case WEST -> WEST_SHAPE;
-            case UP -> FLOOR_SHAPE;
-        };
+        return new ChalkMarkBlockEntity(pos, state);
     }
 
     /* ======================================================= */
-    /* SUPPORT                                                 */
+    /* FACE MANAGEMENT                                         */
     /* ======================================================= */
 
-    @Override
-    protected boolean canSurvive(
+    public static boolean isFacePresent(
             BlockState state,
-            LevelReader level,
-            BlockPos pos
+            Direction direction
     ) {
-        Direction facing = state.getValue(FACING);
-
-        BlockPos supportPos =
-                pos.relative(facing.getOpposite());
-
-        return level.getBlockState(supportPos)
-                .isFaceSturdy(level, supportPos, facing);
+        return state.getBlock() instanceof ChalkMarkBlock
+                && state.getValue(getFaceProperty(direction));
     }
 
-    @Override
-    protected BlockState updateShape(
-            BlockState state,
-            LevelReader level,
-            ScheduledTickAccess ticks,
-            BlockPos pos,
-            Direction directionToNeighbour,
-            BlockPos neighbourPos,
-            BlockState neighbourState,
-            RandomSource random
-    ) {
-        if (!canSurvive(state, level, pos)) {
-            return Blocks.AIR.defaultBlockState();
+    public static boolean hasMarks(BlockState state) {
+
+        for (Direction direction : Direction.values()) {
+
+            if (isFacePresent(state, direction)) {
+                return true;
+            }
         }
 
-        return super.updateShape(
-                state,
-                level,
-                ticks,
-                pos,
-                directionToNeighbour,
-                neighbourPos,
-                neighbourState,
-                random
-        );
+        return false;
     }
 
     /* ======================================================= */
-    /* PATTERN CYCLING                                         */
+    /* PREVENT REPLACEMENT BY NORMAL BLOCK ITEMS               */
+    /* ======================================================= */
+
+    @Override
+    protected boolean canBeReplaced(
+            BlockState state,
+            BlockPlaceContext context
+    ) {
+        return false;
+    }
+
+    /* ======================================================= */
+    /* FACE SELECTION                                          */
+    /* ======================================================= */
+
+    public static Direction getTargetFace(
+            BlockState state,
+            BlockPos pos,
+            Direction hitDirection,
+            Vec3 hitLocation
+    ) {
+
+        double x = hitLocation.x - pos.getX();
+        double y = hitLocation.y - pos.getY();
+        double z = hitLocation.z - pos.getZ();
+
+        Direction preferred = hitDirection.getOpposite();
+
+        final double tolerance = 0.075;
+
+        // Prefer the face directly targeted by the player
+
+        if (isFacePresent(state, preferred)
+                && distanceToFace(preferred, x, y, z)
+                <= tolerance) {
+
+            return preferred;
+        }
+
+        // Fallback for clicks near edges and corners
+
+        Direction closest = null;
+        double minimumDistance = tolerance;
+
+        for (Direction direction : Direction.values()) {
+
+            if (!isFacePresent(state, direction)) {
+                continue;
+            }
+
+            double distance =
+                    distanceToFace(direction, x, y, z);
+
+            if (distance <= minimumDistance) {
+
+                minimumDistance = distance;
+                closest = direction;
+            }
+        }
+
+        return closest;
+    }
+
+    private static double distanceToFace(
+            Direction direction,
+            double x,
+            double y,
+            double z
+    ) {
+
+        return Math.abs(switch (direction) {
+
+            case DOWN -> y;
+            case UP -> 1.0 - y;
+
+            case NORTH -> z;
+            case SOUTH -> 1.0 - z;
+
+            case WEST -> x;
+            case EAST -> 1.0 - x;
+        });
+    }
+
+    /* ======================================================= */
+    /* CHANGE PATTERN                                          */
     /* ======================================================= */
 
     public InteractionResult cyclePattern(
@@ -163,26 +165,44 @@ public class ChalkMarkBlock extends Block {
             Level level,
             BlockPos pos,
             Player player,
+            Direction face,
+            ChalkColor color,
             boolean backwards
     ) {
+
+        if (face == null) {
+            return InteractionResult.FAIL;
+        }
+
         if (!player.mayBuild()
                 || !level.mayInteract(player, pos)) {
+
+            return InteractionResult.FAIL;
+        }
+
+        if (!isFacePresent(state, face)) {
+            return InteractionResult.FAIL;
+        }
+
+        if (!(level.getBlockEntity(pos)
+                instanceof ChalkMarkBlockEntity chalk)) {
+
+            return InteractionResult.FAIL;
+        }
+
+        ChalkFace current = chalk.getFace(face);
+
+        if (current == null || current.color() != color) {
             return InteractionResult.FAIL;
         }
 
         if (!level.isClientSide()) {
 
-            ChalkPattern current = state.getValue(PATTERN);
-
-            ChalkPattern next = backwards
+            ChalkFace next = backwards
                     ? current.previous()
                     : current.next();
 
-            level.setBlock(
-                    pos,
-                    state.setValue(PATTERN, next),
-                    Block.UPDATE_ALL
-            );
+            chalk.setFace(face, next);
         }
 
         return InteractionResult.SUCCESS;
@@ -203,27 +223,26 @@ public class ChalkMarkBlock extends Block {
             BlockHitResult hitResult
     ) {
 
-        // Check if the player is holding a chalk stick
-        if (stack.getItem() instanceof ChalkStickItem chalk) {
-
-            // Check if the chalk stick has the same color
-            if (chalk.getChalkMarkBlock() == this) {
-
-                return cyclePattern(
-                        state,
-                        level,
-                        pos,
-                        player,
-                        player.isShiftKeyDown()
-                );
-            }
-
-            // Different chalk color
-            return InteractionResult.FAIL;
+        if (!(stack.getItem() instanceof ChalkStickItem chalk)) {
+            return InteractionResult.PASS;
         }
 
-        // Any other item cannot modify the pattern
-        return InteractionResult.PASS;
+        Direction face = getTargetFace(
+                state,
+                pos,
+                hitResult.getDirection(),
+                hitResult.getLocation()
+        );
+
+        return cyclePattern(
+                state,
+                level,
+                pos,
+                player,
+                face,
+                chalk.getColor(),
+                player.isShiftKeyDown()
+        );
     }
 
     /* ======================================================= */
@@ -239,5 +258,65 @@ public class ChalkMarkBlock extends Block {
             BlockHitResult hitResult
     ) {
         return InteractionResult.PASS;
+    }
+
+    /* ======================================================= */
+    /* REMOVE INDIVIDUAL FACE                                  */
+    /* ======================================================= */
+
+    public static boolean eraseFace(
+            Level level,
+            BlockPos pos,
+            Direction face
+    ) {
+
+        if (level.isClientSide() || face == null) {
+            return false;
+        }
+
+        BlockState state = level.getBlockState(pos);
+
+        if (!isFacePresent(state, face)) {
+            return false;
+        }
+
+        BlockState newState = state.setValue(
+                getFaceProperty(face),
+                false
+        );
+
+        // Remove the entire block if no marks remain
+
+        if (!hasMarks(newState)) {
+
+            BlockState replacement =
+                    state.getValue(WATERLOGGED)
+                            ? Blocks.WATER.defaultBlockState()
+                            : Blocks.AIR.defaultBlockState();
+
+            return level.setBlock(
+                    pos,
+                    replacement,
+                    Block.UPDATE_ALL
+            );
+        }
+
+        // Remove only the selected face
+
+        if (!level.setBlock(
+                pos,
+                newState,
+                Block.UPDATE_ALL
+        )) {
+            return false;
+        }
+
+        if (level.getBlockEntity(pos)
+                instanceof ChalkMarkBlockEntity chalk) {
+
+            chalk.removeFace(face);
+        }
+
+        return true;
     }
 }

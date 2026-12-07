@@ -15,6 +15,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.BeetrootBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
@@ -159,10 +160,12 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(
                 ModBlocks.CABBAGE_CROP.get(),
 
-                createSevenStageCropDrops(
+                createStandardCropDrops(
                         ModBlocks.CABBAGE_CROP.get(),
                         ModItems.CABBAGE.get(),
-                        ModItems.CABBAGE_SEEDS.get()
+                        ModItems.CABBAGE_SEEDS.get(),
+                        CabbageCrop.AGE,
+                        6
                 )
         );
 
@@ -173,10 +176,12 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(
                 ModBlocks.ONION_CROP.get(),
 
-                createSevenStageCropDrops(
+                createStandardCropDrops(
                         ModBlocks.ONION_CROP.get(),
                         ModItems.ONION.get(),
-                        ModItems.ONION.get()
+                        ModItems.ONION.get(),
+                        BeetrootBlock.AGE,
+                        3
                 )
         );
 
@@ -868,20 +873,22 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
 
     /* ======================================================= */
-    /* SEVEN STAGE CROP DROPS                                  */
+    /* STANDARD CROP DROPS                                     */
     /* ======================================================= */
 
-    private LootTable.Builder createSevenStageCropDrops(
+    private LootTable.Builder createStandardCropDrops(
             Block block,
             ItemLike crop,
-            ItemLike seed
+            ItemLike seed,
+            IntegerProperty ageProperty,
+            int maxAge
     ) {
 
         LootItemCondition.Builder mature =
                 cropAgeCondition(
                         block,
-                        SevenStageCrop.AGE,
-                        6
+                        ageProperty,
+                        maxAge
                 );
 
         LootTable.Builder table =

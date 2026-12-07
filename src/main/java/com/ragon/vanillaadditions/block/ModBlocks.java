@@ -134,9 +134,9 @@ public class ModBlocks {
     /* CABBAGE CROP                                            */
     /* ======================================================= */
 
-    public static final DeferredBlock<SevenStageCrop> CABBAGE_CROP =
+    public static final DeferredBlock<CabbageCrop> CABBAGE_CROP =
             BLOCKS.registerBlock("cabbage_crop",
-                    properties -> new SevenStageCrop(
+                    properties -> new CabbageCrop(
                             properties
                                     .noCollision()
                                     .noOcclusion()
@@ -150,9 +150,9 @@ public class ModBlocks {
     /* ONION CROP                                              */
     /* ======================================================= */
 
-    public static final DeferredBlock<SevenStageCrop> ONION_CROP =
+    public static final DeferredBlock<OnionCrop> ONION_CROP =
             BLOCKS.registerBlock("onion_crop",
-                    properties -> new SevenStageCrop(
+                    properties -> new OnionCrop(
                             properties
                                     .noCollision()
                                     .noOcclusion()
@@ -535,28 +535,30 @@ public class ModBlocks {
 
 
     /* ======================================================= */
-    /* CHALK MARKS                                             */
+    /* MULTIFACE CHALK MARK                                    */
     /* ======================================================= */
 
-    public static final DeferredBlock<ChalkMarkBlock>
-            BLEACHED_CHALK_MARK =
-            registerChalkMark("bleached_chalk_mark");
+    public static final DeferredBlock<ChalkMarkBlock> CHALK_MARK =
 
-    public static final Map<DyeColor, DeferredBlock<ChalkMarkBlock>>
-            COLOURED_CHALK_MARKS =
-            new EnumMap<>(DyeColor.class);
+            BLOCKS.registerBlock(
 
-    static {
-        for (DyeColor color : DyeColor.values()) {
+                    "chalk_mark",
 
-            COLOURED_CHALK_MARKS.put(
-                    color,
-                    registerChalkMark(
-                            color.getSerializedName() + "_chalk_mark"
-                    )
+                    ChalkMarkBlock::new,
+
+                    () -> BlockBehaviour.Properties.of()
+
+                            .instabreak()
+                            .noCollision()
+                            .noOcclusion()
+                            .noLootTable()
+
+                            .sound(SoundType.STONE)
+
+                            .pushReaction(PushReaction.DESTROY)
             );
-        }
-    }
+
+
 
 
 
@@ -1172,21 +1174,7 @@ public class ModBlocks {
 
 
     /* OTHER REGISTERS */
-    private static DeferredBlock<ChalkMarkBlock> registerChalkMark(
-            String name
-    ) {
-        return BLOCKS.registerBlock(
-                name,
-                ChalkMarkBlock::new,
-                () -> BlockBehaviour.Properties.of()
-                        .instabreak()
-                        .noCollision()
-                        .noOcclusion()
-                        .noLootTable()
-                        .sound(SoundType.STONE)
-                        .pushReaction(PushReaction.DESTROY)
-        );
-    }
+
 
     /* ======================================================= */
     /* WILD CROP HELPER                                        */
