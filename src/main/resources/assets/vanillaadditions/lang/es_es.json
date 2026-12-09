@@ -124,6 +124,9 @@
   "item.vanillaadditions.tomato_seeds": "Semillas de tomate",
   "block.vanillaadditions.wild_rice": "Arroz silvestre",
   "item.vanillaadditions.tomato": "Tomate",
+  "item.vanillaadditions.cauliflower": "Coliflor",
+  "item.vanillaadditions.cauliflower_seeds": "Semillas de coliflor",
+  "block.vanillaadditions.cauliflower_crop": "Cultivo de coliflor",
 
   "block.vanillaadditions.cabbage_crop": "Cabbage Crop",
   "block.vanillaadditions.onion_crop": "Onion Crop",

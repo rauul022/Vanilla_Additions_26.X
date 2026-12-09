@@ -287,6 +287,23 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                 )
         );
 
+        /* ======================================================= */
+        /* CAULIFLOWER CROP                                        */
+        /* ======================================================= */
+
+        add(
+                ModBlocks.CAULIFLOWER_CROP.get(),
+
+                createStandardCropDrops(
+                        ModBlocks.CAULIFLOWER_CROP.get(),
+                        ModItems.CAULIFLOWER.get(),
+                        ModItems.CAULIFLOWER_SEEDS.get(),
+                        CauliflowerCrop.AGE,
+                        CauliflowerCrop.MAX_AGE
+                )
+        );
+        
+
 
         /* ======================================================= */
         /* WILD CROPS LOOT TABLES                                  */

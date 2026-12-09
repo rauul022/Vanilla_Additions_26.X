@@ -165,6 +165,26 @@ public class ModItems {
                     )
             );
 
+    /* ======================================================= */
+    /* CAULIFLOWER                                             */
+    /* ======================================================= */
+
+    public static final DeferredItem<Item> CAULIFLOWER =
+            ITEMS.registerSimpleItem(
+                    "cauliflower",
+                    properties -> properties
+                            .food(ModFoods.CAULIFLOWER)
+            );
+
+    public static final DeferredItem<BlockItem> CAULIFLOWER_SEEDS =
+            ITEMS.registerItem(
+                    "cauliflower_seeds",
+                    properties -> new BlockItem(
+                            ModBlocks.CAULIFLOWER_CROP.get(),
+                            properties.useItemDescriptionPrefix()
+                    )
+            );
+
 
 
     /* ======================================================= */

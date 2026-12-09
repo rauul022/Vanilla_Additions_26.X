@@ -57,6 +57,16 @@ public class ModFoods {
                     .saturationModifier(0.1f)
                     .build();
 
+    /* ======================================================= */
+    /* CAULIFLOWER                                             */
+    /* ======================================================= */
+
+    public static final FoodProperties CAULIFLOWER =
+            new FoodProperties.Builder()
+                    .nutrition(3)
+                    .saturationModifier(0.3f)
+                    .build();
+
 
 
     /* ======================================================= */

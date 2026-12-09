@@ -281,7 +281,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         ModBlocks.TOMATO_CROP.getKey(),
                         ModBlocks.CORN_CROP.getKey(),
                         ModBlocks.RICE_CROP.getKey(),
-                        ModBlocks.RICE_PANICLES.getKey()
+                        ModBlocks.RICE_PANICLES.getKey(),
+                        ModBlocks.CAULIFLOWER_CROP.getKey()
                 );
 
         /* ======================================================= */
@@ -293,7 +294,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         ModBlocks.CABBAGE_CROP.getKey(),
                         ModBlocks.ONION_CROP.getKey(),
                         ModBlocks.TOMATO_CROP.getKey(),
-                        ModBlocks.CORN_CROP.getKey()
+                        ModBlocks.CORN_CROP.getKey(),
+                        ModBlocks.CAULIFLOWER_CROP.getKey()
                 );
 
 

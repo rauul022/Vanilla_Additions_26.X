@@ -928,6 +928,18 @@ public class ModModelProvider extends ModelProvider {
                 ModelTemplates.FLAT_ITEM
         );
 
+        /* CAULIFLOWER ITEMS */
+
+        itemModels.generateFlatItem(
+                ModItems.CAULIFLOWER.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
+        itemModels.generateFlatItem(
+                ModItems.CAULIFLOWER_SEEDS.get(),
+                ModelTemplates.FLAT_ITEM
+        );
+
 
 
         itemModels.generateFlatItem(ModItems.RAW_LEAD.get(), ModelTemplates.FLAT_ITEM);
@@ -1191,6 +1203,18 @@ public class ModModelProvider extends ModelProvider {
                 false
         );
 
+        /* CAULIFLOWER CROP */
+
+        createAgedCropModels(
+                blockModels,
+                ModBlocks.CAULIFLOWER_CROP.get(),
+                CauliflowerCrop.AGE,
+                "cauliflower_crop_stage",
+                CauliflowerCrop.MAX_AGE,
+                true
+        );
+
+
 
 
         /* ======================================================= */
@@ -1245,6 +1269,10 @@ public class ModModelProvider extends ModelProvider {
                 "corn_crate",
                 "crate_bottom"
         );
+
+        // FALTA CAULIFLOWER CRATE
+
+
 
         /* ======================================================= */
         /* RICE BAG                                                */

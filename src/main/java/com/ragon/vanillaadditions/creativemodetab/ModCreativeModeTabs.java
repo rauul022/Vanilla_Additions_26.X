@@ -136,6 +136,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.TOMATO.get());
                         output.accept(ModItems.TOMATO_SEEDS.get());
                         output.accept(ModItems.ROTTEN_TOMATO.get());
+                        output.accept(ModItems.CAULIFLOWER.get());
+                        output.accept(ModItems.CAULIFLOWER_SEEDS.get());
                         output.accept(ModBlocks.POTATO_CRATE.get());
                         output.accept(ModBlocks.CARROT_CRATE.get());
                         output.accept(ModBlocks.BEETROOT_CRATE.get());

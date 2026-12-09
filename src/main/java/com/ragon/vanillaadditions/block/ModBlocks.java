@@ -313,6 +313,23 @@ public class ModBlocks {
                                     .pushReaction(PushReaction.DESTROY)
                     ));
 
+    /* ======================================================= */
+    /* CAULIFLOWER CROP                                        */
+    /* ======================================================= */
+
+    public static final DeferredBlock<CauliflowerCrop> CAULIFLOWER_CROP =
+            BLOCKS.registerBlock(
+                    "cauliflower_crop",
+                    properties -> new CauliflowerCrop(
+                            properties
+                                    .noCollision()
+                                    .noOcclusion()
+                                    .instabreak()
+                                    .randomTicks()
+                                    .sound(SoundType.CROP)
+                                    .pushReaction(PushReaction.DESTROY)
+                    )
+            );
 
 
 
@@ -369,6 +386,8 @@ public class ModBlocks {
                                     .sound(SoundType.GRASS)
                                     .pushReaction(PushReaction.DESTROY)
                     ));
+
+    // PENDIENTE WILD CAULIFLOWER
 
 
 
