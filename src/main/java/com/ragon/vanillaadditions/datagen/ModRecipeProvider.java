@@ -71,6 +71,175 @@ public class ModRecipeProvider extends RecipeProvider {
 
 
 
+
+
+
+
+
+        // PENDIENTE RECOLOCAR
+        updateCompress(ModItems.LEAD_NUGGET.get(), ModItems.LEAD_INGOT.get());
+
+        updateCompress(ModItems.RAW_JADE.get(), ModBlocks.RAW_JADE_BLOCK.get());
+
+        oreSmelting(List.of(ModItems.RAW_JADE.get(), ModBlocks.JADE_ORE.get(), ModBlocks.DEEPSLATE_JADE_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.JADE.get(), 0.25f, 200, "jade");
+        oreBlasting(List.of(ModItems.RAW_JADE.get(), ModBlocks.JADE_ORE.get(), ModBlocks.DEEPSLATE_JADE_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.JADE.get(), 0.25f, 100, "jade");
+
+        updateCompress(ModItems.RAW_ALUMINIUM.get(), ModBlocks.RAW_ALUMINIUM_BLOCK.get());
+
+        oreSmelting(List.of(ModItems.RAW_ALUMINIUM.get(), ModBlocks.ALUMINIUM_ORE.get(), ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.ALUMINIUM_INGOT.get(), 0.25f, 200, "aluminium");
+        oreBlasting(List.of(ModItems.RAW_ALUMINIUM.get(), ModBlocks.ALUMINIUM_ORE.get(), ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.ALUMINIUM_INGOT.get(), 0.25f, 100, "aluminium");
+
+        updateCompress(ModItems.ALUMINIUM_NUGGET.get(), ModItems.ALUMINIUM_INGOT.get());
+
+        updateCompress(ModItems.ALUMINIUM_INGOT.get(), ModBlocks.ALUMINIUM_BLOCK.get());
+
+        createBricksRecipe(Blocks.POLISHED_ANDESITE, ModBlocks.ANDESITE_BRICKS.get());
+        createStairsRecipe(ModBlocks.ANDESITE_BRICKS.get(), ModBlocks.ANDESITE_BRICK_STAIRS.get());
+        createSlabsRecipe(ModBlocks.ANDESITE_BRICKS.get(), ModBlocks.ANDESITE_BRICK_SLAB.get());
+        createTerracottaWallRecipes(ModBlocks.ANDESITE_BRICKS.get(), ModBlocks.ANDESITE_BRICK_WALL.get());
+        createTerracottaWallRecipes(Blocks.POLISHED_ANDESITE, ModBlocks.POLISHED_ANDESITE_WALL.get());
+        oreSmelting(List.of(ModBlocks.ANDESITE_BRICKS.get()), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, ModBlocks.CRACKED_ANDESITE_BRICKS.get(), 0.1f, 200, "andesite_bricks");
+        updateMossy(ModBlocks.ANDESITE_BRICKS.get(), ModBlocks.MOSSY_ANDESITE_BRICKS.get());
+        updateTwoVertical(Blocks.POLISHED_ANDESITE, ModBlocks.ANDESITE_PILLAR.get());
+
+        createStonecuttingRecipe(Blocks.ANDESITE, ModBlocks.ANDESITE_BRICKS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.ANDESITE, ModBlocks.ANDESITE_BRICK_STAIRS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.ANDESITE, ModBlocks.ANDESITE_BRICK_SLAB.get(), 2);
+
+        createStonecuttingRecipe(Blocks.ANDESITE, ModBlocks.ANDESITE_BRICK_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.ANDESITE, ModBlocks.POLISHED_ANDESITE_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.ANDESITE, ModBlocks.ANDESITE_PILLAR.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_ANDESITE, ModBlocks.ANDESITE_BRICKS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_ANDESITE, ModBlocks.ANDESITE_BRICK_STAIRS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_ANDESITE, ModBlocks.ANDESITE_BRICK_SLAB.get(), 2);
+
+        createStonecuttingRecipe(Blocks.POLISHED_ANDESITE, ModBlocks.ANDESITE_BRICK_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_ANDESITE, ModBlocks.POLISHED_ANDESITE_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_ANDESITE, ModBlocks.ANDESITE_PILLAR.get(), 1);
+
+        createStonecuttingRecipe(ModBlocks.ANDESITE_BRICKS.get(), ModBlocks.ANDESITE_BRICK_STAIRS.get(), 1);
+
+        createStonecuttingRecipe(ModBlocks.ANDESITE_BRICKS.get(), ModBlocks.ANDESITE_BRICK_SLAB.get(), 2);
+
+        createStonecuttingRecipe(ModBlocks.ANDESITE_BRICKS.get(), ModBlocks.ANDESITE_BRICK_WALL.get(), 1);
+
+        createBricksRecipe(Blocks.POLISHED_DIORITE, ModBlocks.DIORITE_BRICKS.get());
+        createStairsRecipe(ModBlocks.DIORITE_BRICKS.get(), ModBlocks.DIORITE_BRICK_STAIRS.get());
+        createSlabsRecipe(ModBlocks.DIORITE_BRICKS.get(), ModBlocks.DIORITE_BRICK_SLAB.get());
+        createTerracottaWallRecipes(ModBlocks.DIORITE_BRICKS.get(), ModBlocks.DIORITE_BRICK_WALL.get());
+        createTerracottaWallRecipes(Blocks.POLISHED_DIORITE, ModBlocks.POLISHED_DIORITE_WALL.get());
+        oreSmelting(List.of(ModBlocks.DIORITE_BRICKS.get()), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, ModBlocks.CRACKED_DIORITE_BRICKS.get(), 0.1f, 200, "diorite_bricks");
+        updateMossy(ModBlocks.DIORITE_BRICKS.get(), ModBlocks.MOSSY_DIORITE_BRICKS.get());
+        updateTwoVertical(Blocks.POLISHED_DIORITE, ModBlocks.DIORITE_PILLAR.get());
+
+        createStonecuttingRecipe(Blocks.DIORITE, ModBlocks.DIORITE_BRICKS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.DIORITE, ModBlocks.DIORITE_BRICK_STAIRS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.DIORITE, ModBlocks.DIORITE_BRICK_SLAB.get(), 2);
+
+        createStonecuttingRecipe(Blocks.DIORITE, ModBlocks.DIORITE_BRICK_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.DIORITE, ModBlocks.POLISHED_DIORITE_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.DIORITE, ModBlocks.DIORITE_PILLAR.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_DIORITE, ModBlocks.DIORITE_BRICKS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_DIORITE, ModBlocks.DIORITE_BRICK_STAIRS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_DIORITE, ModBlocks.DIORITE_BRICK_SLAB.get(), 2);
+
+        createStonecuttingRecipe(Blocks.POLISHED_DIORITE, ModBlocks.DIORITE_BRICK_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_DIORITE, ModBlocks.POLISHED_DIORITE_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_DIORITE, ModBlocks.DIORITE_PILLAR.get(), 1);
+
+        createStonecuttingRecipe(ModBlocks.DIORITE_BRICKS.get(), ModBlocks.DIORITE_BRICK_STAIRS.get(), 1);
+
+        createStonecuttingRecipe(ModBlocks.DIORITE_BRICKS.get(), ModBlocks.DIORITE_BRICK_SLAB.get(), 2);
+
+        createStonecuttingRecipe(ModBlocks.DIORITE_BRICKS.get(), ModBlocks.DIORITE_BRICK_WALL.get(), 1);
+
+        createBricksRecipe(Blocks.POLISHED_GRANITE, ModBlocks.GRANITE_BRICKS.get());
+        createStairsRecipe(ModBlocks.GRANITE_BRICKS.get(), ModBlocks.GRANITE_BRICK_STAIRS.get());
+        createSlabsRecipe(ModBlocks.GRANITE_BRICKS.get(), ModBlocks.GRANITE_BRICK_SLAB.get());
+        createTerracottaWallRecipes(ModBlocks.GRANITE_BRICKS.get(), ModBlocks.GRANITE_BRICK_WALL.get());
+        createTerracottaWallRecipes(Blocks.POLISHED_GRANITE, ModBlocks.POLISHED_GRANITE_WALL.get());
+        oreSmelting(List.of(ModBlocks.GRANITE_BRICKS.get()), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, ModBlocks.CRACKED_GRANITE_BRICKS.get(), 0.1f, 200, "granite_bricks");
+        updateMossy(ModBlocks.GRANITE_BRICKS.get(), ModBlocks.MOSSY_GRANITE_BRICKS.get());
+        updateTwoVertical(Blocks.POLISHED_GRANITE, ModBlocks.GRANITE_PILLAR.get());
+
+        createStonecuttingRecipe(Blocks.GRANITE, ModBlocks.GRANITE_BRICKS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.GRANITE, ModBlocks.GRANITE_BRICK_STAIRS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.GRANITE, ModBlocks.GRANITE_BRICK_SLAB.get(), 2);
+
+        createStonecuttingRecipe(Blocks.GRANITE, ModBlocks.GRANITE_BRICK_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.GRANITE, ModBlocks.POLISHED_GRANITE_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.GRANITE, ModBlocks.GRANITE_PILLAR.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_GRANITE, ModBlocks.GRANITE_BRICKS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_GRANITE, ModBlocks.GRANITE_BRICK_STAIRS.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_GRANITE, ModBlocks.GRANITE_BRICK_SLAB.get(), 2);
+
+        createStonecuttingRecipe(Blocks.POLISHED_GRANITE, ModBlocks.GRANITE_BRICK_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_GRANITE, ModBlocks.POLISHED_GRANITE_WALL.get(), 1);
+
+        createStonecuttingRecipe(Blocks.POLISHED_GRANITE, ModBlocks.GRANITE_PILLAR.get(), 1);
+
+        createStonecuttingRecipe(ModBlocks.GRANITE_BRICKS.get(), ModBlocks.GRANITE_BRICK_STAIRS.get(), 1);
+
+        createStonecuttingRecipe(ModBlocks.GRANITE_BRICKS.get(), ModBlocks.GRANITE_BRICK_SLAB.get(), 2);
+
+        createStonecuttingRecipe(ModBlocks.GRANITE_BRICKS.get(), ModBlocks.GRANITE_BRICK_WALL.get(), 1);
+
+        updateTwoVertical(Blocks.AMETHYST_BLOCK, ModBlocks.CHISELED_AMETHYST.get());
+
+        createStonecuttingRecipe(Blocks.AMETHYST_BLOCK, ModBlocks.CHISELED_AMETHYST.get(), 1);
+
+        updateTwoVertical(ModBlocks.RUBY_BLOCK.get(), ModBlocks.CHISELED_RUBY.get());
+
+        createStonecuttingRecipe(ModBlocks.RUBY_BLOCK.get(), ModBlocks.CHISELED_RUBY.get(), 1);
+
+        updateTwoVertical(ModBlocks.MORION_BLOCK.get(), ModBlocks.CHISELED_MORION.get());
+
+        createStonecuttingRecipe(ModBlocks.MORION_BLOCK.get(), ModBlocks.CHISELED_MORION.get(), 1);
+
+        updateTwoVertical(ModBlocks.SAPPHIRE_BLOCK.get(), ModBlocks.CHISELED_SAPPHIRE.get());
+
+        createStonecuttingRecipe(ModBlocks.SAPPHIRE_BLOCK.get(), ModBlocks.CHISELED_SAPPHIRE.get(), 1);
+
+        shapeless(RecipeCategory.MISC, ModItems.COFFEE_BEANS.get(), 2).requires(ModItems.COFFEE_CHERRY.get()).unlockedBy(getHasName(ModItems.COFFEE_CHERRY.get()), has(ModItems.COFFEE_CHERRY.get())).save(output);
+        oreSmelting(List.of(ModItems.COFFEE_BEANS.get()), RecipeCategory.MISC, CookingBookCategory.FOOD, ModItems.COFFEE_BEANS_ROASTED.get(), 0.15f, 200, "coffee");
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(ModItems.COFFEE_BEANS.get()), RecipeCategory.FOOD, ModItems.COFFEE_BEANS_ROASTED.get(), 0.15f, 100).unlockedBy(getHasName(ModItems.COFFEE_BEANS.get()), has(ModItems.COFFEE_BEANS.get())).save(output, "vanillaadditions:coffee_beans_roasted_from_smoking");
+        shapeless(RecipeCategory.MISC, ModItems.COFFEE_POWDER.get()).requires(ModItems.COFFEE_BEANS_ROASTED.get()).unlockedBy(getHasName(ModItems.COFFEE_BEANS_ROASTED.get()), has(ModItems.COFFEE_BEANS_ROASTED.get())).save(output);
+        shaped(RecipeCategory.MISC, ModItems.MUG.get()).pattern("B B").pattern("BBB").define('B', Items.BRICK).unlockedBy(getHasName(Items.BRICK), has(Items.BRICK)).save(output);
+
+
+
+
+
+
+
+
+
         /* ======================================================= */
         /* TALL FLOWER DYES                                        */
         /* ======================================================= */
@@ -380,6 +549,26 @@ public class ModRecipeProvider extends RecipeProvider {
     /* ======================================================= */
     /* RECIPE HELPERS */
     /* ======================================================= */
+    private void updateCompress(ItemLike small, ItemLike large) {
+        shaped(RecipeCategory.MISC, large).pattern("AAA").pattern("AAA").pattern("AAA")
+                .define('A', small).unlockedBy(getHasName(small), has(small))
+                .save(output, VanillaAdditions.MOD_ID + ":" + getItemName(large) + "_from_" + getItemName(small));
+        shapeless(RecipeCategory.MISC, small, 9).requires(large)
+                .unlockedBy(getHasName(large), has(large))
+                .save(output, VanillaAdditions.MOD_ID + ":" + getItemName(small) + "_from_" + getItemName(large));
+    }
+    private void updateTwoVertical(ItemLike base, ItemLike result) {
+        shaped(RecipeCategory.BUILDING_BLOCKS, result, 2).pattern("A").pattern("A")
+                .define('A', base).unlockedBy(getHasName(base), has(base)).save(output);
+    }
+    private void updateMossy(ItemLike base, ItemLike result) {
+        shapeless(RecipeCategory.BUILDING_BLOCKS, result).requires(base).requires(Items.VINE)
+                .unlockedBy(getHasName(base), has(base)).save(output, VanillaAdditions.MOD_ID + ":" + getItemName(result) + "_from_vine");
+        shapeless(RecipeCategory.BUILDING_BLOCKS, result).requires(base).requires(Items.MOSS_BLOCK)
+                .unlockedBy(getHasName(base), has(base)).save(output, VanillaAdditions.MOD_ID + ":" + getItemName(result) + "_from_moss_block");
+    }
+
+
     /* ======================================================= */
     /* CHALK STONECUTTER RECIPE HELPER                         */
     /* ======================================================= */

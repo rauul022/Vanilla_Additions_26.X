@@ -120,6 +120,93 @@ public class ModBlocks {
 
 
 
+    // PENDIENTE RECOLOCAR
+    public static final DeferredBlock<Block> JADE_ORE = registerBlock("jade_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<Block> DEEPSLATE_JADE_ORE = registerBlock("deepslate_jade_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+
+    public static final DeferredBlock<Block> RAW_JADE_BLOCK = registerBlock("raw_jade_block", properties -> new Block(properties.strength(4f).requiresCorrectToolForDrops().sound(SoundType.IRON)));
+
+    public static final DeferredBlock<Block> ALUMINIUM_ORE = registerBlock("aluminium_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<Block> DEEPSLATE_ALUMINIUM_ORE = registerBlock("deepslate_aluminium_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+
+    public static final DeferredBlock<Block> RAW_ALUMINIUM_BLOCK = registerBlock("raw_aluminium_block", properties -> new Block(properties.strength(4f).requiresCorrectToolForDrops().sound(SoundType.IRON)));
+
+    public static final DeferredBlock<Block> ALUMINIUM_BLOCK = registerBlock("aluminium_block", properties -> new Block(properties.mapColor(MapColor.METAL).strength(5f, 6f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+
+    public static final DeferredBlock<Block> ANDESITE_BRICKS = registerBlock("andesite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<StairBlock> ANDESITE_BRICK_STAIRS = registerBlock("andesite_brick_stairs", properties -> new StairBlock(ANDESITE_BRICKS.get().defaultBlockState(), properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<WallBlock> ANDESITE_BRICK_WALL = registerBlock("andesite_brick_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<SlabBlock> ANDESITE_BRICK_SLAB = registerBlock("andesite_brick_slab", properties -> new SlabBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<WallBlock> POLISHED_ANDESITE_WALL = registerBlock("polished_andesite_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<Block> CRACKED_ANDESITE_BRICKS = registerBlock("cracked_andesite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<Block> MOSSY_ANDESITE_BRICKS = registerBlock("mossy_andesite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<RotatedPillarBlock> ANDESITE_PILLAR = registerBlock("andesite_pillar", properties -> new RotatedPillarBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<Block> DIORITE_BRICKS = registerBlock("diorite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<StairBlock> DIORITE_BRICK_STAIRS = registerBlock("diorite_brick_stairs", properties -> new StairBlock(DIORITE_BRICKS.get().defaultBlockState(), properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<WallBlock> DIORITE_BRICK_WALL = registerBlock("diorite_brick_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<SlabBlock> DIORITE_BRICK_SLAB = registerBlock("diorite_brick_slab", properties -> new SlabBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<WallBlock> POLISHED_DIORITE_WALL = registerBlock("polished_diorite_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<Block> CRACKED_DIORITE_BRICKS = registerBlock("cracked_diorite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<Block> MOSSY_DIORITE_BRICKS = registerBlock("mossy_diorite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<RotatedPillarBlock> DIORITE_PILLAR = registerBlock("diorite_pillar", properties -> new RotatedPillarBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<Block> GRANITE_BRICKS = registerBlock("granite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<StairBlock> GRANITE_BRICK_STAIRS = registerBlock("granite_brick_stairs", properties -> new StairBlock(GRANITE_BRICKS.get().defaultBlockState(), properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<WallBlock> GRANITE_BRICK_WALL = registerBlock("granite_brick_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<SlabBlock> GRANITE_BRICK_SLAB = registerBlock("granite_brick_slab", properties -> new SlabBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<WallBlock> POLISHED_GRANITE_WALL = registerBlock("polished_granite_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<Block> CRACKED_GRANITE_BRICKS = registerBlock("cracked_granite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<Block> MOSSY_GRANITE_BRICKS = registerBlock("mossy_granite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<RotatedPillarBlock> GRANITE_PILLAR = registerBlock("granite_pillar", properties -> new RotatedPillarBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    public static final DeferredBlock<Block> CHISELED_AMETHYST = registerBlock("chiseled_amethyst", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+
+    public static final DeferredBlock<Block> CHISELED_RUBY = registerBlock("chiseled_ruby", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+
+    public static final DeferredBlock<Block> CHISELED_MORION = registerBlock("chiseled_morion", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+
+    public static final DeferredBlock<Block> CHISELED_SAPPHIRE = registerBlock("chiseled_sapphire", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+
+    public static final DeferredBlock<Block> COFFEE_BEAN_BAG = registerBlock("coffee_bean_bag", properties -> new Block(properties.strength(0.8f).sound(SoundType.WOOL)));
+
+    public static final DeferredBlock<Block> COFFEE_ROAST_BAG = registerBlock("coffee_roast_bag", properties -> new Block(properties.strength(0.8f).sound(SoundType.WOOL)));
+
+    public static final DeferredBlock<ChocolateCakeBlock> CHOCOLATE_CAKE = BLOCKS.registerBlock("chocolate_cake", ChocolateCakeBlock::new, p -> p.strength(0.5f).noOcclusion().sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+
+    public static final DeferredBlock<CoffeePlantBlock> COFFEE_PLANT = BLOCKS.registerBlock("coffee_plant", CoffeePlantBlock::new, p -> p.mapColor(MapColor.PLANT).randomTicks().noCollision().noOcclusion().sound(SoundType.SWEET_BERRY_BUSH).pushReaction(PushReaction.DESTROY));
+
+    public static final DeferredBlock<ButterLayerBlock> BUTTER_LAYER = BLOCKS.registerBlock("butter_layer", ButterLayerBlock::new, p -> p.noCollision().noOcclusion().instabreak().sound(SoundType.SLIME_BLOCK).pushReaction(PushReaction.DESTROY));
+
+
+
+
+
+
+
 
 
 

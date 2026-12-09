@@ -108,11 +108,8 @@ public class ModModelProvider extends ModelProvider {
     protected Stream<? extends Holder<Block>> getKnownBlocks() {
 
         return super.getKnownBlocks()
-
-                .filter(
-                        holder -> holder.value()
-                                != ModBlocks.CHALK_MARK.get()
-                );
+                .filter(holder -> holder.value()
+                        != ModBlocks.CHALK_MARK.get() && holder.value() != ModBlocks.BUTTER_LAYER.get());
     }
 
 
@@ -1024,6 +1021,107 @@ public class ModModelProvider extends ModelProvider {
                         "block/alloy_furnace"
                 )
         );
+
+
+
+
+
+
+
+        // PENDIENTE RECOLOCAR
+
+        itemModels.generateFlatItem(ModItems.LEAD_NUGGET.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.JADE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.RAW_JADE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.ALUMINIUM_INGOT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.RAW_ALUMINIUM.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.ALUMINIUM_NUGGET.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.SALT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.CARAMEL.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.COFFEE_BEANS.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.COFFEE_BEANS_ROASTED.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.COFFEE_POWDER.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.BUTTER.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.CARAMELIZED_APPLE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.DARK_CHOCOLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MILK_CHOCOLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.WHITE_CHOCOLATE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.CHOCOLATE_COOKIE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MUG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.COFFEE_MUG.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.GOLD_HORN.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.COFFEE_CHERRY.get(), ModelTemplates.FLAT_ITEM);
+        blockModels.createTrivialCube(ModBlocks.JADE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_JADE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.RAW_JADE_BLOCK.get());
+        blockModels.createTrivialCube(ModBlocks.ALUMINIUM_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.RAW_ALUMINIUM_BLOCK.get());
+        blockModels.createTrivialCube(ModBlocks.ALUMINIUM_BLOCK.get());
+        blockModels.createTrivialCube(ModBlocks.ANDESITE_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.CRACKED_ANDESITE_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.MOSSY_ANDESITE_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.DIORITE_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.CRACKED_DIORITE_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.MOSSY_DIORITE_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.GRANITE_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.CRACKED_GRANITE_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.MOSSY_GRANITE_BRICKS.get());
+        blockModels.createTrivialCube(ModBlocks.CHISELED_AMETHYST.get());
+        blockModels.createTrivialCube(ModBlocks.CHISELED_RUBY.get());
+        blockModels.createTrivialCube(ModBlocks.CHISELED_MORION.get());
+        blockModels.createTrivialCube(ModBlocks.CHISELED_SAPPHIRE.get());
+        blockModels.familyWithExistingFullBlock(ModBlocks.ANDESITE_BRICKS.get())
+                .stairs(ModBlocks.ANDESITE_BRICK_STAIRS.get()).slab(ModBlocks.ANDESITE_BRICK_SLAB.get()).wall(ModBlocks.ANDESITE_BRICK_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.POLISHED_ANDESITE).wall(ModBlocks.POLISHED_ANDESITE_WALL.get());
+        blockModels.createAxisAlignedPillarBlock(ModBlocks.ANDESITE_PILLAR.get(), TexturedModel.COLUMN.updateTexture(mapping -> mapping
+                .put(TextureSlot.SIDE, updateBlockTexture("andesite_pillar_side"))
+                .put(TextureSlot.END, updateBlockTexture("andesite_pillar_top"))));
+
+        blockModels.familyWithExistingFullBlock(ModBlocks.DIORITE_BRICKS.get())
+                .stairs(ModBlocks.DIORITE_BRICK_STAIRS.get()).slab(ModBlocks.DIORITE_BRICK_SLAB.get()).wall(ModBlocks.DIORITE_BRICK_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.POLISHED_DIORITE).wall(ModBlocks.POLISHED_DIORITE_WALL.get());
+        blockModels.createAxisAlignedPillarBlock(ModBlocks.DIORITE_PILLAR.get(), TexturedModel.COLUMN.updateTexture(mapping -> mapping
+                .put(TextureSlot.SIDE, updateBlockTexture("diorite_pillar_side"))
+                .put(TextureSlot.END, updateBlockTexture("diorite_pillar_top"))));
+
+        blockModels.familyWithExistingFullBlock(ModBlocks.GRANITE_BRICKS.get())
+                .stairs(ModBlocks.GRANITE_BRICK_STAIRS.get()).slab(ModBlocks.GRANITE_BRICK_SLAB.get()).wall(ModBlocks.GRANITE_BRICK_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.POLISHED_GRANITE).wall(ModBlocks.POLISHED_GRANITE_WALL.get());
+        blockModels.createAxisAlignedPillarBlock(ModBlocks.GRANITE_PILLAR.get(), TexturedModel.COLUMN.updateTexture(mapping -> mapping
+                .put(TextureSlot.SIDE, updateBlockTexture("granite_pillar_side"))
+                .put(TextureSlot.END, updateBlockTexture("granite_pillar_top"))));
+
+        createStorageBlockModel(blockModels, ModBlocks.COFFEE_BEAN_BAG.get(), "coffee_bean_bag", "coffee_bean_bag_bottom");
+
+        createStorageBlockModel(blockModels, ModBlocks.COFFEE_ROAST_BAG.get(), "coffee_roast_bag", "coffee_roast_bag_bottom");
+
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.CHOCOLATE_CAKE.get())
+                .with(PropertyDispatch.initial(CakeBlock.BITES).generate(age -> BlockModelGenerators.plainVariant(
+                        Identifier.fromNamespaceAndPath(VanillaAdditions.MOD_ID, "block/chocolate_cake_" + age)))));
+        blockModels.registerSimpleFlatItemModel(ModItems.CHOCOLATE_CAKE.get());
+
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.COFFEE_PLANT.get())
+                .with(PropertyDispatch.initial(CoffeePlantBlock.AGE, CoffeePlantBlock.HALF).generate((age, half) -> {
+                    String suffix = age < CoffeePlantBlock.DOUBLE_HEIGHT_AGE ? "" : (half == DoubleBlockHalf.LOWER ? "_bottom" : "_top");
+                    return BlockModelGenerators.plainVariant(Identifier.fromNamespaceAndPath(VanillaAdditions.MOD_ID, "block/coffee_plant_stage" + age + suffix));
+                })));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

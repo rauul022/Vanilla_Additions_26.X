@@ -28,7 +28,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         /* =================================================== */
         /* MINEABLE WITH PICKAXE                               */
         /* =================================================== */
-
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(
                         set.block().getKey(),
@@ -90,6 +89,90 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.BEE_GROWABLES)
                 .add(ModBlocks.BLUE_BERRY_BUSH.getKey());
+
+
+
+
+
+        // PENDIENTE RECOLOCAR
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+                ModBlocks.JADE_ORE.getKey(),
+                ModBlocks.DEEPSLATE_JADE_ORE.getKey(),
+                ModBlocks.RAW_JADE_BLOCK.getKey(),
+                ModBlocks.ALUMINIUM_ORE.getKey(),
+                ModBlocks.DEEPSLATE_ALUMINIUM_ORE.getKey(),
+                ModBlocks.RAW_ALUMINIUM_BLOCK.getKey(),
+                ModBlocks.ALUMINIUM_BLOCK.getKey(),
+                ModBlocks.ANDESITE_BRICKS.getKey(),
+                ModBlocks.ANDESITE_BRICK_STAIRS.getKey(),
+                ModBlocks.ANDESITE_BRICK_WALL.getKey(),
+                ModBlocks.ANDESITE_BRICK_SLAB.getKey(),
+                ModBlocks.POLISHED_ANDESITE_WALL.getKey(),
+                ModBlocks.CRACKED_ANDESITE_BRICKS.getKey(),
+                ModBlocks.MOSSY_ANDESITE_BRICKS.getKey(),
+                ModBlocks.ANDESITE_PILLAR.getKey(),
+                ModBlocks.DIORITE_BRICKS.getKey(),
+                ModBlocks.DIORITE_BRICK_STAIRS.getKey(),
+                ModBlocks.DIORITE_BRICK_WALL.getKey(),
+                ModBlocks.DIORITE_BRICK_SLAB.getKey(),
+                ModBlocks.POLISHED_DIORITE_WALL.getKey(),
+                ModBlocks.CRACKED_DIORITE_BRICKS.getKey(),
+                ModBlocks.MOSSY_DIORITE_BRICKS.getKey(),
+                ModBlocks.DIORITE_PILLAR.getKey(),
+                ModBlocks.GRANITE_BRICKS.getKey(),
+                ModBlocks.GRANITE_BRICK_STAIRS.getKey(),
+                ModBlocks.GRANITE_BRICK_WALL.getKey(),
+                ModBlocks.GRANITE_BRICK_SLAB.getKey(),
+                ModBlocks.POLISHED_GRANITE_WALL.getKey(),
+                ModBlocks.CRACKED_GRANITE_BRICKS.getKey(),
+                ModBlocks.MOSSY_GRANITE_BRICKS.getKey(),
+                ModBlocks.GRANITE_PILLAR.getKey(),
+                ModBlocks.CHISELED_AMETHYST.getKey(),
+                ModBlocks.CHISELED_RUBY.getKey(),
+                ModBlocks.CHISELED_MORION.getKey(),
+                ModBlocks.CHISELED_SAPPHIRE.getKey()
+        );
+        tag(BlockTags.NEEDS_IRON_TOOL).add(
+                ModBlocks.JADE_ORE.getKey(),
+                ModBlocks.DEEPSLATE_JADE_ORE.getKey(),
+                ModBlocks.RAW_JADE_BLOCK.getKey(),
+                ModBlocks.ALUMINIUM_ORE.getKey(),
+                ModBlocks.DEEPSLATE_ALUMINIUM_ORE.getKey(),
+                ModBlocks.RAW_ALUMINIUM_BLOCK.getKey()
+        );
+        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ALUMINIUM_BLOCK.getKey());
+        tag(BlockTags.WALLS).add(
+                ModBlocks.ANDESITE_BRICK_WALL.getKey(),
+                ModBlocks.POLISHED_ANDESITE_WALL.getKey(),
+                ModBlocks.DIORITE_BRICK_WALL.getKey(),
+                ModBlocks.POLISHED_DIORITE_WALL.getKey(),
+                ModBlocks.GRANITE_BRICK_WALL.getKey(),
+                ModBlocks.POLISHED_GRANITE_WALL.getKey()
+        );
+        tag(BlockTags.STAIRS).add(
+                ModBlocks.ANDESITE_BRICK_STAIRS.getKey(),
+                ModBlocks.DIORITE_BRICK_STAIRS.getKey(),
+                ModBlocks.GRANITE_BRICK_STAIRS.getKey()
+        );
+        tag(BlockTags.SLABS).add(
+                ModBlocks.ANDESITE_BRICK_SLAB.getKey(),
+                ModBlocks.DIORITE_BRICK_SLAB.getKey(),
+                ModBlocks.GRANITE_BRICK_SLAB.getKey()
+        );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

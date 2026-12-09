@@ -89,6 +89,66 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
 
 
+        // PENDIENTE RECOLOCAR:
+        add(ModBlocks.JADE_ORE.get(), createMultipleOreDrops(ModBlocks.JADE_ORE.get(), ModItems.RAW_JADE.get(), 4, 9));
+        add(ModBlocks.DEEPSLATE_JADE_ORE.get(), createMultipleOreDrops(ModBlocks.DEEPSLATE_JADE_ORE.get(), ModItems.RAW_JADE.get(), 4, 9));
+        dropSelf(ModBlocks.RAW_JADE_BLOCK.get());
+        add(ModBlocks.ALUMINIUM_ORE.get(), createMultipleOreDrops(ModBlocks.ALUMINIUM_ORE.get(), ModItems.RAW_ALUMINIUM.get(), 2, 4));
+        add(ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get(), createMultipleOreDrops(ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get(), ModItems.RAW_ALUMINIUM.get(), 3, 7));
+        dropSelf(ModBlocks.RAW_ALUMINIUM_BLOCK.get());
+        dropSelf(ModBlocks.ALUMINIUM_BLOCK.get());
+        dropSelf(ModBlocks.ANDESITE_BRICKS.get());
+        dropSelf(ModBlocks.ANDESITE_BRICK_STAIRS.get());
+        dropSelf(ModBlocks.ANDESITE_BRICK_WALL.get());
+        add(ModBlocks.ANDESITE_BRICK_SLAB.get(), createSlabItemTable(ModBlocks.ANDESITE_BRICK_SLAB.get()));
+        dropSelf(ModBlocks.POLISHED_ANDESITE_WALL.get());
+        dropSelf(ModBlocks.CRACKED_ANDESITE_BRICKS.get());
+        dropSelf(ModBlocks.MOSSY_ANDESITE_BRICKS.get());
+        dropSelf(ModBlocks.ANDESITE_PILLAR.get());
+        dropSelf(ModBlocks.DIORITE_BRICKS.get());
+        dropSelf(ModBlocks.DIORITE_BRICK_STAIRS.get());
+        dropSelf(ModBlocks.DIORITE_BRICK_WALL.get());
+        add(ModBlocks.DIORITE_BRICK_SLAB.get(), createSlabItemTable(ModBlocks.DIORITE_BRICK_SLAB.get()));
+        dropSelf(ModBlocks.POLISHED_DIORITE_WALL.get());
+        dropSelf(ModBlocks.CRACKED_DIORITE_BRICKS.get());
+        dropSelf(ModBlocks.MOSSY_DIORITE_BRICKS.get());
+        dropSelf(ModBlocks.DIORITE_PILLAR.get());
+        dropSelf(ModBlocks.GRANITE_BRICKS.get());
+        dropSelf(ModBlocks.GRANITE_BRICK_STAIRS.get());
+        dropSelf(ModBlocks.GRANITE_BRICK_WALL.get());
+        add(ModBlocks.GRANITE_BRICK_SLAB.get(), createSlabItemTable(ModBlocks.GRANITE_BRICK_SLAB.get()));
+        dropSelf(ModBlocks.POLISHED_GRANITE_WALL.get());
+        dropSelf(ModBlocks.CRACKED_GRANITE_BRICKS.get());
+        dropSelf(ModBlocks.MOSSY_GRANITE_BRICKS.get());
+        dropSelf(ModBlocks.GRANITE_PILLAR.get());
+        dropSelf(ModBlocks.CHISELED_AMETHYST.get());
+        dropSelf(ModBlocks.CHISELED_RUBY.get());
+        dropSelf(ModBlocks.CHISELED_MORION.get());
+        dropSelf(ModBlocks.CHISELED_SAPPHIRE.get());
+        dropSelf(ModBlocks.COFFEE_BEAN_BAG.get());
+        dropSelf(ModBlocks.COFFEE_ROAST_BAG.get());
+        add(ModBlocks.CHOCOLATE_CAKE.get(), LootTable.lootTable());
+        add(ModBlocks.BUTTER_LAYER.get(), LootTable.lootTable());
+        add(ModBlocks.COFFEE_PLANT.get(), block -> applyExplosionDecay(block, LootTable.lootTable().withPool(LootPool.lootPool()
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CoffeePlantBlock.HALF, DoubleBlockHalf.LOWER).hasProperty(CoffeePlantBlock.AGE, CoffeePlantBlock.MAX_AGE)))
+                .add(LootItem.lootTableItem(ModItems.COFFEE_CHERRY.get()))
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4))))));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         /* ======================================================= */
         /* FRUIT LEAVES */
         /* ======================================================= */

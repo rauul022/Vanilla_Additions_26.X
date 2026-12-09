@@ -1,0 +1,6 @@
+{
+  "parent": "vanillaadditions:block/coffee_plant_wide_cross",
+  "textures": {
+    "cross": "vanillaadditions:block/coffee_plant_stage4_bottom"
+  }
+}

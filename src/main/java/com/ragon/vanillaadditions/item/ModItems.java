@@ -5,7 +5,10 @@ import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.block.custom.ChalkColor;
 import com.ragon.vanillaadditions.block.custom.ChalkMarkBlock;
 import com.ragon.vanillaadditions.food.ModFoods;
+import com.ragon.vanillaadditions.item.custom.ButterItem;
 import com.ragon.vanillaadditions.item.custom.ChalkStickItem;
+import com.ragon.vanillaadditions.item.custom.CoffeeMugItem;
+import com.ragon.vanillaadditions.item.custom.GoldHornItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
@@ -210,6 +213,67 @@ public class ModItems {
                                     .food(ModFoods.FOUL_BERRIES)
                     )
             );
+
+
+
+
+
+    // PENDIENTE RECOLOCAR ESTA SECCION
+    public static final DeferredItem<Item> LEAD_NUGGET = ITEMS.registerSimpleItem("lead_nugget");
+
+    public static final DeferredItem<Item> JADE = ITEMS.registerSimpleItem("jade");
+
+    public static final DeferredItem<Item> RAW_JADE = ITEMS.registerSimpleItem("raw_jade");
+
+    public static final DeferredItem<Item> ALUMINIUM_INGOT = ITEMS.registerSimpleItem("aluminium_ingot");
+
+    public static final DeferredItem<Item> RAW_ALUMINIUM = ITEMS.registerSimpleItem("raw_aluminium");
+
+    public static final DeferredItem<Item> ALUMINIUM_NUGGET = ITEMS.registerSimpleItem("aluminium_nugget");
+
+    public static final DeferredItem<Item> SALT = ITEMS.registerSimpleItem("salt");
+
+    public static final DeferredItem<Item> CARAMEL = ITEMS.registerSimpleItem("caramel");
+
+    public static final DeferredItem<Item> COFFEE_BEANS = ITEMS.registerSimpleItem("coffee_beans");
+
+    public static final DeferredItem<Item> COFFEE_BEANS_ROASTED = ITEMS.registerSimpleItem("coffee_beans_roasted");
+
+    public static final DeferredItem<Item> COFFEE_POWDER = ITEMS.registerSimpleItem("coffee_powder");
+
+    public static final DeferredItem<Item> BUTTER = ITEMS.registerItem("butter", ButterItem::new);
+
+    public static final DeferredItem<Item> CARAMELIZED_APPLE = ITEMS.registerItem("caramelized_apple", p -> new Item(p.food(ModFoods.UPDATE_SWEET)));
+
+    public static final DeferredItem<Item> DARK_CHOCOLATE = ITEMS.registerItem("dark_chocolate", p -> new Item(p.food(ModFoods.UPDATE_SWEET)));
+
+    public static final DeferredItem<Item> MILK_CHOCOLATE = ITEMS.registerItem("milk_chocolate", p -> new Item(p.food(ModFoods.UPDATE_SWEET)));
+
+    public static final DeferredItem<Item> WHITE_CHOCOLATE = ITEMS.registerItem("white_chocolate", p -> new Item(p.food(ModFoods.UPDATE_WHITE_CHOCOLATE)));
+
+    public static final DeferredItem<Item> CHOCOLATE_COOKIE = ITEMS.registerItem("chocolate_cookie", p -> new Item(p.food(ModFoods.UPDATE_COOKIE)));
+
+    public static final DeferredItem<Item> MUG = ITEMS.registerItem("mug", p -> new Item(p.stacksTo(16)));
+
+    public static final DeferredItem<Item> COFFEE_MUG = ITEMS.registerItem("coffee_mug", p -> new CoffeeMugItem(p.stacksTo(1).food(ModFoods.COFFEE, Consumables.defaultDrink().build()).usingConvertsTo(MUG.get())));
+
+    public static final DeferredItem<Item> GOLD_HORN = ITEMS.registerItem("gold_horn", p -> new GoldHornItem(p.stacksTo(1)));
+
+    public static final DeferredItem<BlockItem> CHOCOLATE_CAKE = ITEMS.registerSimpleBlockItem("chocolate_cake", ModBlocks.CHOCOLATE_CAKE);
+
+    public static final DeferredItem<BlockItem> COFFEE_CHERRY = ITEMS.registerItem("coffee_cherry", p -> new BlockItem(ModBlocks.COFFEE_PLANT.get(), p.useItemDescriptionPrefix()));
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

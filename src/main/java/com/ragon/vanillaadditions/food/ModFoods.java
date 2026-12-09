@@ -80,6 +80,17 @@ public class ModFoods {
                     .build();
 
 
+
+    // PENDIENTE RECOLOCAR
+    public static final FoodProperties UPDATE_SWEET = new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build();
+    public static final FoodProperties COFFEE = new FoodProperties.Builder().nutrition(0).saturationModifier(0f).alwaysEdible().build();
+    public static final FoodProperties UPDATE_WHITE_CHOCOLATE = new FoodProperties.Builder().nutrition(4).saturationModifier(0.2f).build();
+    public static final FoodProperties UPDATE_COOKIE = new FoodProperties.Builder().nutrition(4).saturationModifier(0.1f).build();
+
+
+
+
+
     /* ======================================================= */
     /* FOOD PROPERTIES */
     /* ======================================================= */

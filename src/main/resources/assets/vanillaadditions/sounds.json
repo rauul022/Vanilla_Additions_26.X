@@ -1,0 +1,272 @@
+{
+  "gold_horn.bass.0": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.bass.0",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/bass0",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.harmony.0": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.harmony.0",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/harmony0",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.melody.0": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.melody.0",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/melody0",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.bass.1": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.bass.1",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/bass1",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.harmony.1": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.harmony.1",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/harmony1",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.melody.1": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.melody.1",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/melody1",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.bass.2": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.bass.2",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/bass2",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.harmony.2": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.harmony.2",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/harmony2",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.melody.2": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.melody.2",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/melody2",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.bass.3": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.bass.3",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/bass3",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.harmony.3": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.harmony.3",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/harmony3",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.melody.3": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.melody.3",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/melody3",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.bass.4": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.bass.4",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/bass4",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.harmony.4": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.harmony.4",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/harmony4",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.melody.4": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.melody.4",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/melody4",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.bass.5": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.bass.5",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/bass5",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.harmony.5": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.harmony.5",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/harmony5",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.melody.5": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.melody.5",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/melody5",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.bass.6": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.bass.6",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/bass6",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.harmony.6": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.harmony.6",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/harmony6",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.melody.6": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.melody.6",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/melody6",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.bass.7": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.bass.7",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/bass7",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.harmony.7": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.harmony.7",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/harmony7",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.melody.7": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.melody.7",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/melody7",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.bass.8": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.bass.8",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/bass8",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.harmony.8": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.harmony.8",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/harmony8",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.melody.8": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.melody.8",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/melody8",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.bass.9": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.bass.9",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/bass9",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.harmony.9": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.harmony.9",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/harmony9",
+        "stream": false
+      }
+    ]
+  },
+  "gold_horn.melody.9": {
+    "subtitle": "subtitles.vanillaadditions.gold_horn.melody.9",
+    "sounds": [
+      {
+        "name": "vanillaadditions:gold_horn/melody9",
+        "stream": false
+      }
+    ]
+  }
+}

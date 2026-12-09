@@ -36,7 +36,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.getRK(ModBlocks.TERRACOTTA_SHINGLES.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.LEAD_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.DEEPSLATE_LEAD_ORE.get().asItem()))
-                .add(ModItems.getRK(ModBlocks.RAW_LEAD_BLOCK.get().asItem()));
+                .add(ModItems.getRK(ModBlocks.RAW_LEAD_BLOCK.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.JADE_ORE.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.DEEPSLATE_JADE_ORE.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.RAW_JADE_BLOCK.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.ALUMINIUM_ORE.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.RAW_ALUMINIUM_BLOCK.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.ALUMINIUM_BLOCK.get().asItem()));
         // Comportamiento normal (regular)
         tag(ItemTags.create(
                 Identifier.withDefaultNamespace("sulfur_cube_archetype/regular")
@@ -44,7 +51,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.getRK(ModBlocks.TERRACOTTA_BRICKS.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.LEAD_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.DEEPSLATE_LEAD_ORE.get().asItem()))
-                .add(ModItems.getRK(ModBlocks.RAW_LEAD_BLOCK.get().asItem()));
+                .add(ModItems.getRK(ModBlocks.RAW_LEAD_BLOCK.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.JADE_ORE.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.DEEPSLATE_JADE_ORE.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.RAW_JADE_BLOCK.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.ALUMINIUM_ORE.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.RAW_ALUMINIUM_BLOCK.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.ALUMINIUM_BLOCK.get().asItem()));
 
         /* ======================================================= */
         /* SULFUR CUBE - TERRACOTTA BRICKS */

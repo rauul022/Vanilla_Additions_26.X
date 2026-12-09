@@ -3,8 +3,14 @@ package com.ragon.vanillaadditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.block.custom.CornCrop;
 import com.ragon.vanillaadditions.block.entity.ModBlockEntities;
+import com.ragon.vanillaadditions.component.UpdateComponents;
 import com.ragon.vanillaadditions.creativemodetab.ModCreativeModeTabs;
+import com.ragon.vanillaadditions.effect.ModEffects;
+import com.ragon.vanillaadditions.event.ButterEvents;
+import com.ragon.vanillaadditions.event.InsomniaEvents;
 import com.ragon.vanillaadditions.item.ModItems;
+import com.ragon.vanillaadditions.recipe.CoffeeRecipe;
+import com.ragon.vanillaadditions.sound.ModSounds;
 import net.minecraft.world.item.CreativeModeTabs;
 import org.slf4j.Logger;
 
@@ -63,6 +69,16 @@ public class VanillaAdditions {
     public VanillaAdditions(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
+
+        // Otros
+        ModEffects.register(modEventBus);
+        ModSounds.register(modEventBus);
+        UpdateComponents.register(modEventBus);
+        CoffeeRecipe.register(modEventBus);
+        NeoForge.EVENT_BUS.addListener(InsomniaEvents::onPhantoms);
+        NeoForge.EVENT_BUS.addListener(InsomniaEvents::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(ButterEvents::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(ButterEvents::onEntityTick);
 
         // Register the Deferred Register to the mod event bus so items get registered
         ModItems.register(modEventBus);
