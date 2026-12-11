@@ -14,10 +14,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 
 public class AlloyFurnaceBlock extends HorizontalDirectionalBlock {
 
-    // ========================================
     // CODEC
-    // ========================================
-
     public static final MapCodec<AlloyFurnaceBlock> CODEC =
             simpleCodec(AlloyFurnaceBlock::new);
 
@@ -26,11 +23,7 @@ public class AlloyFurnaceBlock extends HorizontalDirectionalBlock {
         return CODEC;
     }
 
-
-    // ========================================
     // CONSTRUCTOR
-    // ========================================
-
     public AlloyFurnaceBlock(BlockBehaviour.Properties properties) {
         super(properties);
 
@@ -41,11 +34,7 @@ public class AlloyFurnaceBlock extends HorizontalDirectionalBlock {
         );
     }
 
-
-    // ========================================
     // BLOCKSTATE
-    // ========================================
-
     @Override
     protected void createBlockStateDefinition(
             StateDefinition.Builder<Block, BlockState> builder
@@ -53,11 +42,7 @@ public class AlloyFurnaceBlock extends HorizontalDirectionalBlock {
         builder.add(FACING);
     }
 
-
-    // ========================================
     // COLOCACIÓN
-    // ========================================
-
     @Override
     public BlockState getStateForPlacement(
             BlockPlaceContext context
@@ -69,11 +54,7 @@ public class AlloyFurnaceBlock extends HorizontalDirectionalBlock {
                 );
     }
 
-
-    // ========================================
     // ROTACIÓN
-    // ========================================
-
     @Override
     protected BlockState rotate(
             BlockState state,
@@ -85,11 +66,7 @@ public class AlloyFurnaceBlock extends HorizontalDirectionalBlock {
         );
     }
 
-
-    // ========================================
     // MIRROR
-    // ========================================
-
     @Override
     protected BlockState mirror(
             BlockState state,

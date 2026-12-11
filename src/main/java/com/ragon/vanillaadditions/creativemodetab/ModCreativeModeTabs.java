@@ -124,7 +124,7 @@ public class ModCreativeModeTabs {
                     .icon(() -> new ItemStack(ModItems.CABBAGE.get()))
                     .title(Component.translatable("creativetab.vanillaadditions.farming"))
                     .displayItems((parameters, output) -> {
-                        // Crops, crates and wild plants
+                        // Crops and seeds
                         output.accept(ModItems.CABBAGE.get());
                         output.accept(ModItems.CABBAGE_SEEDS.get());
                         output.accept(ModItems.RICE.get());
@@ -138,6 +138,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ROTTEN_TOMATO.get());
                         output.accept(ModItems.CAULIFLOWER.get());
                         output.accept(ModItems.CAULIFLOWER_SEEDS.get());
+                        output.accept(ModItems.COFFEE_CHERRY.get());
+
+                        // Crates and fruit blocks
                         output.accept(ModBlocks.POTATO_CRATE.get());
                         output.accept(ModBlocks.CARROT_CRATE.get());
                         output.accept(ModBlocks.BEETROOT_CRATE.get());
@@ -146,10 +149,14 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.TOMATO_CRATE.get());
                         output.accept(ModBlocks.CORN_CRATE.get());
                         output.accept(ModBlocks.RICE_BAG.get());
+                        output.accept(ModBlocks.COFFEE_BEAN_BAG.get());
+                        output.accept(ModBlocks.COFFEE_ROAST_BAG.get());
                         output.accept(ModBlocks.APPLE_BLOCK.get());
                         output.accept(ModBlocks.GOLDEN_APPLE_BLOCK.get());
                         output.accept(ModBlocks.ORANGE_BLOCK.get());
                         output.accept(ModBlocks.PEAR_BLOCK.get());
+
+                        // Wild plants
                         output.accept(ModBlocks.WILD_CARROTS.get());
                         output.accept(ModBlocks.WILD_POTATOES.get());
                         output.accept(ModBlocks.WILD_BEETROOTS.get());
@@ -159,7 +166,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.WILD_TOMATOES.get());
                         output.accept(ModItems.WILD_RICE.get());
 
-                        // Food, fruits, flowers and coffee
+                        // Food and fruits
                         output.accept(ModItems.FRIED_EGG.get());
                         output.accept(ModItems.BLUE_BERRIES.get());
                         output.accept(ModItems.FOUL_BERRIES.get());
@@ -174,25 +181,31 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.APPLE_LEAVES.get());
                         output.accept(ModBlocks.PEAR_LEAVES.get());
                         output.accept(ModBlocks.ORANGE_LEAVES.get());
+
+                        // Flowers
                         output.accept(ModBlocks.DAHLIA.get());
                         output.accept(ModBlocks.BLACK_DAHLIA.get());
-                        output.accept(ModItems.SALT.get());
-                        output.accept(ModItems.CARAMEL.get());
+
+                        // Coffee
                         output.accept(ModItems.COFFEE_BEANS.get());
                         output.accept(ModItems.COFFEE_BEANS_ROASTED.get());
                         output.accept(ModItems.COFFEE_POWDER.get());
-                        output.accept(ModItems.BUTTER.get());
+                        output.accept(ModItems.MUG.get());
+                        output.accept(ModItems.COFFEE_MUG.get());
+
+                        // Caramel
+                        output.accept(ModItems.SALT.get());
+                        output.accept(ModItems.CARAMEL.get());
                         output.accept(ModItems.CARAMELIZED_APPLE.get());
+
+                        // Chocolate
+                        output.accept(ModItems.BUTTER.get());
                         output.accept(ModItems.DARK_CHOCOLATE.get());
                         output.accept(ModItems.MILK_CHOCOLATE.get());
                         output.accept(ModItems.WHITE_CHOCOLATE.get());
                         output.accept(ModItems.CHOCOLATE_COOKIE.get());
-                        output.accept(ModItems.MUG.get());
-                        output.accept(ModItems.COFFEE_MUG.get());
-                        output.accept(ModBlocks.COFFEE_BEAN_BAG.get());
-                        output.accept(ModBlocks.COFFEE_ROAST_BAG.get());
                         output.accept(ModItems.CHOCOLATE_CAKE.get());
-                        output.accept(ModItems.COFFEE_CHERRY.get());
+
                     }).build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BUILDING_BLOCKS_TAB =
@@ -201,6 +214,8 @@ public class ModCreativeModeTabs {
                     .icon(() -> new ItemStack(ModBlocks.ANDESITE_BRICKS.get()))
                     .title(Component.translatable("creativetab.vanillaadditions.building_blocks"))
                     .displayItems((parameters, output) -> {
+
+                        // Andesite
                         output.accept(ModBlocks.ANDESITE_BRICKS.get());
                         output.accept(ModBlocks.ANDESITE_BRICK_STAIRS.get());
                         output.accept(ModBlocks.ANDESITE_BRICK_WALL.get());
@@ -209,6 +224,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.CRACKED_ANDESITE_BRICKS.get());
                         output.accept(ModBlocks.MOSSY_ANDESITE_BRICKS.get());
                         output.accept(ModBlocks.ANDESITE_PILLAR.get());
+
+                        // Diorite
                         output.accept(ModBlocks.DIORITE_BRICKS.get());
                         output.accept(ModBlocks.DIORITE_BRICK_STAIRS.get());
                         output.accept(ModBlocks.DIORITE_BRICK_WALL.get());
@@ -217,6 +234,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.CRACKED_DIORITE_BRICKS.get());
                         output.accept(ModBlocks.MOSSY_DIORITE_BRICKS.get());
                         output.accept(ModBlocks.DIORITE_PILLAR.get());
+
+                        // Granite
                         output.accept(ModBlocks.GRANITE_BRICKS.get());
                         output.accept(ModBlocks.GRANITE_BRICK_STAIRS.get());
                         output.accept(ModBlocks.GRANITE_BRICK_WALL.get());
@@ -225,12 +244,17 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.CRACKED_GRANITE_BRICKS.get());
                         output.accept(ModBlocks.MOSSY_GRANITE_BRICKS.get());
                         output.accept(ModBlocks.GRANITE_PILLAR.get());
+
+                        // Log Walls
                         ModBlocks.LOG_WALLS.values().forEach(wall -> output.accept(wall.get()));
+
+                        // Metal Framed Glass
                         output.accept(ModBlocks.METAL_FRAMED_GLASS.get());
                         output.accept(ModBlocks.TINTED_METAL_FRAMED_GLASS.get());
                         for (DyeColor color : COLOR_ORDER) output.accept(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get());
                         output.accept(ModBlocks.METAL_FRAMED_GLASS_PANE.get());
                         for (DyeColor color : COLOR_ORDER) output.accept(ModBlocks.COLOURED_METAL_FRAMED_GLASS_PANES.get(color).get());
+
                     }).build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TERRACOTTA_TAB =
@@ -262,6 +286,7 @@ public class ModCreativeModeTabs {
                             output.accept(ModBlocks.COLOURED_TERRACOTTA_BRICK_WALLS.get(color).get());
                             output.accept(ModBlocks.COLOURED_TERRACOTTA_SHINGLES.get(color).get());
                         }
+
                     }).build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CHALK_TAB =
@@ -293,6 +318,7 @@ public class ModCreativeModeTabs {
                         for (DyeColor color : DyeColor.values()) {
                             addChalkSet(output, ModBlocks.COLOURED_CHALK_TILES.get(color));
                         }
+
                     }).build());
 
     public static void register(IEventBus eventBus) {

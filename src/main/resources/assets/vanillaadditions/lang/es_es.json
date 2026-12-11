@@ -12,6 +12,8 @@
   "block.vanillaadditions.raw_aluminium_block": "Bloque de aluminio en bruto",
   "item.vanillaadditions.aluminium_nugget": "Pepita de aluminio",
   "block.vanillaadditions.aluminium_block": "Bloque de aluminio",
+
+
   "block.vanillaadditions.andesite_bricks": "Ladrillos de andesita",
   "block.vanillaadditions.andesite_brick_stairs": "Escaleras de ladrillos de andesita",
   "block.vanillaadditions.andesite_brick_wall": "Muro de ladrillos de andesita",
@@ -36,10 +38,14 @@
   "block.vanillaadditions.cracked_granite_bricks": "Ladrillos de granito agrietados",
   "block.vanillaadditions.mossy_granite_bricks": "Ladrillos de granito musgosos",
   "block.vanillaadditions.granite_pillar": "Pilar de granito",
+
+
   "block.vanillaadditions.chiseled_amethyst": "Amatista cincelada",
   "block.vanillaadditions.chiseled_ruby": "Rubí cincelado",
   "block.vanillaadditions.chiseled_morion": "Morión cincelado",
   "block.vanillaadditions.chiseled_sapphire": "Zafiro cincelado",
+
+
   "item.vanillaadditions.salt": "Sal",
   "item.vanillaadditions.caramel": "Caramelo",
   "item.vanillaadditions.coffee_beans": "Granos de café",
@@ -61,6 +67,8 @@
   "block.vanillaadditions.coffee_plant": "Cafeto",
   "item.vanillaadditions.coffee_cherry": "Cereza de café",
   "block.vanillaadditions.butter_layer": "Capa de mantequilla",
+
+
   "instrument.vanillaadditions.gold_horn.0": "Great Sky Falling",
   "subtitles.vanillaadditions.gold_horn.bass.0": "Cuerno de oro: Great Sky Falling (bajo)",
   "subtitles.vanillaadditions.gold_horn.harmony.0": "Cuerno de oro: Great Sky Falling (armonía)",
@@ -102,6 +110,8 @@
   "subtitles.vanillaadditions.gold_horn.harmony.9": "Cuerno de oro: Sweet Moon Love (armonía)",
   "subtitles.vanillaadditions.gold_horn.melody.9": "Cuerno de oro: Sweet Moon Love (melodía)",
   "item.vanillaadditions.gold_horn.variant": "Cuerno de oro — %s",
+
+
   "effect.vanillaadditions.insomnia": "Insomnio",
   "creativetab.vanillaadditions.vanilla_additions_items": "Vanilla Additions",
   "creativetab.vanillaadditions.farming": "Vanilla Additions - Agricultura y comida",

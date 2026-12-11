@@ -8,12 +8,18 @@ import net.minecraft.world.level.block.state.BlockState;
 
 // MultifaceBlock already handles support, neighbour updates, rotation and mirroring.
 public class ButterLayerBlock extends MultifaceBlock {
+
+    // CODEC
     public static final MapCodec<ButterLayerBlock> CODEC = simpleCodec(ButterLayerBlock::new);
-    public ButterLayerBlock(Properties properties) { super(properties); }
+
     @Override protected MapCodec<ButterLayerBlock> codec() { return CODEC; }
     public static boolean hasFace(BlockState s, Direction d) {
         return s.getBlock() instanceof ButterLayerBlock && s.getValue(getFaceProperty(d));
     }
-    // As with chalk, a normal block placement must not silently replace the coating.
+
+    // CONSTRUCTOR
+    public ButterLayerBlock(Properties properties) { super(properties); }
+
+    // A normal block placement must not silently replace the coating.
     @Override protected boolean canBeReplaced(BlockState s, BlockPlaceContext c) { return false; }
 }

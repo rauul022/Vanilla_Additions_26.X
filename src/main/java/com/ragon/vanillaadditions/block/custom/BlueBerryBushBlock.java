@@ -21,10 +21,7 @@ public class BlueBerryBushBlock extends SweetBerryBushBlock {
         super(properties);
     }
 
-    /* ======================================================= */
-    /* PICK BLOCK                                              */
-    /* ======================================================= */
-
+    // PICK BLOCK
     @Override
     protected ItemStack getCloneItemStack(
             LevelReader level,
@@ -35,10 +32,7 @@ public class BlueBerryBushBlock extends SweetBerryBushBlock {
         return new ItemStack(ModItems.BLUE_BERRIES.get());
     }
 
-    /* ======================================================= */
-    /* HARVEST BERRIES                                         */
-    /* ======================================================= */
-
+    // HARVEST BERRIES
     @Override
     protected InteractionResult useWithoutItem(
             BlockState state,

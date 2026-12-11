@@ -12,6 +12,8 @@
   "block.vanillaadditions.raw_aluminium_block": "Block of Raw Aluminium",
   "item.vanillaadditions.aluminium_nugget": "Aluminium Nugget",
   "block.vanillaadditions.aluminium_block": "Block of Aluminium",
+
+
   "block.vanillaadditions.andesite_bricks": "Andesite Bricks",
   "block.vanillaadditions.andesite_brick_stairs": "Andesite Brick Stairs",
   "block.vanillaadditions.andesite_brick_wall": "Andesite Brick Wall",
@@ -36,10 +38,14 @@
   "block.vanillaadditions.cracked_granite_bricks": "Cracked Granite Bricks",
   "block.vanillaadditions.mossy_granite_bricks": "Mossy Granite Bricks",
   "block.vanillaadditions.granite_pillar": "Granite Pillar",
+
+
   "block.vanillaadditions.chiseled_amethyst": "Chiseled Amethyst",
   "block.vanillaadditions.chiseled_ruby": "Chiseled Ruby",
   "block.vanillaadditions.chiseled_morion": "Chiseled Morion",
   "block.vanillaadditions.chiseled_sapphire": "Chiseled Sapphire",
+
+
   "item.vanillaadditions.salt": "Salt",
   "item.vanillaadditions.caramel": "Caramel",
   "item.vanillaadditions.coffee_beans": "Coffee Beans",
@@ -61,6 +67,8 @@
   "block.vanillaadditions.coffee_plant": "Coffee Plant",
   "item.vanillaadditions.coffee_cherry": "Coffee Cherry",
   "block.vanillaadditions.butter_layer": "Butter Layer",
+
+
   "instrument.vanillaadditions.gold_horn.0": "Great Sky Falling",
   "subtitles.vanillaadditions.gold_horn.bass.0": "Gold Horn plays Great Sky Falling (bass)",
   "subtitles.vanillaadditions.gold_horn.harmony.0": "Gold Horn plays Great Sky Falling (harmony)",
@@ -102,6 +110,8 @@
   "subtitles.vanillaadditions.gold_horn.harmony.9": "Gold Horn plays Sweet Moon Love (harmony)",
   "subtitles.vanillaadditions.gold_horn.melody.9": "Gold Horn plays Sweet Moon Love (melody)",
   "item.vanillaadditions.gold_horn.variant": "Gold Horn — %s",
+
+
   "effect.vanillaadditions.insomnia": "Insomnia",
   "creativetab.vanillaadditions.vanilla_additions_items": "Vanilla Additions",
   "creativetab.vanillaadditions.farming": "Vanilla Additions - Farming & Food",
