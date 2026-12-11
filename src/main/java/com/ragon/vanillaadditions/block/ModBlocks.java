@@ -978,6 +978,13 @@ public class ModBlocks {
     public static final DeferredBlock<WallBlock> STRIPPED_PALE_OAK_LOG_WALL =
             registerLogWall(Blocks.STRIPPED_PALE_OAK_LOG);
 
+    /* POPLAR */
+    public static final DeferredBlock<WallBlock> POPLAR_LOG_WALL =
+            registerLogWall(Blocks.POPLAR_LOG);
+
+    public static final DeferredBlock<WallBlock> STRIPPED_POPLAR_LOG_WALL =
+            registerLogWall(Blocks.STRIPPED_POPLAR_LOG);
+
     /* CRIMSON */
     public static final DeferredBlock<WallBlock> CRIMSON_STEM_WALL =
             registerLogWall(Blocks.CRIMSON_STEM);
