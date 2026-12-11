@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'idea'
 }
 
@@ -181,4 +181,9 @@ idea {
         downloadSources = true
         downloadJavadoc = true
     }
+}
+
+// Mostrar todos los errores que aparecen
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += ['-Xmaxerrs', '10000']
 }
