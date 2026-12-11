@@ -1,7 +1,5 @@
 package com.ragon.vanillaadditions.block.custom;
 
-import com.mojang.serialization.MapCodec;
-
 import com.ragon.vanillaadditions.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,16 +15,8 @@ import net.minecraft.tags.FluidTags;
 
 public class RubyBuddingBlock extends AmethystBlock {
 
-    public static final MapCodec<RubyBuddingBlock> CODEC =
-            simpleCodec(RubyBuddingBlock::new);
-
     public RubyBuddingBlock(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<? extends RubyBuddingBlock> codec() {
-        return CODEC;
     }
 
     @Override

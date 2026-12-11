@@ -98,16 +98,16 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         /* METAL FRAMED GLASS - ITEM TAGS */
         /* ======================================================= */
         // Normal glass
-        tag(Tags.Items.GLASS_BLOCKS).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS.get().asItem()));
-        tag(Tags.Items.GLASS_BLOCKS_COLORLESS).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS.get().asItem()));
-        tag(Tags.Items.GLASS_PANES).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS_PANE.get().asItem()));
-        tag(Tags.Items.GLASS_PANES_COLORLESS).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS_PANE.get().asItem()));
+        tag(Tags.BlockItems.GLASS_BLOCKS.item()).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS.get().asItem()));
+        tag(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item()).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS.get().asItem()));
+        tag(Tags.BlockItems.GLASS_PANES.item()).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS_PANE.get().asItem()));
+        tag(Tags.BlockItems.GLASS_PANES_COLORLESS.item()).add(ModItems.getRK(ModBlocks.METAL_FRAMED_GLASS_PANE.get().asItem()));
         // Tinted glass
-        tag(Tags.Items.GLASS_BLOCKS_TINTED).add(ModItems.getRK(ModBlocks.TINTED_METAL_FRAMED_GLASS.get().asItem()));
+        tag(Tags.BlockItems.GLASS_BLOCKS_TINTED.item()).add(ModItems.getRK(ModBlocks.TINTED_METAL_FRAMED_GLASS.get().asItem()));
         // Coloured glass
         for (DyeColor color : DyeColor.values()) {
-            tag(Tags.Items.GLASS_BLOCKS).add(ModItems.getRK(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get().asItem()));
-            tag(Tags.Items.GLASS_PANES).add(ModItems.getRK(ModBlocks.COLOURED_METAL_FRAMED_GLASS_PANES.get(color).get().asItem()));
+            tag(Tags.BlockItems.GLASS_BLOCKS.item()).add(ModItems.getRK(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get().asItem()));
+            tag(Tags.BlockItems.GLASS_PANES.item()).add(ModItems.getRK(ModBlocks.COLOURED_METAL_FRAMED_GLASS_PANES.get(color).get().asItem()));
         }
     }
 }

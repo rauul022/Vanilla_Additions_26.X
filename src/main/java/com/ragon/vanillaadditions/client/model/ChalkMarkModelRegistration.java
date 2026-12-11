@@ -3,7 +3,8 @@ package com.ragon.vanillaadditions.client.model;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(
         modid = "vanillaadditions",
@@ -13,14 +14,12 @@ public class ChalkMarkModelRegistration {
 
     @SubscribeEvent
     public static void registerBlockStateModels(
-            RegisterBlockStateModels event
+            RegisterEvent event
     ) {
-
-        event.registerModel(
-
+        event.register(
+                NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_TYPE,
                 ChalkMarkModel.ID,
-
-                ChalkMarkModel.Unbaked.CODEC
+                () -> ChalkMarkModel.Unbaked.CODEC
         );
     }
 }

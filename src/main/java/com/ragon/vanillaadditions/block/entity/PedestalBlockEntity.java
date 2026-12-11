@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderGetter;
 
 public class PedestalBlockEntity extends BlockEntity {
 
@@ -121,8 +122,8 @@ public class PedestalBlockEntity extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag(
-            HolderLookup.Provider registries) {
-
+            HolderGetter.Provider registries
+    ) {
         return saveWithoutMetadata(registries);
     }
 

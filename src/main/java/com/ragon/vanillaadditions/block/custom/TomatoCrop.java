@@ -1,6 +1,5 @@
 package com.ragon.vanillaadditions.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import com.ragon.vanillaadditions.item.ModItems;
 
 import net.minecraft.core.BlockPos;
@@ -18,9 +17,6 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public class TomatoCrop extends CropBase {
 
-    public static final MapCodec<TomatoCrop> CODEC =
-            simpleCodec(TomatoCrop::new);
-
     public static final IntegerProperty AGE =
             IntegerProperty.create("age", 0, 7);
 
@@ -31,11 +27,6 @@ public class TomatoCrop extends CropBase {
                 stateDefinition.any()
                         .setValue(AGE, 0)
         );
-    }
-
-    @Override
-    public MapCodec<TomatoCrop> codec() {
-        return CODEC;
     }
 
     @Override

@@ -1,6 +1,5 @@
 package com.ragon.vanillaadditions.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import com.ragon.vanillaadditions.block.entity.ChalkMarkBlockEntity;
 import com.ragon.vanillaadditions.item.custom.ChalkStickItem;
 
@@ -24,16 +23,8 @@ import net.minecraft.world.phys.Vec3;
 public class ChalkMarkBlock extends MultifaceBlock
         implements EntityBlock {
 
-    public static final MapCodec<ChalkMarkBlock> CODEC =
-            simpleCodec(ChalkMarkBlock::new);
-
     public ChalkMarkBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<ChalkMarkBlock> codec() {
-        return CODEC;
     }
 
     /* ======================================================= */

@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.util.Prediction;
 
 public class PedestalBlock extends Block implements EntityBlock {
 
@@ -97,7 +98,10 @@ public class PedestalBlock extends Block implements EntityBlock {
 
                         // Return to inventory or drop on ground
                         player.getInventory()
-                                .placeItemBackInInventory(previousItem);
+                                .placeItemBackInInventory(
+                                        previousItem,
+                                        Prediction.SERVER_ONLY
+                                );
                     }
                 }
             }

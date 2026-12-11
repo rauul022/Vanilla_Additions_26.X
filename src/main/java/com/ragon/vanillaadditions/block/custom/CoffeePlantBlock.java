@@ -1,6 +1,5 @@
 package com.ragon.vanillaadditions.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,7 +26,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class CoffeePlantBlock extends DoublePlantBlock implements BonemealableBlock {
-    public static final MapCodec<CoffeePlantBlock> CODEC = simpleCodec(CoffeePlantBlock::new);
     public static final int MAX_AGE = 6, DOUBLE_HEIGHT_AGE = 3, RESET_AGE = 3;
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, MAX_AGE);
     private static final VoxelShape SMALL = Block.box(3, 0, 3, 13, 8, 13);
@@ -38,7 +36,6 @@ public class CoffeePlantBlock extends DoublePlantBlock implements BonemealableBl
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(AGE, 0).setValue(HALF, DoubleBlockHalf.LOWER));
     }
-    @Override public MapCodec<CoffeePlantBlock> codec() { return CODEC; }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder); builder.add(AGE);
     }
@@ -93,13 +90,35 @@ public class CoffeePlantBlock extends DoublePlantBlock implements BonemealableBl
     @Override protected void randomTick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) {
         if (lower(s) && r.nextInt(5)==0 && l.getMaxLocalRawBrightness(p.above())>=9) grow(l,p,s);
     }
-    @Override public boolean isValidBonemealTarget(LevelReader l, BlockPos p, BlockState s) {
-        BlockPos r=root(p,s); return canGrow(l,r,l.getBlockState(r));
+
+    @Override
+    public boolean isValidBonemealTarget(
+            LevelReader l, BlockPos p, BlockState s,
+            BonemealSource source
+    ) {
+        BlockPos r = root(p, s);
+        return canGrow(l, r, l.getBlockState(r));
     }
-    @Override public boolean isBonemealSuccess(Level l, RandomSource random, BlockPos p, BlockState s) { return true; }
-    @Override public void performBonemeal(ServerLevel l, RandomSource random, BlockPos p, BlockState s) {
-        BlockPos r=root(p,s); grow(l,r,l.getBlockState(r));
+
+    @Override
+    public boolean isBonemealSuccess(
+            Level l, RandomSource random,
+            BlockPos p, BlockState s,
+            BonemealSource source
+    ) {
+        return true;
     }
+
+    @Override
+    public void performBonemeal(
+            ServerLevel l, RandomSource random,
+            BlockPos p, BlockState s,
+            BonemealSource source
+    ) {
+        BlockPos r = root(p, s);
+        grow(l, r, l.getBlockState(r));
+    }
+
     @Override protected ItemStack getCloneItemStack(LevelReader l, BlockPos p, BlockState s, boolean includeData) {
         return new ItemStack(ModItems.COFFEE_CHERRY.get());
     }

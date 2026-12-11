@@ -1,8 +1,6 @@
 package com.ragon.vanillaadditions.block.custom;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.BlockPos;
@@ -22,6 +20,7 @@ import net.minecraft.world.level.block.TintedParticleLeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.util.Prediction;
 
 import net.minecraft.world.phys.BlockHitResult;
 
@@ -96,29 +95,6 @@ public class FruitLeavesBlock extends TintedParticleLeavesBlock {
             return name;
         }
     }
-
-
-    /* =================================================== */
-    /* CODEC */
-    /* =================================================== */
-
-    public static final MapCodec<FruitLeavesBlock> CODEC =
-            RecordCodecBuilder.mapCodec(instance ->
-                    instance.group(
-                            FruitType.CODEC
-                                    .fieldOf("fruit_type")
-                                    .forGetter(block -> block.fruitType),
-
-                            propertiesCodec()
-
-                    ).apply(instance, FruitLeavesBlock::new)
-            );
-
-    @Override
-    public MapCodec<FruitLeavesBlock> codec() {
-        return CODEC;
-    }
-
 
     /* =================================================== */
     /* CONSTRUCTOR */
@@ -196,7 +172,7 @@ public class FruitLeavesBlock extends TintedParticleLeavesBlock {
 
                 // Add the fruit to the player inventory
                 if (!player.getInventory().add(stack)) {
-                    player.drop(stack, false);
+                    player.drop(stack, false, Prediction.SERVER_ONLY);
                 }
             }
         }

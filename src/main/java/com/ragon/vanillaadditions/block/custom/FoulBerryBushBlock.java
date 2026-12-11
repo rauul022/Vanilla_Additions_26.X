@@ -1,6 +1,5 @@
 package com.ragon.vanillaadditions.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import com.ragon.vanillaadditions.item.ModItems;
 
 import net.minecraft.core.BlockPos;
@@ -20,10 +19,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -32,6 +28,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.level.block.BonemealSource;
 
 public class FoulBerryBushBlock extends DoublePlantBlock
         implements BonemealableBlock {
@@ -39,9 +36,6 @@ public class FoulBerryBushBlock extends DoublePlantBlock
     /* ======================================================= */
     /* CONSTANTS AND PROPERTIES                                */
     /* ======================================================= */
-
-    public static final MapCodec<FoulBerryBushBlock> CODEC =
-            simpleCodec(FoulBerryBushBlock::new);
 
     public static final int MAX_AGE = 5;
     public static final int DOUBLE_HEIGHT_AGE = 2;
@@ -79,11 +73,6 @@ public class FoulBerryBushBlock extends DoublePlantBlock
                         .setValue(AGE, 0)
                         .setValue(HALF, DoubleBlockHalf.LOWER)
         );
-    }
-
-    @Override
-    public MapCodec<FoulBerryBushBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -439,8 +428,9 @@ public class FoulBerryBushBlock extends DoublePlantBlock
     public boolean isValidBonemealTarget(
             LevelReader level,
             BlockPos pos,
-            BlockState state) {
-
+            BlockState state,
+            BonemealSource source
+    ) {
         BlockPos lowerPos = getLowerPos(pos, state);
 
         BlockState lowerState =
@@ -454,8 +444,9 @@ public class FoulBerryBushBlock extends DoublePlantBlock
             Level level,
             RandomSource random,
             BlockPos pos,
-            BlockState state) {
-
+            BlockState state,
+            BonemealSource source
+    ) {
         return true;
     }
 
@@ -464,8 +455,9 @@ public class FoulBerryBushBlock extends DoublePlantBlock
             ServerLevel level,
             RandomSource random,
             BlockPos pos,
-            BlockState state) {
-
+            BlockState state,
+            BonemealSource source
+    ) {
         BlockPos lowerPos = getLowerPos(pos, state);
 
         BlockState lowerState =

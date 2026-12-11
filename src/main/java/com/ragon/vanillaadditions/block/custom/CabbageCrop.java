@@ -1,15 +1,11 @@
 package com.ragon.vanillaadditions.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 public class CabbageCrop extends CropBase {
-
-    public static final MapCodec<CabbageCrop> CODEC =
-            simpleCodec(CabbageCrop::new);
 
     public static final IntegerProperty AGE =
             IntegerProperty.create("age", 0, 6);
@@ -21,11 +17,6 @@ public class CabbageCrop extends CropBase {
                 stateDefinition.any()
                         .setValue(AGE, 0)
         );
-    }
-
-    @Override
-    public MapCodec<CabbageCrop> codec() {
-        return CODEC;
     }
 
     @Override

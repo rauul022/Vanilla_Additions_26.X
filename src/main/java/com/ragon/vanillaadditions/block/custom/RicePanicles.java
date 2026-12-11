@@ -1,7 +1,5 @@
 package com.ragon.vanillaadditions.block.custom;
 
-import com.mojang.serialization.MapCodec;
-
 import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.item.ModItems;
 
@@ -30,9 +28,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class RicePanicles extends CropBase {
 
-    public static final MapCodec<RicePanicles> CODEC =
-            simpleCodec(RicePanicles::new);
-
     public static final IntegerProperty AGE =
             IntegerProperty.create("age", 0, 3);
 
@@ -43,11 +38,6 @@ public class RicePanicles extends CropBase {
                 stateDefinition.any()
                         .setValue(AGE, 0)
         );
-    }
-
-    @Override
-    public MapCodec<RicePanicles> codec() {
-        return CODEC;
     }
 
     @Override

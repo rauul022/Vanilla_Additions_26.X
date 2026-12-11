@@ -1,6 +1,5 @@
 package com.ragon.vanillaadditions.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import com.ragon.vanillaadditions.item.ModItems;
 
 import net.minecraft.core.BlockPos;
@@ -26,9 +25,6 @@ import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 
 public class CornCrop extends CropBase {
 
-    public static final MapCodec<CornCrop> CODEC =
-            simpleCodec(CornCrop::new);
-
     public static final IntegerProperty AGE =
             IntegerProperty.create("age", 0, 7);
 
@@ -43,11 +39,6 @@ public class CornCrop extends CropBase {
                         .setValue(AGE, 0)
                         .setValue(HALF, DoubleBlockHalf.LOWER)
         );
-    }
-
-    @Override
-    public MapCodec<CornCrop> codec() {
-        return CODEC;
     }
 
     @Override

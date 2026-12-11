@@ -126,8 +126,9 @@ public class PedestalBlockEntityRenderer implements
 
         /* ROTATION */
 
-        poseStack.mulPose(
-                Axis.YP.rotationDegrees(state.rotation)
+        poseStack.rotateDegrees(
+                Axis.YP,
+                state.rotation
         );
 
         /* SCALE */

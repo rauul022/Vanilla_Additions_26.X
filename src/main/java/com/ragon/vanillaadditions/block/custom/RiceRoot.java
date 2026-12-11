@@ -1,6 +1,5 @@
 package com.ragon.vanillaadditions.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import com.ragon.vanillaadditions.block.ModBlocks;
 
 import net.minecraft.core.BlockPos;
@@ -32,9 +31,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class RiceRoot extends CropBase {
 
-    public static final MapCodec<RiceRoot> CODEC =
-            simpleCodec(RiceRoot::new);
-
     public static final IntegerProperty AGE =
             IntegerProperty.create("age", 0, 4);
 
@@ -45,11 +41,6 @@ public class RiceRoot extends CropBase {
                 stateDefinition.any()
                         .setValue(AGE, 0)
         );
-    }
-
-    @Override
-    public MapCodec<RiceRoot> codec() {
-        return CODEC;
     }
 
     @Override
@@ -128,7 +119,7 @@ public class RiceRoot extends CropBase {
     @Override
     protected FluidState getFluidState(BlockState state) {
 
-        return Fluids.WATER.getSource(false);
+        return Fluids.WATER.getSource();
     }
 
     /* ======================================================= */

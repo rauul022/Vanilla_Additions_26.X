@@ -1,7 +1,5 @@
 package com.ragon.vanillaadditions.block.custom;
 
-import com.mojang.serialization.MapCodec;
-
 import com.ragon.vanillaadditions.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,16 +15,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class SapphireBuddingBlock extends AmethystBlock {
 
-    public static final MapCodec<SapphireBuddingBlock> CODEC =
-            simpleCodec(SapphireBuddingBlock::new);
-
     public SapphireBuddingBlock(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<? extends SapphireBuddingBlock> codec() {
-        return CODEC;
     }
 
     @Override

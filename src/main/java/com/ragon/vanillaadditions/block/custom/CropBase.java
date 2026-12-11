@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.level.block.BonemealSource;
 
 public abstract class CropBase extends Block
         implements BonemealableBlock {
@@ -135,7 +136,8 @@ public abstract class CropBase extends Block
     public boolean isValidBonemealTarget(
             LevelReader level,
             BlockPos pos,
-            BlockState state
+            BlockState state,
+            BonemealSource source
     ) {
         return canGrow(level, pos, state);
     }
@@ -145,7 +147,8 @@ public abstract class CropBase extends Block
             Level level,
             RandomSource random,
             BlockPos pos,
-            BlockState state
+            BlockState state,
+            BonemealSource source
     ) {
         return true;
     }
@@ -155,7 +158,8 @@ public abstract class CropBase extends Block
             ServerLevel level,
             RandomSource random,
             BlockPos pos,
-            BlockState state
+            BlockState state,
+            BonemealSource source
     ) {
         grow(level, pos, state);
     }

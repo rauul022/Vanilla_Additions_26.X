@@ -5,14 +5,11 @@ import com.ragon.vanillaadditions.block.custom.*;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.BeetrootBlock;
@@ -26,17 +23,23 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.Set;
 
 public class ModBlockLootTableProvider extends BlockLootSubProvider {
-    public ModBlockLootTableProvider(HolderLookup.Provider registries) {
-        super(Set.of(), FeatureFlags.REGISTRY.allFlags(),registries);
+    public ModBlockLootTableProvider(
+            LootTableSubProvider.Context output
+    ) {
+        super(
+                Set.of(),
+                FeatureFlags.REGISTRY.allFlags(),
+                output
+        );
     }
 
     @Override
@@ -129,11 +132,42 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.COFFEE_ROAST_BAG.get());
         add(ModBlocks.CHOCOLATE_CAKE.get(), LootTable.lootTable());
         add(ModBlocks.BUTTER_LAYER.get(), LootTable.lootTable());
-        add(ModBlocks.COFFEE_PLANT.get(), block -> applyExplosionDecay(block, LootTable.lootTable().withPool(LootPool.lootPool()
-                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CoffeePlantBlock.HALF, DoubleBlockHalf.LOWER).hasProperty(CoffeePlantBlock.AGE, CoffeePlantBlock.MAX_AGE)))
-                .add(LootItem.lootTableItem(ModItems.COFFEE_CHERRY.get()))
-                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4))))));
-
+        add(
+                ModBlocks.COFFEE_PLANT.get(),
+                block -> applyExplosionDecay(
+                        block,
+                        LootTable.lootTable()
+                                .withPool(
+                                        LootPool.lootPool()
+                                                .when(
+                                                        MatchBlock.blockMatches(
+                                                                this.blocks,
+                                                                block,
+                                                                StatePropertiesPredicate.Builder
+                                                                        .properties()
+                                                                        .hasProperty(
+                                                                                CoffeePlantBlock.HALF,
+                                                                                DoubleBlockHalf.LOWER
+                                                                        )
+                                                                        .hasProperty(
+                                                                                CoffeePlantBlock.AGE,
+                                                                                CoffeePlantBlock.MAX_AGE
+                                                                        )
+                                                        )
+                                                )
+                                                .add(
+                                                        LootItem.lootTableItem(
+                                                                ModItems.COFFEE_CHERRY.get()
+                                                        )
+                                                )
+                                                .apply(
+                                                        SetItemCountFunction.setCount(
+                                                                ContextIntProviders.between(2, 4)
+                                                        )
+                                                )
+                                )
+                )
+        );
 
 
 
@@ -496,7 +530,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                         ModBlocks.RUBY_CLUSTER.get(),
                         LootItem.lootTableItem(ModItems.RUBY_SHARD.get())
                                 .apply(SetItemCountFunction.setCount(
-                                        ConstantValue.exactly(4)
+                                        ContextIntProviders.exactly(4)
                                 ))
                 )
         );
@@ -520,7 +554,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                         ModBlocks.MORION_CLUSTER.get(),
                         LootItem.lootTableItem(ModItems.MORION_SHARD.get())
                                 .apply(SetItemCountFunction.setCount(
-                                        ConstantValue.exactly(4)
+                                        ContextIntProviders.exactly(4)
                                 ))
                 )
         );
@@ -544,7 +578,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                         ModBlocks.SAPPHIRE_CLUSTER.get(),
                         LootItem.lootTableItem(ModItems.SAPPHIRE_SHARD.get())
                                 .apply(SetItemCountFunction.setCount(
-                                        ConstantValue.exactly(4)
+                                        ContextIntProviders.exactly(4)
                                 ))
                 )
         );
@@ -668,18 +702,16 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     ) {
 
         LootItemCondition.Builder lowerHalf =
-                LootItemBlockStatePropertyCondition
-
-                        .hasBlockStateProperties(block)
-
-                        .setProperties(
-                                StatePropertiesPredicate.Builder
-                                        .properties()
-                                        .hasProperty(
-                                                DoublePlantBlock.HALF,
-                                                DoubleBlockHalf.LOWER
-                                        )
-                        );
+                MatchBlock.blockMatches(
+                        this.blocks,
+                        block,
+                        StatePropertiesPredicate.Builder
+                                .properties()
+                                .hasProperty(
+                                        DoublePlantBlock.HALF,
+                                        DoubleBlockHalf.LOWER
+                                )
+                );
 
         return LootTable.lootTable()
 
@@ -694,7 +726,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                                 LootPool.lootPool()
 
                                         .setRolls(
-                                                ConstantValue.exactly(1)
+                                                ContextIntProviders.exactly(1)
                                         )
 
                                         .when(lowerHalf)
@@ -723,7 +755,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                                 LootPool.lootPool()
 
                                         .setRolls(
-                                                ConstantValue.exactly(1)
+                                                ContextIntProviders.exactly(1)
                                         )
 
                                         .when(lowerHalf)
@@ -766,7 +798,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                                 LootPool.lootPool()
 
                                         .setRolls(
-                                                ConstantValue.exactly(1)
+                                                ContextIntProviders.exactly(1)
                                         )
 
                                         .when(
@@ -791,7 +823,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                                 LootPool.lootPool()
 
                                         .setRolls(
-                                                ConstantValue.exactly(1)
+                                                ContextIntProviders.exactly(1)
                                         )
 
                                         .when(
@@ -831,7 +863,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                                 LootPool.lootPool()
 
                                         .setRolls(
-                                                ConstantValue.exactly(1)
+                                                ContextIntProviders.exactly(1)
                                         )
 
                                         .when(mature)
@@ -843,7 +875,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
                                                         .apply(
                                                                 SetItemCountFunction.setCount(
-                                                                        UniformGenerator.between(1, 2)
+                                                                        ContextIntProviders.between(1, 2)
                                                                 )
                                                         )
                                         )
@@ -866,18 +898,16 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         /* LOWER HALF CONDITION */
 
         LootItemCondition.Builder lowerHalf =
-                LootItemBlockStatePropertyCondition
-
-                        .hasBlockStateProperties(block)
-
-                        .setProperties(
-                                StatePropertiesPredicate.Builder
-                                        .properties()
-                                        .hasProperty(
-                                                CornCrop.HALF,
-                                                DoubleBlockHalf.LOWER
-                                        )
-                        );
+                MatchBlock.blockMatches(
+                        this.blocks,
+                        block,
+                        StatePropertiesPredicate.Builder
+                                .properties()
+                                .hasProperty(
+                                        CornCrop.HALF,
+                                        DoubleBlockHalf.LOWER
+                                )
+                );
 
         /* MATURE CORN CONDITION */
 
@@ -901,7 +931,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                                 LootPool.lootPool()
 
                                         .setRolls(
-                                                ConstantValue.exactly(1)
+                                                ContextIntProviders.exactly(1)
                                         )
 
                                         .when(lowerHalf)
@@ -926,7 +956,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                                 LootPool.lootPool()
 
                                         .setRolls(
-                                                ConstantValue.exactly(1)
+                                                ContextIntProviders.exactly(1)
                                         )
 
                                         .when(lowerHalf)
@@ -939,7 +969,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
                                                         .apply(
                                                                 SetItemCountFunction.setCount(
-                                                                        UniformGenerator.between(1, 3)
+                                                                        ContextIntProviders.between(1, 3)
                                                                 )
                                                         )
                                         )
@@ -980,7 +1010,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                                         LootPool.lootPool()
 
                                                 .setRolls(
-                                                        ConstantValue.exactly(1)
+                                                        ContextIntProviders.exactly(1)
                                                 )
 
                                                 .when(mature.invert())
@@ -1000,7 +1030,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                                         LootPool.lootPool()
 
                                                 .setRolls(
-                                                        ConstantValue.exactly(1)
+                                                        ContextIntProviders.exactly(1)
                                                 )
 
                                                 .when(mature)
@@ -1010,7 +1040,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
                                                                 .apply(
                                                                         SetItemCountFunction.setCount(
-                                                                                UniformGenerator.between(2, 4)
+                                                                                ContextIntProviders.between(2, 4)
                                                                         )
                                                                 )
                                                 )
@@ -1030,7 +1060,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                             LootPool.lootPool()
 
                                     .setRolls(
-                                            ConstantValue.exactly(1)
+                                            ContextIntProviders.exactly(1)
                                     )
 
                                     .when(mature)
@@ -1040,7 +1070,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
                                                     .apply(
                                                             SetItemCountFunction.setCount(
-                                                                    UniformGenerator.between(1, 3)
+                                                                    ContextIntProviders.between(1, 3)
                                                             )
                                                     )
                                     )
@@ -1061,15 +1091,12 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
             IntegerProperty ageProperty,
             int age
     ) {
-
-        return LootItemBlockStatePropertyCondition
-                .hasBlockStateProperties(block)
-
-                .setProperties(
-                        StatePropertiesPredicate.Builder
-                                .properties()
-                                .hasProperty(ageProperty, age)
-                );
+        return MatchBlock.blockMatches(
+                this.blocks,
+                block,
+                StatePropertiesPredicate.Builder.properties()
+                        .hasProperty(ageProperty, age)
+        );
     }
 
 
@@ -1113,16 +1140,16 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
                             // Check growth stage
                             .when(
-                                    LootItemBlockStatePropertyCondition
-                                            .hasBlockStateProperties(block)
-                                            .setProperties(
-                                                    StatePropertiesPredicate.Builder
-                                                            .properties()
-                                                            .hasProperty(
-                                                                    BlueBerryBushBlock.AGE,
-                                                                    age
-                                                            )
-                                            )
+                                    MatchBlock.blockMatches(
+                                            this.blocks,
+                                            block,
+                                            StatePropertiesPredicate.Builder
+                                                    .properties()
+                                                    .hasProperty(
+                                                            BlueBerryBushBlock.AGE,
+                                                            age
+                                                    )
+                                    )
                             )
 
                             // Drop blueberries
@@ -1135,7 +1162,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                             // Set number of berries
                             .apply(
                                     SetItemCountFunction.setCount(
-                                            UniformGenerator.between(
+                                            ContextIntProviders.between(
                                                     age - 1,
                                                     age
                                             )
@@ -1145,9 +1172,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                             // Fortune enchantment
                             .apply(
                                     ApplyBonusCount.addUniformBonusCount(
-                                            registries
-                                                    .lookupOrThrow(Registries.ENCHANTMENT)
-                                                    .getOrThrow(Enchantments.FORTUNE)
+                                            this.enchantments.getOrThrow(Enchantments.FORTUNE)
                                     )
                             )
             );
@@ -1176,23 +1201,20 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                     LootPool.lootPool()
 
                             .when(
-                                    LootItemBlockStatePropertyCondition
-                                            .hasBlockStateProperties(block)
-
-                                            .setProperties(
-                                                    StatePropertiesPredicate.Builder
-                                                            .properties()
-
-                                                            .hasProperty(
-                                                                    FoulBerryBushBlock.AGE,
-                                                                    age
-                                                            )
-
-                                                            .hasProperty(
-                                                                    FoulBerryBushBlock.HALF,
-                                                                    DoubleBlockHalf.LOWER
-                                                            )
-                                            )
+                                    MatchBlock.blockMatches(
+                                            this.blocks,
+                                            block,
+                                            StatePropertiesPredicate.Builder
+                                                    .properties()
+                                                    .hasProperty(
+                                                            FoulBerryBushBlock.AGE,
+                                                            age
+                                                    )
+                                                    .hasProperty(
+                                                            FoulBerryBushBlock.HALF,
+                                                            DoubleBlockHalf.LOWER
+                                                    )
+                                    )
                             )
 
                             .add(
@@ -1203,7 +1225,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
                             .apply(
                                     SetItemCountFunction.setCount(
-                                            UniformGenerator.between(
+                                            ContextIntProviders.between(
                                                     minBerries,
                                                     maxBerries
                                             )
@@ -1219,12 +1241,34 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
 
 
-    protected LootTable.Builder createMultipleOreDrops(Block block, Item item, float minDrops, float maxDrops) {
-        HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-        return this.createSilkTouchDispatchTable(block, this.applyExplosionDecay(block,
-                LootItem.lootTableItem(item)
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(minDrops, maxDrops)))
-                        .apply(ApplyBonusCount.addOreBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))));
+    protected LootTable.Builder createMultipleOreDrops(
+            Block block,
+            Item item,
+            int minDrops,
+            int maxDrops
+    ) {
+        return this.createSilkTouchDispatchTable(
+                block,
+                this.applyExplosionDecay(
+                        block,
+                        LootItem.lootTableItem(item)
+                                .apply(
+                                        SetItemCountFunction.setCount(
+                                                ContextIntProviders.between(
+                                                        minDrops,
+                                                        maxDrops
+                                                )
+                                        )
+                                )
+                                .apply(
+                                        ApplyBonusCount.addOreBonusCount(
+                                                this.enchantments.getOrThrow(
+                                                        Enchantments.FORTUNE
+                                                )
+                                        )
+                                )
+                )
+        );
     }
 
     @Override

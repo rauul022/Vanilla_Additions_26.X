@@ -15,6 +15,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
@@ -31,19 +32,19 @@ public class ModBlocks {
     /* ======================================================= */
     public static final DeferredBlock<Block> LEAD_ORE = registerBlock("lead_ore",
             properties -> new DropExperienceBlock(UniformInt.of(3,5), properties.strength(5f)
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
     public static final DeferredBlock<Block> DEEPSLATE_LEAD_ORE = registerBlock("deepslate_lead_ore",
             properties -> new DropExperienceBlock(UniformInt.of(3,5), properties.strength(5f)
-                    .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
     public static final DeferredBlock<Block> RAW_LEAD_BLOCK = registerBlock("raw_lead_block",
             properties -> new Block(properties.strength(4f)
-                    .requiresCorrectToolForDrops().sound(SoundType.IRON)));
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.IRON)));
 
 
 
     public static final DeferredBlock<Block> PEDESTAL = registerBlock("pedestal",
             properties -> new PedestalBlock(properties.strength(2F).
-                    requiresCorrectToolForDrops().sound(SoundType.SOUL_SAND)));
+                    requiresCorrectToolForDrops().sound(BlockSoundSets.SOUL_SAND)));
 
 
 
@@ -55,7 +56,7 @@ public class ModBlocks {
                             .strength(0.5f)
                             .noOcclusion()
                             .noLootTable()
-                            .sound(SoundType.WOOL)
+                            .sound(BlockSoundSets.WOOL)
             );
 
 
@@ -70,7 +71,7 @@ public class ModBlocks {
                     properties -> properties
                             .strength(3.5f)
                             .requiresCorrectToolForDrops()
-                            .sound(SoundType.IRON)
+                            .sound(BlockSoundSets.IRON)
             );
 
 
@@ -95,8 +96,8 @@ public class ModBlocks {
                             .randomTicks()
                             .noCollision()
                             .noOcclusion()
-                            .sound(SoundType.SWEET_BERRY_BUSH)
-                            .pushReaction(PushReaction.DESTROY)
+                            .sound(BlockSoundSets.SWEET_BERRY_BUSH)
+                            .pushReaction(PushReaction.POPPED)
             );
 
     /* ======================================================= */
@@ -112,8 +113,8 @@ public class ModBlocks {
                             .randomTicks()
                             .noCollision()
                             .noOcclusion()
-                            .sound(SoundType.SWEET_BERRY_BUSH)
-                            .pushReaction(PushReaction.DESTROY)
+                            .sound(BlockSoundSets.SWEET_BERRY_BUSH)
+                            .pushReaction(PushReaction.POPPED)
             );
 
 
@@ -121,85 +122,85 @@ public class ModBlocks {
 
 
     // PENDIENTE RECOLOCAR
-    public static final DeferredBlock<Block> JADE_ORE = registerBlock("jade_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> JADE_ORE = registerBlock("jade_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<Block> DEEPSLATE_JADE_ORE = registerBlock("deepslate_jade_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+    public static final DeferredBlock<Block> DEEPSLATE_JADE_ORE = registerBlock("deepslate_jade_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
 
-    public static final DeferredBlock<Block> RAW_JADE_BLOCK = registerBlock("raw_jade_block", properties -> new Block(properties.strength(4f).requiresCorrectToolForDrops().sound(SoundType.IRON)));
+    public static final DeferredBlock<Block> RAW_JADE_BLOCK = registerBlock("raw_jade_block", properties -> new Block(properties.strength(4f).requiresCorrectToolForDrops().sound(BlockSoundSets.IRON)));
 
-    public static final DeferredBlock<Block> ALUMINIUM_ORE = registerBlock("aluminium_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> ALUMINIUM_ORE = registerBlock("aluminium_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<Block> DEEPSLATE_ALUMINIUM_ORE = registerBlock("deepslate_aluminium_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+    public static final DeferredBlock<Block> DEEPSLATE_ALUMINIUM_ORE = registerBlock("deepslate_aluminium_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
 
-    public static final DeferredBlock<Block> RAW_ALUMINIUM_BLOCK = registerBlock("raw_aluminium_block", properties -> new Block(properties.strength(4f).requiresCorrectToolForDrops().sound(SoundType.IRON)));
+    public static final DeferredBlock<Block> RAW_ALUMINIUM_BLOCK = registerBlock("raw_aluminium_block", properties -> new Block(properties.strength(4f).requiresCorrectToolForDrops().sound(BlockSoundSets.IRON)));
 
-    public static final DeferredBlock<Block> ALUMINIUM_BLOCK = registerBlock("aluminium_block", properties -> new Block(properties.mapColor(MapColor.METAL).strength(5f, 6f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> ALUMINIUM_BLOCK = registerBlock("aluminium_block", properties -> new Block(properties.mapColor(MapColor.METAL).strength(5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL)));
 
-    public static final DeferredBlock<Block> ANDESITE_BRICKS = registerBlock("andesite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> ANDESITE_BRICKS = registerBlock("andesite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<StairBlock> ANDESITE_BRICK_STAIRS = registerBlock("andesite_brick_stairs", properties -> new StairBlock(ANDESITE_BRICKS.get().defaultBlockState(), properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<StairBlock> ANDESITE_BRICK_STAIRS = registerBlock("andesite_brick_stairs", properties -> new StairBlock(ANDESITE_BRICKS.get().defaultBlockState(), properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<WallBlock> ANDESITE_BRICK_WALL = registerBlock("andesite_brick_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<WallBlock> ANDESITE_BRICK_WALL = registerBlock("andesite_brick_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<SlabBlock> ANDESITE_BRICK_SLAB = registerBlock("andesite_brick_slab", properties -> new SlabBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<SlabBlock> ANDESITE_BRICK_SLAB = registerBlock("andesite_brick_slab", properties -> new SlabBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<WallBlock> POLISHED_ANDESITE_WALL = registerBlock("polished_andesite_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<WallBlock> POLISHED_ANDESITE_WALL = registerBlock("polished_andesite_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<Block> CRACKED_ANDESITE_BRICKS = registerBlock("cracked_andesite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> CRACKED_ANDESITE_BRICKS = registerBlock("cracked_andesite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<Block> MOSSY_ANDESITE_BRICKS = registerBlock("mossy_andesite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> MOSSY_ANDESITE_BRICKS = registerBlock("mossy_andesite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<RotatedPillarBlock> ANDESITE_PILLAR = registerBlock("andesite_pillar", properties -> new RotatedPillarBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<RotatedPillarBlock> ANDESITE_PILLAR = registerBlock("andesite_pillar", properties -> new RotatedPillarBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<Block> DIORITE_BRICKS = registerBlock("diorite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> DIORITE_BRICKS = registerBlock("diorite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<StairBlock> DIORITE_BRICK_STAIRS = registerBlock("diorite_brick_stairs", properties -> new StairBlock(DIORITE_BRICKS.get().defaultBlockState(), properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<StairBlock> DIORITE_BRICK_STAIRS = registerBlock("diorite_brick_stairs", properties -> new StairBlock(DIORITE_BRICKS.get().defaultBlockState(), properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<WallBlock> DIORITE_BRICK_WALL = registerBlock("diorite_brick_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<WallBlock> DIORITE_BRICK_WALL = registerBlock("diorite_brick_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<SlabBlock> DIORITE_BRICK_SLAB = registerBlock("diorite_brick_slab", properties -> new SlabBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<SlabBlock> DIORITE_BRICK_SLAB = registerBlock("diorite_brick_slab", properties -> new SlabBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<WallBlock> POLISHED_DIORITE_WALL = registerBlock("polished_diorite_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<WallBlock> POLISHED_DIORITE_WALL = registerBlock("polished_diorite_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<Block> CRACKED_DIORITE_BRICKS = registerBlock("cracked_diorite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> CRACKED_DIORITE_BRICKS = registerBlock("cracked_diorite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<Block> MOSSY_DIORITE_BRICKS = registerBlock("mossy_diorite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> MOSSY_DIORITE_BRICKS = registerBlock("mossy_diorite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<RotatedPillarBlock> DIORITE_PILLAR = registerBlock("diorite_pillar", properties -> new RotatedPillarBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<RotatedPillarBlock> DIORITE_PILLAR = registerBlock("diorite_pillar", properties -> new RotatedPillarBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<Block> GRANITE_BRICKS = registerBlock("granite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> GRANITE_BRICKS = registerBlock("granite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<StairBlock> GRANITE_BRICK_STAIRS = registerBlock("granite_brick_stairs", properties -> new StairBlock(GRANITE_BRICKS.get().defaultBlockState(), properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<StairBlock> GRANITE_BRICK_STAIRS = registerBlock("granite_brick_stairs", properties -> new StairBlock(GRANITE_BRICKS.get().defaultBlockState(), properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<WallBlock> GRANITE_BRICK_WALL = registerBlock("granite_brick_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<WallBlock> GRANITE_BRICK_WALL = registerBlock("granite_brick_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<SlabBlock> GRANITE_BRICK_SLAB = registerBlock("granite_brick_slab", properties -> new SlabBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<SlabBlock> GRANITE_BRICK_SLAB = registerBlock("granite_brick_slab", properties -> new SlabBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<WallBlock> POLISHED_GRANITE_WALL = registerBlock("polished_granite_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<WallBlock> POLISHED_GRANITE_WALL = registerBlock("polished_granite_wall", properties -> new WallBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<Block> CRACKED_GRANITE_BRICKS = registerBlock("cracked_granite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> CRACKED_GRANITE_BRICKS = registerBlock("cracked_granite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<Block> MOSSY_GRANITE_BRICKS = registerBlock("mossy_granite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<Block> MOSSY_GRANITE_BRICKS = registerBlock("mossy_granite_bricks", properties -> new Block(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<RotatedPillarBlock> GRANITE_PILLAR = registerBlock("granite_pillar", properties -> new RotatedPillarBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final DeferredBlock<RotatedPillarBlock> GRANITE_PILLAR = registerBlock("granite_pillar", properties -> new RotatedPillarBlock(properties.strength(1.5f, 6f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
-    public static final DeferredBlock<Block> CHISELED_AMETHYST = registerBlock("chiseled_amethyst", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+    public static final DeferredBlock<Block> CHISELED_AMETHYST = registerBlock("chiseled_amethyst", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
 
-    public static final DeferredBlock<Block> CHISELED_RUBY = registerBlock("chiseled_ruby", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+    public static final DeferredBlock<Block> CHISELED_RUBY = registerBlock("chiseled_ruby", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
 
-    public static final DeferredBlock<Block> CHISELED_MORION = registerBlock("chiseled_morion", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+    public static final DeferredBlock<Block> CHISELED_MORION = registerBlock("chiseled_morion", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
 
-    public static final DeferredBlock<Block> CHISELED_SAPPHIRE = registerBlock("chiseled_sapphire", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+    public static final DeferredBlock<Block> CHISELED_SAPPHIRE = registerBlock("chiseled_sapphire", properties -> new Block(properties.strength(1.5f).requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
 
-    public static final DeferredBlock<Block> COFFEE_BEAN_BAG = registerBlock("coffee_bean_bag", properties -> new Block(properties.strength(0.8f).sound(SoundType.WOOL)));
+    public static final DeferredBlock<Block> COFFEE_BEAN_BAG = registerBlock("coffee_bean_bag", properties -> new Block(properties.strength(0.8f).sound(BlockSoundSets.WOOL)));
 
-    public static final DeferredBlock<Block> COFFEE_ROAST_BAG = registerBlock("coffee_roast_bag", properties -> new Block(properties.strength(0.8f).sound(SoundType.WOOL)));
+    public static final DeferredBlock<Block> COFFEE_ROAST_BAG = registerBlock("coffee_roast_bag", properties -> new Block(properties.strength(0.8f).sound(BlockSoundSets.WOOL)));
 
-    public static final DeferredBlock<ChocolateCakeBlock> CHOCOLATE_CAKE = BLOCKS.registerBlock("chocolate_cake", ChocolateCakeBlock::new, p -> p.strength(0.5f).noOcclusion().sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<ChocolateCakeBlock> CHOCOLATE_CAKE = BLOCKS.registerBlock("chocolate_cake", ChocolateCakeBlock::new, p -> p.strength(0.5f).noOcclusion().sound(BlockSoundSets.WOOL).pushReaction(PushReaction.POPPED));
 
-    public static final DeferredBlock<CoffeePlantBlock> COFFEE_PLANT = BLOCKS.registerBlock("coffee_plant", CoffeePlantBlock::new, p -> p.mapColor(MapColor.PLANT).randomTicks().noCollision().noOcclusion().sound(SoundType.SWEET_BERRY_BUSH).pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<CoffeePlantBlock> COFFEE_PLANT = BLOCKS.registerBlock("coffee_plant", CoffeePlantBlock::new, p -> p.mapColor(MapColor.PLANT).randomTicks().noCollision().noOcclusion().sound(BlockSoundSets.SWEET_BERRY_BUSH).pushReaction(PushReaction.POPPED));
 
-    public static final DeferredBlock<ButterLayerBlock> BUTTER_LAYER = BLOCKS.registerBlock("butter_layer", ButterLayerBlock::new, p -> p.noCollision().noOcclusion().instabreak().sound(SoundType.SLIME_BLOCK).pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<ButterLayerBlock> BUTTER_LAYER = BLOCKS.registerBlock("butter_layer", ButterLayerBlock::new, p -> p.noCollision().noOcclusion().instabreak().sound(BlockSoundSets.SLIME_BLOCK).pushReaction(PushReaction.POPPED));
 
 
 
@@ -229,8 +230,8 @@ public class ModBlocks {
                                     .noOcclusion()
                                     .instabreak()
                                     .randomTicks()
-                                    .sound(SoundType.CROP)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .sound(BlockSoundSets.CROP)
+                                    .pushReaction(PushReaction.POPPED)
                     ));
 
     /* ======================================================= */
@@ -245,8 +246,8 @@ public class ModBlocks {
                                     .noOcclusion()
                                     .instabreak()
                                     .randomTicks()
-                                    .sound(SoundType.CROP)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .sound(BlockSoundSets.CROP)
+                                    .pushReaction(PushReaction.POPPED)
                     ));
 
     /* ======================================================= */
@@ -261,8 +262,8 @@ public class ModBlocks {
                                     .noOcclusion()
                                     .instabreak()
                                     .randomTicks()
-                                    .sound(SoundType.CROP)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .sound(BlockSoundSets.CROP)
+                                    .pushReaction(PushReaction.POPPED)
                     ));
 
     /* ======================================================= */
@@ -277,8 +278,8 @@ public class ModBlocks {
                                     .noOcclusion()
                                     .instabreak()
                                     .randomTicks()
-                                    .sound(SoundType.CROP)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .sound(BlockSoundSets.CROP)
+                                    .pushReaction(PushReaction.POPPED)
                     ));
 
     /* ======================================================= */
@@ -293,8 +294,8 @@ public class ModBlocks {
                                     .noOcclusion()
                                     .instabreak()
                                     .randomTicks()
-                                    .sound(SoundType.CROP)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .sound(BlockSoundSets.CROP)
+                                    .pushReaction(PushReaction.POPPED)
                     ));
 
     /* ======================================================= */
@@ -309,8 +310,8 @@ public class ModBlocks {
                                     .noOcclusion()
                                     .instabreak()
                                     .randomTicks()
-                                    .sound(SoundType.CROP)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .sound(BlockSoundSets.CROP)
+                                    .pushReaction(PushReaction.POPPED)
                     ));
 
     /* ======================================================= */
@@ -326,8 +327,8 @@ public class ModBlocks {
                                     .noOcclusion()
                                     .instabreak()
                                     .randomTicks()
-                                    .sound(SoundType.CROP)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .sound(BlockSoundSets.CROP)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
 
@@ -383,8 +384,8 @@ public class ModBlocks {
                                     .noCollision()
                                     .noOcclusion()
                                     .instabreak()
-                                    .sound(SoundType.GRASS)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .sound(BlockSoundSets.GRASS)
+                                    .pushReaction(PushReaction.POPPED)
                     ));
 
     // PENDIENTE WILD CAULIFLOWER
@@ -442,7 +443,7 @@ public class ModBlocks {
                     properties -> new Block(
                             properties
                                     .strength(0.8f)
-                                    .sound(SoundType.WOOL)
+                                    .sound(BlockSoundSets.WOOL)
                     ));
 
 
@@ -503,9 +504,9 @@ public class ModBlocks {
                             .noCollision()
                             .noOcclusion()
                             .instabreak()
-                            .sound(SoundType.GRASS)
+                            .sound(BlockSoundSets.GRASS)
                             .offsetType(BlockBehaviour.OffsetType.XZ)
-                            .pushReaction(PushReaction.DESTROY)
+                            .pushReaction(PushReaction.POPPED)
             );
     public static final DeferredBlock<TallFlowerBlock> BLACK_DAHLIA =
             BLOCKS.registerBlock("black_dahlia",
@@ -515,9 +516,9 @@ public class ModBlocks {
                             .noCollision()
                             .noOcclusion()
                             .instabreak()
-                            .sound(SoundType.GRASS)
+                            .sound(BlockSoundSets.GRASS)
                             .offsetType(BlockBehaviour.OffsetType.XZ)
-                            .pushReaction(PushReaction.DESTROY)
+                            .pushReaction(PushReaction.POPPED)
             );
 
 
@@ -659,9 +660,9 @@ public class ModBlocks {
                             .noOcclusion()
                             .noLootTable()
 
-                            .sound(SoundType.STONE)
+                            .sound(BlockSoundSets.STONE)
 
-                            .pushReaction(PushReaction.DESTROY)
+                            .pushReaction(PushReaction.POPPED)
             );
 
 
@@ -683,7 +684,7 @@ public class ModBlocks {
                     properties -> new Block(
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.AMETHYST)
+                                    .sound(BlockSoundSets.AMETHYST_BLOCK)
                     )
             );
     // Budding Ruby
@@ -692,7 +693,7 @@ public class ModBlocks {
                     properties -> new RubyBuddingBlock(
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.AMETHYST)
+                                    .sound(BlockSoundSets.AMETHYST_BLOCK)
                                     .randomTicks()
                     )
             );
@@ -703,10 +704,10 @@ public class ModBlocks {
                             3, 4,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.SMALL_AMETHYST_BUD)
+                                    .sound(BlockSoundSets.SMALL_AMETHYST_BUD)
                                     .noOcclusion()
                                     .lightLevel(state -> 1)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
     // Medium Ruby Bud
@@ -716,10 +717,10 @@ public class ModBlocks {
                             4, 3,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.MEDIUM_AMETHYST_BUD)
+                                    .sound(BlockSoundSets.MEDIUM_AMETHYST_BUD)
                                     .noOcclusion()
                                     .lightLevel(state -> 2)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
     // Large Ruby Bud
@@ -729,10 +730,10 @@ public class ModBlocks {
                             5, 3,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.LARGE_AMETHYST_BUD)
+                                    .sound(BlockSoundSets.LARGE_AMETHYST_BUD)
                                     .noOcclusion()
                                     .lightLevel(state -> 4)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
     // Ruby Cluster
@@ -742,10 +743,10 @@ public class ModBlocks {
                             7, 3,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.AMETHYST_CLUSTER)
+                                    .sound(BlockSoundSets.AMETHYST_CLUSTER)
                                     .noOcclusion()
                                     .lightLevel(state -> 5)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
 
@@ -758,7 +759,7 @@ public class ModBlocks {
                     properties -> new Block(
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.AMETHYST)
+                                    .sound(BlockSoundSets.AMETHYST_BLOCK)
                     )
             );
     // Budding Morion
@@ -767,7 +768,7 @@ public class ModBlocks {
                     properties -> new MorionBuddingBlock(
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.AMETHYST)
+                                    .sound(BlockSoundSets.AMETHYST_BLOCK)
                                     .randomTicks()
                     )
             );
@@ -778,10 +779,10 @@ public class ModBlocks {
                             3, 4,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.SMALL_AMETHYST_BUD)
+                                    .sound(BlockSoundSets.SMALL_AMETHYST_BUD)
                                     .noOcclusion()
                                     .lightLevel(state -> 1)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
     // Medium Morion Bud
@@ -791,10 +792,10 @@ public class ModBlocks {
                             4, 3,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.MEDIUM_AMETHYST_BUD)
+                                    .sound(BlockSoundSets.MEDIUM_AMETHYST_BUD)
                                     .noOcclusion()
                                     .lightLevel(state -> 2)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
     // Large Morion Bud
@@ -804,10 +805,10 @@ public class ModBlocks {
                             5, 3,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.LARGE_AMETHYST_BUD)
+                                    .sound(BlockSoundSets.LARGE_AMETHYST_BUD)
                                     .noOcclusion()
                                     .lightLevel(state -> 4)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
     // Morion Cluster
@@ -817,10 +818,10 @@ public class ModBlocks {
                             7, 3,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.AMETHYST_CLUSTER)
+                                    .sound(BlockSoundSets.AMETHYST_CLUSTER)
                                     .noOcclusion()
                                     .lightLevel(state -> 5)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
 
@@ -833,7 +834,7 @@ public class ModBlocks {
                     properties -> new Block(
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.AMETHYST)
+                                    .sound(BlockSoundSets.AMETHYST_BLOCK)
                     )
             );
     // Budding Sapphire
@@ -842,7 +843,7 @@ public class ModBlocks {
                     properties -> new SapphireBuddingBlock(
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.AMETHYST)
+                                    .sound(BlockSoundSets.AMETHYST_BLOCK)
                                     .randomTicks()
                     )
             );
@@ -853,10 +854,10 @@ public class ModBlocks {
                             3, 4,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.SMALL_AMETHYST_BUD)
+                                    .sound(BlockSoundSets.SMALL_AMETHYST_BUD)
                                     .noOcclusion()
                                     .lightLevel(state -> 1)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
     // Medium Sapphire Bud
@@ -866,10 +867,10 @@ public class ModBlocks {
                             4, 3,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.MEDIUM_AMETHYST_BUD)
+                                    .sound(BlockSoundSets.MEDIUM_AMETHYST_BUD)
                                     .noOcclusion()
                                     .lightLevel(state -> 2)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
     // Large Sapphire Bud
@@ -879,10 +880,10 @@ public class ModBlocks {
                             5, 3,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.LARGE_AMETHYST_BUD)
+                                    .sound(BlockSoundSets.LARGE_AMETHYST_BUD)
                                     .noOcclusion()
                                     .lightLevel(state -> 4)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
     // Sapphire Cluster
@@ -892,10 +893,10 @@ public class ModBlocks {
                             7, 3,
                             properties
                                     .strength(1.5f)
-                                    .sound(SoundType.AMETHYST_CLUSTER)
+                                    .sound(BlockSoundSets.AMETHYST_CLUSTER)
                                     .noOcclusion()
                                     .lightLevel(state -> 5)
-                                    .pushReaction(PushReaction.DESTROY)
+                                    .pushReaction(PushReaction.POPPED)
                     )
             );
 
@@ -1010,7 +1011,7 @@ public class ModBlocks {
                     properties -> new TransparentBlock(
                             properties
                                     .strength(0.3f)
-                                    .sound(SoundType.GLASS)
+                                    .sound(BlockSoundSets.GLASS)
                                     .noOcclusion()
                     )
             );
@@ -1019,7 +1020,7 @@ public class ModBlocks {
                     properties -> new IronBarsBlock(
                             properties
                                     .strength(0.3f)
-                                    .sound(SoundType.GLASS)
+                                    .sound(BlockSoundSets.GLASS)
                                     .noOcclusion()
                     )
             );
@@ -1032,7 +1033,7 @@ public class ModBlocks {
                     properties -> new TintedGlassBlock(
                             properties
                                     .strength(0.3f)
-                                    .sound(SoundType.GLASS)
+                                    .sound(BlockSoundSets.GLASS)
                                     .noOcclusion()
                     )
             );
@@ -1054,7 +1055,7 @@ public class ModBlocks {
                             properties -> new TransparentBlock(
                                     properties
                                             .strength(0.3f)
-                                            .sound(SoundType.GLASS)
+                                            .sound(BlockSoundSets.GLASS)
                                             .noOcclusion()
                             )
                     )
@@ -1065,7 +1066,7 @@ public class ModBlocks {
                             properties -> new IronBarsBlock(
                                     properties
                                             .strength(0.3f)
-                                            .sound(SoundType.GLASS)
+                                            .sound(BlockSoundSets.GLASS)
                                             .noOcclusion()
                             )
                     )
@@ -1084,7 +1085,7 @@ public class ModBlocks {
             registerBlock("terracotta_shingles",
                     properties -> new Block(properties.strength(4f)
                             .requiresCorrectToolForDrops()
-                            .sound(SoundType.STONE)));
+                            .sound(BlockSoundSets.STONE)));
     /* COLOURED TERRACOTTA SHINGLES - BLOCKS */
     public static final Map<DyeColor, DeferredBlock<Block>>
             COLOURED_TERRACOTTA_SHINGLES = new EnumMap<>(DyeColor.class);
@@ -1096,7 +1097,7 @@ public class ModBlocks {
                     properties -> new Block(properties
                             .strength(4f)
                             .requiresCorrectToolForDrops()
-                            .sound(SoundType.STONE))
+                            .sound(BlockSoundSets.STONE))
             );
             COLOURED_TERRACOTTA_SHINGLES.put(color, block);
         }
@@ -1117,7 +1118,7 @@ public class ModBlocks {
                     Blocks.TERRACOTTA.defaultBlockState(),
                     properties.strength(1.25f)
                             .requiresCorrectToolForDrops()
-                            .sound(SoundType.STONE)
+                            .sound(BlockSoundSets.STONE)
             )
     );
     public static final DeferredBlock<SlabBlock>
@@ -1126,7 +1127,7 @@ public class ModBlocks {
             properties -> new SlabBlock(
                     properties.strength(1.25f)
                             .requiresCorrectToolForDrops()
-                            .sound(SoundType.STONE)
+                            .sound(BlockSoundSets.STONE)
             )
     );
     public static final DeferredBlock<WallBlock> TERRACOTTA_WALL =
@@ -1135,7 +1136,7 @@ public class ModBlocks {
                             properties
                                     .strength(1.25f, 4.2f)
                                     .requiresCorrectToolForDrops()
-                                    .sound(SoundType.STONE)
+                                    .sound(BlockSoundSets.STONE)
                     ));
     /* COLOURED VANILLA TERRACOTTA STAIRS AND SLABS */
     public static final Map<DyeColor, DeferredBlock<StairBlock>>
@@ -1155,7 +1156,7 @@ public class ModBlocks {
                             baseBlock.defaultBlockState(),
                             properties.strength(1.25f)
                                     .requiresCorrectToolForDrops()
-                                    .sound(SoundType.STONE)
+                                    .sound(BlockSoundSets.STONE)
                     )
             );
             VANILLA_TERRACOTTA_STAIRS.put(color, stairs);
@@ -1165,7 +1166,7 @@ public class ModBlocks {
                     properties -> new SlabBlock(
                             properties.strength(1.25f)
                                     .requiresCorrectToolForDrops()
-                                    .sound(SoundType.STONE)
+                                    .sound(BlockSoundSets.STONE)
                     )
             );
             VANILLA_TERRACOTTA_SLABS.put(color, slab);
@@ -1175,7 +1176,7 @@ public class ModBlocks {
                     properties -> new WallBlock(
                             properties.strength(1.25f, 4.2f)
                                     .requiresCorrectToolForDrops()
-                                    .sound(SoundType.STONE)
+                                    .sound(BlockSoundSets.STONE)
                     )
             );
             VANILLA_TERRACOTTA_WALLS.put(color, wall);
@@ -1188,7 +1189,7 @@ public class ModBlocks {
     /* NORMAL TERRACOTTA BRICKS - BLOCKS, STAIRS AND SLABS */
     public static final DeferredBlock<Block> TERRACOTTA_BRICKS = registerBlock("terracotta_bricks",
             properties -> new Block(properties.strength(4f)
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
     public static final DeferredBlock<StairBlock>
             TERRACOTTA_BRICK_STAIRS = registerBlock(
             "terracotta_brick_stairs",
@@ -1196,7 +1197,7 @@ public class ModBlocks {
                     TERRACOTTA_BRICKS.get().defaultBlockState(),
                     properties.strength(4f)
                             .requiresCorrectToolForDrops()
-                            .sound(SoundType.STONE)
+                            .sound(BlockSoundSets.STONE)
             )
     );
     public static final DeferredBlock<SlabBlock>
@@ -1205,7 +1206,7 @@ public class ModBlocks {
             properties -> new SlabBlock(
                     properties.strength(4f)
                             .requiresCorrectToolForDrops()
-                            .sound(SoundType.STONE)
+                            .sound(BlockSoundSets.STONE)
             )
     );
     public static final DeferredBlock<WallBlock> TERRACOTTA_BRICK_WALL =
@@ -1214,7 +1215,7 @@ public class ModBlocks {
                             properties
                                     .strength(4.0f)
                                     .requiresCorrectToolForDrops()
-                                    .sound(SoundType.STONE)
+                                    .sound(BlockSoundSets.STONE)
                     ));
     /* COLOURED TERRACOTTA BRICKS - BLOCKS */
     public static final Map<DyeColor, DeferredBlock<Block>>
@@ -1227,7 +1228,7 @@ public class ModBlocks {
                     properties -> new Block(properties
                             .strength(4f)
                             .requiresCorrectToolForDrops()
-                            .sound(SoundType.STONE))
+                            .sound(BlockSoundSets.STONE))
             );
             COLOURED_TERRACOTTA_BRICKS.put(color, block);
         }
@@ -1250,7 +1251,7 @@ public class ModBlocks {
                             baseBlock.get().defaultBlockState(),
                             properties.strength(4f)
                                     .requiresCorrectToolForDrops()
-                                    .sound(SoundType.STONE)
+                                    .sound(BlockSoundSets.STONE)
                     )
             );
             COLOURED_TERRACOTTA_BRICK_STAIRS.put(color, stairs);
@@ -1260,7 +1261,7 @@ public class ModBlocks {
                     properties -> new SlabBlock(
                             properties.strength(4f)
                                     .requiresCorrectToolForDrops()
-                                    .sound(SoundType.STONE)
+                                    .sound(BlockSoundSets.STONE)
                     )
             );
             COLOURED_TERRACOTTA_BRICK_SLABS.put(color, slab);
@@ -1270,7 +1271,7 @@ public class ModBlocks {
                     properties -> new WallBlock(
                             properties.strength(4f)
                                     .requiresCorrectToolForDrops()
-                                    .sound(SoundType.STONE)
+                                    .sound(BlockSoundSets.STONE)
                     )
             );
             COLOURED_TERRACOTTA_BRICK_WALLS.put(color, wall);
@@ -1293,8 +1294,8 @@ public class ModBlocks {
                                 .noCollision()
                                 .noOcclusion()
                                 .instabreak()
-                                .sound(SoundType.GRASS)
-                                .pushReaction(PushReaction.DESTROY)
+                                .sound(BlockSoundSets.GRASS)
+                                .pushReaction(PushReaction.POPPED)
                 ));
     }
 
@@ -1307,7 +1308,7 @@ public class ModBlocks {
                 properties -> new Block(
                         properties
                                 .strength(0.8f)
-                                .sound(SoundType.WOOL)
+                                .sound(BlockSoundSets.WOOL)
                 ));
     }
 
@@ -1321,7 +1322,7 @@ public class ModBlocks {
                 properties -> new Block(
                         properties
                                 .strength(2.0f, 3.0f)
-                                .sound(SoundType.WOOD)
+                                .sound(BlockSoundSets.WOOD)
                 ));
     }
 
@@ -1336,7 +1337,7 @@ public class ModBlocks {
                         properties -> new Block(
                                 properties
                                         .strength(1.25f, 4.0f)
-                                        .sound(SoundType.STONE)
+                                        .sound(BlockSoundSets.STONE)
                                         .requiresCorrectToolForDrops()
                         ));
 
@@ -1346,7 +1347,7 @@ public class ModBlocks {
                                 block.get().defaultBlockState(),
                                 properties
                                         .strength(1.25f, 4.0f)
-                                        .sound(SoundType.STONE)
+                                        .sound(BlockSoundSets.STONE)
                                         .requiresCorrectToolForDrops()
                         ));
 
@@ -1355,7 +1356,7 @@ public class ModBlocks {
                         properties -> new SlabBlock(
                                 properties
                                         .strength(1.25f, 4.0f)
-                                        .sound(SoundType.STONE)
+                                        .sound(BlockSoundSets.STONE)
                                         .requiresCorrectToolForDrops()
                         ));
 
@@ -1364,7 +1365,7 @@ public class ModBlocks {
                         properties -> new WallBlock(
                                 properties
                                         .strength(1.25f, 4.0f)
-                                        .sound(SoundType.STONE)
+                                        .sound(BlockSoundSets.STONE)
                                         .requiresCorrectToolForDrops()
                         ));
 
@@ -1393,7 +1394,7 @@ public class ModBlocks {
 
                     properties
                             .strength(2.0F, 3.0F)
-                            .sound(log.defaultBlockState().getSoundType())
+                            .sound(log.defaultBlockState().getSounds().orElse(BlockSoundSets.WOOD))
                             .forceSolidOn();
 
                     if (!netherWood) {

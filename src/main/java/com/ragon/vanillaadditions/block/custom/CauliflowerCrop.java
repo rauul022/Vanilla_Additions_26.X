@@ -1,15 +1,11 @@
 package com.ragon.vanillaadditions.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 public class CauliflowerCrop extends CropBase {
-
-    public static final MapCodec<CauliflowerCrop> CODEC =
-            simpleCodec(CauliflowerCrop::new);
 
     public static final int MAX_AGE = 6;
 
@@ -23,11 +19,6 @@ public class CauliflowerCrop extends CropBase {
                 stateDefinition.any()
                         .setValue(AGE, 0)
         );
-    }
-
-    @Override
-    public MapCodec<CauliflowerCrop> codec() {
-        return CODEC;
     }
 
     @Override

@@ -4,7 +4,6 @@ import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.block.custom.ButterLayerBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -35,7 +34,16 @@ public class ButterItem extends Item {
         if (!l.isClientSide()) {
             if (!l.setBlock(p,next,Block.UPDATE_ALL)) return InteractionResult.FAIL;
             if (!player.isCreative()) c.getItemInHand().shrink(1);
-            l.playSound(null,p,SoundEvents.SLIME_BLOCK_PLACE,SoundSource.BLOCKS,0.65f,1.3f);
+            next.getSounds(l, p, player)
+                    .placeSound()
+                    .ifPresent(sound -> l.playSound(
+                            null,
+                            p,
+                            sound,
+                            SoundSource.BLOCKS,
+                            0.65f,
+                            1.3f
+                    ));
         }
         return InteractionResult.SUCCESS;
     }

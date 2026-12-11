@@ -20,13 +20,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class PizzaBlock extends HorizontalDirectionalBlock {
-
-    public static final MapCodec<PizzaBlock> CODEC =
-            simpleCodec(PizzaBlock::new);
 
     // ========================================
     // BLOCK STATES
@@ -264,10 +260,6 @@ public class PizzaBlock extends HorizontalDirectionalBlock {
         }
 
         return InteractionResult.SUCCESS;
-    }
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 }
 

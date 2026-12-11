@@ -21,6 +21,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import net.neoforged.neoforge.model.data.ModelData;
 import net.neoforged.neoforge.model.data.ModelProperty;
+import net.minecraft.core.HolderGetter;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -253,9 +254,8 @@ public class ChalkMarkBlockEntity extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag(
-            HolderLookup.Provider registries
+            HolderGetter.Provider registries
     ) {
-
         return saveWithoutMetadata(registries);
     }
 

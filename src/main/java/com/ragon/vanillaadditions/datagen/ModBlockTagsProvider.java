@@ -30,10 +30,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         /* =================================================== */
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(
-                        set.block().getKey(),
-                        set.stairs().getKey(),
-                        set.slab().getKey(),
-                        set.wall().getKey()
+                        set.block().key(),
+                        set.stairs().key(),
+                        set.slab().key(),
+                        set.wall().key()
                 );
 
         /* =================================================== */
@@ -41,21 +41,21 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         /* =================================================== */
 
         tag(BlockTags.STAIRS)
-                .add(set.stairs().getKey());
+                .add(set.stairs().key());
 
         /* =================================================== */
         /* SLABS                                               */
         /* =================================================== */
 
         tag(BlockTags.SLABS)
-                .add(set.slab().getKey());
+                .add(set.slab().key());
 
         /* =================================================== */
         /* WALLS                                               */
         /* =================================================== */
 
         tag(BlockTags.WALLS)
-                .add(set.wall().getKey());
+                .add(set.wall().key());
     }
 
 
@@ -88,7 +88,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         /* ======================================================= */
 
         tag(BlockTags.BEE_GROWABLES)
-                .add(ModBlocks.BLUE_BERRY_BUSH.getKey());
+                .add(ModBlocks.BLUE_BERRY_BUSH.key());
 
 
 
@@ -96,68 +96,68 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         // PENDIENTE RECOLOCAR
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
-                ModBlocks.JADE_ORE.getKey(),
-                ModBlocks.DEEPSLATE_JADE_ORE.getKey(),
-                ModBlocks.RAW_JADE_BLOCK.getKey(),
-                ModBlocks.ALUMINIUM_ORE.getKey(),
-                ModBlocks.DEEPSLATE_ALUMINIUM_ORE.getKey(),
-                ModBlocks.RAW_ALUMINIUM_BLOCK.getKey(),
-                ModBlocks.ALUMINIUM_BLOCK.getKey(),
-                ModBlocks.ANDESITE_BRICKS.getKey(),
-                ModBlocks.ANDESITE_BRICK_STAIRS.getKey(),
-                ModBlocks.ANDESITE_BRICK_WALL.getKey(),
-                ModBlocks.ANDESITE_BRICK_SLAB.getKey(),
-                ModBlocks.POLISHED_ANDESITE_WALL.getKey(),
-                ModBlocks.CRACKED_ANDESITE_BRICKS.getKey(),
-                ModBlocks.MOSSY_ANDESITE_BRICKS.getKey(),
-                ModBlocks.ANDESITE_PILLAR.getKey(),
-                ModBlocks.DIORITE_BRICKS.getKey(),
-                ModBlocks.DIORITE_BRICK_STAIRS.getKey(),
-                ModBlocks.DIORITE_BRICK_WALL.getKey(),
-                ModBlocks.DIORITE_BRICK_SLAB.getKey(),
-                ModBlocks.POLISHED_DIORITE_WALL.getKey(),
-                ModBlocks.CRACKED_DIORITE_BRICKS.getKey(),
-                ModBlocks.MOSSY_DIORITE_BRICKS.getKey(),
-                ModBlocks.DIORITE_PILLAR.getKey(),
-                ModBlocks.GRANITE_BRICKS.getKey(),
-                ModBlocks.GRANITE_BRICK_STAIRS.getKey(),
-                ModBlocks.GRANITE_BRICK_WALL.getKey(),
-                ModBlocks.GRANITE_BRICK_SLAB.getKey(),
-                ModBlocks.POLISHED_GRANITE_WALL.getKey(),
-                ModBlocks.CRACKED_GRANITE_BRICKS.getKey(),
-                ModBlocks.MOSSY_GRANITE_BRICKS.getKey(),
-                ModBlocks.GRANITE_PILLAR.getKey(),
-                ModBlocks.CHISELED_AMETHYST.getKey(),
-                ModBlocks.CHISELED_RUBY.getKey(),
-                ModBlocks.CHISELED_MORION.getKey(),
-                ModBlocks.CHISELED_SAPPHIRE.getKey()
+                ModBlocks.JADE_ORE.key(),
+                ModBlocks.DEEPSLATE_JADE_ORE.key(),
+                ModBlocks.RAW_JADE_BLOCK.key(),
+                ModBlocks.ALUMINIUM_ORE.key(),
+                ModBlocks.DEEPSLATE_ALUMINIUM_ORE.key(),
+                ModBlocks.RAW_ALUMINIUM_BLOCK.key(),
+                ModBlocks.ALUMINIUM_BLOCK.key(),
+                ModBlocks.ANDESITE_BRICKS.key(),
+                ModBlocks.ANDESITE_BRICK_STAIRS.key(),
+                ModBlocks.ANDESITE_BRICK_WALL.key(),
+                ModBlocks.ANDESITE_BRICK_SLAB.key(),
+                ModBlocks.POLISHED_ANDESITE_WALL.key(),
+                ModBlocks.CRACKED_ANDESITE_BRICKS.key(),
+                ModBlocks.MOSSY_ANDESITE_BRICKS.key(),
+                ModBlocks.ANDESITE_PILLAR.key(),
+                ModBlocks.DIORITE_BRICKS.key(),
+                ModBlocks.DIORITE_BRICK_STAIRS.key(),
+                ModBlocks.DIORITE_BRICK_WALL.key(),
+                ModBlocks.DIORITE_BRICK_SLAB.key(),
+                ModBlocks.POLISHED_DIORITE_WALL.key(),
+                ModBlocks.CRACKED_DIORITE_BRICKS.key(),
+                ModBlocks.MOSSY_DIORITE_BRICKS.key(),
+                ModBlocks.DIORITE_PILLAR.key(),
+                ModBlocks.GRANITE_BRICKS.key(),
+                ModBlocks.GRANITE_BRICK_STAIRS.key(),
+                ModBlocks.GRANITE_BRICK_WALL.key(),
+                ModBlocks.GRANITE_BRICK_SLAB.key(),
+                ModBlocks.POLISHED_GRANITE_WALL.key(),
+                ModBlocks.CRACKED_GRANITE_BRICKS.key(),
+                ModBlocks.MOSSY_GRANITE_BRICKS.key(),
+                ModBlocks.GRANITE_PILLAR.key(),
+                ModBlocks.CHISELED_AMETHYST.key(),
+                ModBlocks.CHISELED_RUBY.key(),
+                ModBlocks.CHISELED_MORION.key(),
+                ModBlocks.CHISELED_SAPPHIRE.key()
         );
         tag(BlockTags.NEEDS_IRON_TOOL).add(
-                ModBlocks.JADE_ORE.getKey(),
-                ModBlocks.DEEPSLATE_JADE_ORE.getKey(),
-                ModBlocks.RAW_JADE_BLOCK.getKey(),
-                ModBlocks.ALUMINIUM_ORE.getKey(),
-                ModBlocks.DEEPSLATE_ALUMINIUM_ORE.getKey(),
-                ModBlocks.RAW_ALUMINIUM_BLOCK.getKey()
+                ModBlocks.JADE_ORE.key(),
+                ModBlocks.DEEPSLATE_JADE_ORE.key(),
+                ModBlocks.RAW_JADE_BLOCK.key(),
+                ModBlocks.ALUMINIUM_ORE.key(),
+                ModBlocks.DEEPSLATE_ALUMINIUM_ORE.key(),
+                ModBlocks.RAW_ALUMINIUM_BLOCK.key()
         );
-        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ALUMINIUM_BLOCK.getKey());
+        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ALUMINIUM_BLOCK.key());
         tag(BlockTags.WALLS).add(
-                ModBlocks.ANDESITE_BRICK_WALL.getKey(),
-                ModBlocks.POLISHED_ANDESITE_WALL.getKey(),
-                ModBlocks.DIORITE_BRICK_WALL.getKey(),
-                ModBlocks.POLISHED_DIORITE_WALL.getKey(),
-                ModBlocks.GRANITE_BRICK_WALL.getKey(),
-                ModBlocks.POLISHED_GRANITE_WALL.getKey()
+                ModBlocks.ANDESITE_BRICK_WALL.key(),
+                ModBlocks.POLISHED_ANDESITE_WALL.key(),
+                ModBlocks.DIORITE_BRICK_WALL.key(),
+                ModBlocks.POLISHED_DIORITE_WALL.key(),
+                ModBlocks.GRANITE_BRICK_WALL.key(),
+                ModBlocks.POLISHED_GRANITE_WALL.key()
         );
         tag(BlockTags.STAIRS).add(
-                ModBlocks.ANDESITE_BRICK_STAIRS.getKey(),
-                ModBlocks.DIORITE_BRICK_STAIRS.getKey(),
-                ModBlocks.GRANITE_BRICK_STAIRS.getKey()
+                ModBlocks.ANDESITE_BRICK_STAIRS.key(),
+                ModBlocks.DIORITE_BRICK_STAIRS.key(),
+                ModBlocks.GRANITE_BRICK_STAIRS.key()
         );
         tag(BlockTags.SLABS).add(
-                ModBlocks.ANDESITE_BRICK_SLAB.getKey(),
-                ModBlocks.DIORITE_BRICK_SLAB.getKey(),
-                ModBlocks.GRANITE_BRICK_SLAB.getKey()
+                ModBlocks.ANDESITE_BRICK_SLAB.key(),
+                ModBlocks.DIORITE_BRICK_SLAB.key(),
+                ModBlocks.GRANITE_BRICK_SLAB.key()
         );
 
 
@@ -180,9 +180,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         /* FRUIT LEAVES */
         /* ======================================================= */
         tag(BlockTags.LEAVES).add(
-                        ModBlocks.APPLE_LEAVES.getKey(),
-                        ModBlocks.PEAR_LEAVES.getKey(),
-                        ModBlocks.ORANGE_LEAVES.getKey()
+                        ModBlocks.APPLE_LEAVES.key(),
+                        ModBlocks.PEAR_LEAVES.key(),
+                        ModBlocks.ORANGE_LEAVES.key()
                 );
 
 
@@ -190,12 +190,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         /* TALL FLOWERS                                            */
         /* ======================================================= */
         tag(BlockTags.FLOWERS).add(
-                        ModBlocks.DAHLIA.getKey(),
-                        ModBlocks.BLACK_DAHLIA.getKey()
+                        ModBlocks.DAHLIA.key(),
+                        ModBlocks.BLACK_DAHLIA.key()
                 );
         tag(BlockTags.BEE_ATTRACTIVE).add(
-                        ModBlocks.DAHLIA.getKey(),
-                        ModBlocks.BLACK_DAHLIA.getKey()
+                        ModBlocks.DAHLIA.key(),
+                        ModBlocks.BLACK_DAHLIA.key()
                 );
 
 
@@ -248,14 +248,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(
-                        ModBlocks.POTATO_CRATE.getKey(),
-                        ModBlocks.CARROT_CRATE.getKey(),
-                        ModBlocks.BEETROOT_CRATE.getKey(),
-                        ModBlocks.CABBAGE_CRATE.getKey(),
-                        ModBlocks.ONION_CRATE.getKey(),
-                        ModBlocks.TOMATO_CRATE.getKey(),
-                        ModBlocks.CORN_CRATE.getKey(),
-                        ModBlocks.RICE_BAG.getKey()
+                        ModBlocks.POTATO_CRATE.key(),
+                        ModBlocks.CARROT_CRATE.key(),
+                        ModBlocks.BEETROOT_CRATE.key(),
+                        ModBlocks.CABBAGE_CRATE.key(),
+                        ModBlocks.ONION_CRATE.key(),
+                        ModBlocks.TOMATO_CRATE.key(),
+                        ModBlocks.CORN_CRATE.key(),
+                        ModBlocks.RICE_BAG.key()
                 );
 
         /* ======================================================= */
@@ -264,10 +264,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(
-                        ModBlocks.APPLE_BLOCK.getKey(),
-                        ModBlocks.GOLDEN_APPLE_BLOCK.getKey(),
-                        ModBlocks.ORANGE_BLOCK.getKey(),
-                        ModBlocks.PEAR_BLOCK.getKey()
+                        ModBlocks.APPLE_BLOCK.key(),
+                        ModBlocks.GOLDEN_APPLE_BLOCK.key(),
+                        ModBlocks.ORANGE_BLOCK.key(),
+                        ModBlocks.PEAR_BLOCK.key()
                 );
 
         /* ======================================================= */
@@ -276,13 +276,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.CROPS)
                 .add(
-                        ModBlocks.CABBAGE_CROP.getKey(),
-                        ModBlocks.ONION_CROP.getKey(),
-                        ModBlocks.TOMATO_CROP.getKey(),
-                        ModBlocks.CORN_CROP.getKey(),
-                        ModBlocks.RICE_CROP.getKey(),
-                        ModBlocks.RICE_PANICLES.getKey(),
-                        ModBlocks.CAULIFLOWER_CROP.getKey()
+                        ModBlocks.CABBAGE_CROP.key(),
+                        ModBlocks.ONION_CROP.key(),
+                        ModBlocks.TOMATO_CROP.key(),
+                        ModBlocks.CORN_CROP.key(),
+                        ModBlocks.RICE_CROP.key(),
+                        ModBlocks.RICE_PANICLES.key(),
+                        ModBlocks.CAULIFLOWER_CROP.key()
                 );
 
         /* ======================================================= */
@@ -291,11 +291,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.MAINTAINS_FARMLAND)
                 .add(
-                        ModBlocks.CABBAGE_CROP.getKey(),
-                        ModBlocks.ONION_CROP.getKey(),
-                        ModBlocks.TOMATO_CROP.getKey(),
-                        ModBlocks.CORN_CROP.getKey(),
-                        ModBlocks.CAULIFLOWER_CROP.getKey()
+                        ModBlocks.CABBAGE_CROP.key(),
+                        ModBlocks.ONION_CROP.key(),
+                        ModBlocks.TOMATO_CROP.key(),
+                        ModBlocks.CORN_CROP.key(),
+                        ModBlocks.CAULIFLOWER_CROP.key()
                 );
 
 
@@ -306,12 +306,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         // Wall connections
         ModBlocks.LOG_WALLS.values().forEach(wall ->
                 tag(BlockTags.WALLS)
-                        .add(wall.getKey())
+                        .add(wall.key())
         );
         // Mineable with axe
         ModBlocks.LOG_WALLS.values().forEach(wall ->
                 tag(BlockTags.MINEABLE_WITH_AXE)
-                        .add(wall.getKey())
+                        .add(wall.key())
         );
 
 
@@ -321,16 +321,16 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         /* METAL FRAMED GLASS - BLOCK TAGS */
         /* ======================================================= */
         // Normal glass
-        tag(Tags.Blocks.GLASS_BLOCKS).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS.get()));
-        tag(Tags.Blocks.GLASS_BLOCKS_COLORLESS).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS.get()));
-        tag(Tags.Blocks.GLASS_PANES).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS_PANE.get()));
-        tag(Tags.Blocks.GLASS_PANES_COLORLESS).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS_PANE.get()));
+        tag(Tags.BlockItems.GLASS_BLOCKS.block()).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS.get()));
+        tag(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.block()).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS.get()));
+        tag(Tags.BlockItems.GLASS_PANES.block()).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS_PANE.get()));
+        tag(Tags.BlockItems.GLASS_PANES_COLORLESS.block()).add(ModBlocks.getRk(ModBlocks.METAL_FRAMED_GLASS_PANE.get()));
         // Tinted glass
-        tag(Tags.Blocks.GLASS_BLOCKS_TINTED).add(ModBlocks.getRk(ModBlocks.TINTED_METAL_FRAMED_GLASS.get()));
+        tag(Tags.BlockItems.GLASS_BLOCKS_TINTED.block()).add(ModBlocks.getRk(ModBlocks.TINTED_METAL_FRAMED_GLASS.get()));
         // Coloured glass
         for (DyeColor color : DyeColor.values()) {
-            tag(Tags.Blocks.GLASS_BLOCKS).add(ModBlocks.getRk(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get()));
-            tag(Tags.Blocks.GLASS_PANES).add(ModBlocks.getRk(ModBlocks.COLOURED_METAL_FRAMED_GLASS_PANES.get(color).get()));
+            tag(Tags.BlockItems.GLASS_BLOCKS.block()).add(ModBlocks.getRk(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get()));
+            tag(Tags.BlockItems.GLASS_PANES.block()).add(ModBlocks.getRk(ModBlocks.COLOURED_METAL_FRAMED_GLASS_PANES.get(color).get()));
         }
 
 
@@ -371,12 +371,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         /* TERRACOTTA - WALLS                                      */
         /* ======================================================= */
         /* NORMAL TERRACOTTA WALLS */
-        tag(BlockTags.WALLS).add(ModBlocks.TERRACOTTA_WALL.getKey(),ModBlocks.TERRACOTTA_BRICK_WALL.getKey());
+        tag(BlockTags.WALLS).add(ModBlocks.TERRACOTTA_WALL.key(),ModBlocks.TERRACOTTA_BRICK_WALL.key());
         /* COLOURED TERRACOTTA WALLS */
         for (DyeColor color : DyeColor.values()) {
             tag(BlockTags.WALLS).add(
-                            ModBlocks.VANILLA_TERRACOTTA_WALLS.get(color).getKey(),
-                            ModBlocks.COLOURED_TERRACOTTA_BRICK_WALLS.get(color).getKey());
+                            ModBlocks.VANILLA_TERRACOTTA_WALLS.get(color).key(),
+                            ModBlocks.COLOURED_TERRACOTTA_BRICK_WALLS.get(color).key());
         }
         /* ======================================================= */
         /* TERRACOTTA SHINGLES */
