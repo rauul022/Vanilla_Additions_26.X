@@ -1,7 +1,10 @@
 package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import com.ragon.vanillaadditions.block.custom.*;
+import com.ragon.vanillaadditions.block.head.ModMobHeads;
+import com.ragon.vanillaadditions.block.head.ModSkullType;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.Holder;
@@ -30,6 +33,7 @@ import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.Set;
+import java.util.stream.Stream;
 
 public class ModBlockLootTableProvider extends BlockLootSubProvider {
     public ModBlockLootTableProvider(
@@ -44,6 +48,13 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+        // VERTICAL SLABS
+        ModVerticalSlabs.blocks().forEach(slab ->
+                add(slab, createSlabItemTable(slab))
+        );
+
+
+
         /* ======================================================= */
         /* LEAD ORE */
         /* ======================================================= */
@@ -461,6 +472,34 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.GOLDEN_APPLE_BLOCK.get());
         dropSelf(ModBlocks.ORANGE_BLOCK.get());
         dropSelf(ModBlocks.PEAR_BLOCK.get());
+
+
+
+
+
+
+
+        /* ======================================================= */
+        /* MOB HEADS                                               */
+        /* ======================================================= */
+
+        for (ModSkullType type : ModSkullType.values()) {
+
+            var head =
+                    ModMobHeads.HEADS.get(type).get();
+
+            var wall =
+                    ModMobHeads.WALL_HEADS.get(type).get();
+
+            // Standing head
+            dropSelf(head);
+
+            // Wall head drops the standing head item
+            dropOther(wall, head);
+        }
+
+
+
 
 
 
@@ -1272,7 +1311,12 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     }
 
     @Override
-    protected Iterable<Block> getKnownBlocks(){
-        return ModBlocks.BLOCKS.getEntries().stream().map(Holder::value)::iterator;
+    protected Iterable<Block> getKnownBlocks() {
+        return () -> Stream.<Block>concat(
+                ModBlocks.BLOCKS.getEntries()
+                        .stream()
+                        .map(Holder::value),
+                ModVerticalSlabs.blocks().stream()
+        ).iterator();
     }
 }

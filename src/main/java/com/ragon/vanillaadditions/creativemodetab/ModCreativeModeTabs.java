@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.creativemodetab;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import com.ragon.vanillaadditions.item.ModItems;
 import com.ragon.vanillaadditions.item.custom.GoldHornItem;
 import net.minecraft.core.registries.Registries;
@@ -244,6 +245,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.CRACKED_GRANITE_BRICKS.get());
                         output.accept(ModBlocks.MOSSY_GRANITE_BRICKS.get());
                         output.accept(ModBlocks.GRANITE_PILLAR.get());
+
+                        // Vertical Slabs
+                        ModVerticalSlabs.blocks().forEach(slab -> output.accept(slab));
 
                         // Log Walls
                         ModBlocks.LOG_WALLS.values().forEach(wall -> output.accept(wall.get()));

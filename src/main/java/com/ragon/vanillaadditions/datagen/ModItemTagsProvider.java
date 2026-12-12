@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -20,6 +21,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        // VERTICAL SLABS
+        ModVerticalSlabs.blocks().forEach(vertical ->
+                tag(ItemTags.create(Identifier.fromNamespaceAndPath(
+                        VanillaAdditions.MOD_ID, "vertical_slabs")))
+                        .add(ModItems.getRK(vertical.asItem())));
 
 
 

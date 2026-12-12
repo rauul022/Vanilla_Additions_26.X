@@ -3,6 +3,8 @@ package com.ragon.vanillaadditions.datagen;
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.block.custom.*;
+import com.ragon.vanillaadditions.block.head.ModMobHeads;
+import com.ragon.vanillaadditions.block.head.ModSkullType;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.client.data.models.*;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
@@ -856,6 +858,10 @@ public class ModModelProvider extends ModelProvider {
 
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        // VERTICAL SLABS
+        VerticalSlabModels.generate(blockModels);
+
+
         /* ======================================================= */
         /* ======================================================= */
         /* ITEMS */
@@ -1496,6 +1502,32 @@ public class ModModelProvider extends ModelProvider {
 
 
 
+
+
+
+
+
+
+        /* ======================================================= */
+        /* MOB HEADS                                               */
+        /* ======================================================= */
+
+        for (ModSkullType type : ModSkullType.values()) {
+
+            blockModels.createHead(
+
+                    ModMobHeads.HEADS.get(type).get(),
+
+                    ModMobHeads.WALL_HEADS.get(type).get(),
+
+                    type,
+
+                    Identifier.fromNamespaceAndPath(
+                            "minecraft",
+                            "item/template_skull"
+                    )
+            );
+        }
 
 
 

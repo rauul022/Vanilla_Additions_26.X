@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -31,6 +32,29 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes() {
+        /* ======================================================= */
+        /* VERTICAL SLABS                                          */
+        /* ======================================================= */
+        ModVerticalSlabs.entries().forEach(
+                (horizontal, vertical) -> {
+
+                    String path = ModVerticalSlabs.id(horizontal).getPath();
+
+                    // Horizontal -> Vertical
+                    shapeless(RecipeCategory.BUILDING_BLOCKS, vertical)
+                            .requires(horizontal)
+                            .unlockedBy("has_horizontal_slab", has(horizontal))
+                            .save(output);
+
+                    // Vertical -> Horizontal
+                    shapeless(RecipeCategory.BUILDING_BLOCKS, horizontal)
+                            .requires(vertical)
+                            .unlockedBy("has_vertical_slab", has(vertical))
+                            .save(output, "vanillaadditions:" + path + "_to_horizontal");
+                });
+
+
+
         shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_LEAD_BLOCK.get())
                 .pattern("AAA")
                 .pattern("AAA")

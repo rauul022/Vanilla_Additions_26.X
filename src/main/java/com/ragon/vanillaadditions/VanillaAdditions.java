@@ -1,6 +1,7 @@
 package com.ragon.vanillaadditions;
 
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import com.ragon.vanillaadditions.block.custom.CornCrop;
 import com.ragon.vanillaadditions.block.entity.ModBlockEntities;
 import com.ragon.vanillaadditions.component.UpdateComponents;
@@ -11,6 +12,7 @@ import com.ragon.vanillaadditions.event.InsomniaEvents;
 import com.ragon.vanillaadditions.item.ModItems;
 import com.ragon.vanillaadditions.recipe.CoffeeRecipe;
 import com.ragon.vanillaadditions.sound.ModSounds;
+import com.ragon.vanillaadditions.block.head.ModMobHeads;
 import net.minecraft.world.item.CreativeModeTabs;
 import org.slf4j.Logger;
 
@@ -80,6 +82,11 @@ public class VanillaAdditions {
         NeoForge.EVENT_BUS.addListener(ButterEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(ButterEvents::onEntityTick);
 
+        /* ======================================================= */
+        /* MOB HEADS                                               */
+        /* ======================================================= */
+        ModMobHeads.register(modEventBus);
+
         // Register the Deferred Register to the mod event bus so items get registered
         ModItems.register(modEventBus);
 
@@ -91,6 +98,10 @@ public class VanillaAdditions {
 
         // Register Block Entities
         ModBlockEntities.register(modEventBus);
+
+
+        // Vertical Slabs
+        ModVerticalSlabs.register(modEventBus);
 
         /* ======================================================= */
         /* CROP HARVEST EVENTS                                     */

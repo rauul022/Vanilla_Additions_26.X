@@ -2,9 +2,14 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
@@ -61,6 +66,40 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        // VERTICAL SLABS
+        ModVerticalSlabs.entries().forEach((source, vertical) -> {
+            var sourceId = BuiltInRegistries.BLOCK.getKey(source);
+            var key = ModBlocks.getRk(vertical);
+            String path = sourceId.getPath();
+
+            tag(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(
+                    VanillaAdditions.MOD_ID, "vertical_slabs"))).add(key);
+
+            // Heurística para las familias vanilla y los slabs actuales de tu mod.
+            boolean wood = path.equals("bamboo_mosaic_slab");
+            if (path.endsWith("_slab")) {
+                String material = path.substring(0, path.length() - "_slab".length());
+                wood |= BuiltInRegistries.BLOCK.containsKey(Identifier.fromNamespaceAndPath(
+                        sourceId.getNamespace(), material + "_planks"));
+            }
+
+            if (wood) {
+                tag(BlockTags.MINEABLE_WITH_AXE).add(key);
+            } else if (path.contains("snow_brick")) {
+                tag(BlockTags.MINEABLE_WITH_SHOVEL).add(key);
+            } else {
+                tag(BlockTags.MINEABLE_WITH_PICKAXE).add(key);
+            }
+
+            if (sourceId.getNamespace().equals("minecraft") && path.contains("cut_copper")) {
+                tag(BlockTags.NEEDS_STONE_TOOL).add(key);
+            }
+        });
+
+
+
+
+
         /* ======================================================= */
         /* LEAD ORE */
         /* ======================================================= */
