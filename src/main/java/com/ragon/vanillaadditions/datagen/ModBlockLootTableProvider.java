@@ -102,11 +102,59 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
 
 
+        /* ======================================================= */
+        /* JADE                                                    */
+        /* ======================================================= */
+
+        add(
+                ModBlocks.JADE_ORE.get(),
+                createMultipleOreDrops(
+                        ModBlocks.JADE_ORE.get(),
+                        ModItems.JADE.get(),
+                        4, 9
+                )
+        );
+
+        add(
+                ModBlocks.DEEPSLATE_JADE_ORE.get(),
+                createMultipleOreDrops(
+                        ModBlocks.DEEPSLATE_JADE_ORE.get(),
+                        ModItems.JADE.get(),
+                        4, 9
+                )
+        );
+
+        /* JADE BLOCKSET */
+
+        dropSelf(ModBlocks.JADE_BLOCK.get());
+        dropSelf(ModBlocks.JADE_STAIRS.get());
+        add(ModBlocks.JADE_SLAB.get(),createSlabItemTable(ModBlocks.JADE_SLAB.get()));
+        dropSelf(ModBlocks.JADE_WALL.get());
+
+        dropSelf(ModBlocks.JADE_BRICKS.get());
+        dropSelf(ModBlocks.JADE_BRICK_STAIRS.get());
+        add(ModBlocks.JADE_BRICK_SLAB.get(),createSlabItemTable(ModBlocks.JADE_BRICK_SLAB.get()));
+        dropSelf(ModBlocks.JADE_BRICK_WALL.get());
+
+        dropSelf(ModBlocks.JADE_TILES.get());
+        dropSelf(ModBlocks.JADE_TILE_STAIRS.get());
+        add(ModBlocks.JADE_TILE_SLAB.get(),createSlabItemTable(ModBlocks.JADE_TILE_SLAB.get()));
+        dropSelf(ModBlocks.JADE_TILE_WALL.get());
+
+
+        /* CONCRETE WALLS */
+
+        ModBlocks.CONCRETE_WALLS.values().forEach(
+                wall -> dropSelf(wall.get())
+        );
+
+        /* SAWMILL */
+
+        dropSelf(ModBlocks.SAWMILL.get());
+
+
 
         // PENDIENTE RECOLOCAR:
-        add(ModBlocks.JADE_ORE.get(), createMultipleOreDrops(ModBlocks.JADE_ORE.get(), ModItems.RAW_JADE.get(), 4, 9));
-        add(ModBlocks.DEEPSLATE_JADE_ORE.get(), createMultipleOreDrops(ModBlocks.DEEPSLATE_JADE_ORE.get(), ModItems.RAW_JADE.get(), 4, 9));
-        dropSelf(ModBlocks.RAW_JADE_BLOCK.get());
         add(ModBlocks.ALUMINIUM_ORE.get(), createMultipleOreDrops(ModBlocks.ALUMINIUM_ORE.get(), ModItems.RAW_ALUMINIUM.get(), 2, 4));
         add(ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get(), createMultipleOreDrops(ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get(), ModItems.RAW_ALUMINIUM.get(), 3, 7));
         dropSelf(ModBlocks.RAW_ALUMINIUM_BLOCK.get());

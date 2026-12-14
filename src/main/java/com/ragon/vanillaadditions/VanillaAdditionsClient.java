@@ -3,6 +3,7 @@ package com.ragon.vanillaadditions;
 import com.ragon.vanillaadditions.block.entity.ModBlockEntities;
 import com.ragon.vanillaadditions.client.renderer.PedestalBlockEntityRenderer;
 
+import com.ragon.vanillaadditions.client.screen.SawmillScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -41,6 +42,7 @@ public class VanillaAdditionsClient {
     ) {
 
         BLOCK_ENTITY_RENDERERS.register(modEventBus);
+        SawmillScreen.register(modEventBus);
 
         container.registerExtensionPoint(
                 IConfigScreenFactory.class,

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vanillaadditions:block/sawmill"
+    },
+    "facing=east": {
+      "model": "vanillaadditions:block/sawmill",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vanillaadditions:block/sawmill",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vanillaadditions:block/sawmill",
+      "y": 270
+    }
+  }
+}

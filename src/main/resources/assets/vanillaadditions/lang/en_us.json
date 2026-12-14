@@ -1,6 +1,45 @@
 {
   "block.vanillaadditions.vertical_slab_format": "Vertical %s",
 
+
+  "item.vanillaadditions.farmer_hat": "Farmer Hat",
+
+  "block.vanillaadditions.jade_block": "Block of Jade",
+  "block.vanillaadditions.jade_stairs": "Jade Stairs",
+  "block.vanillaadditions.jade_slab": "Jade Slab",
+  "block.vanillaadditions.jade_wall": "Jade Wall",
+
+  "block.vanillaadditions.jade_bricks": "Jade Bricks",
+  "block.vanillaadditions.jade_brick_stairs": "Jade Brick Stairs",
+  "block.vanillaadditions.jade_brick_slab": "Jade Brick Slab",
+  "block.vanillaadditions.jade_brick_wall": "Jade Brick Wall",
+
+  "block.vanillaadditions.jade_tiles": "Jade Tiles",
+  "block.vanillaadditions.jade_tile_stairs": "Jade Tile Stairs",
+  "block.vanillaadditions.jade_tile_slab": "Jade Tile Slab",
+  "block.vanillaadditions.jade_tile_wall": "Jade Tile Wall",
+
+  "block.vanillaadditions.white_concrete_wall": "White Concrete Wall",
+  "block.vanillaadditions.light_gray_concrete_wall": "Light Gray Concrete Wall",
+  "block.vanillaadditions.gray_concrete_wall": "Gray Concrete Wall",
+  "block.vanillaadditions.black_concrete_wall": "Black Concrete Wall",
+  "block.vanillaadditions.brown_concrete_wall": "Brown Concrete Wall",
+  "block.vanillaadditions.red_concrete_wall": "Red Concrete Wall",
+  "block.vanillaadditions.orange_concrete_wall": "Orange Concrete Wall",
+  "block.vanillaadditions.yellow_concrete_wall": "Yellow Concrete Wall",
+  "block.vanillaadditions.lime_concrete_wall": "Lime Concrete Wall",
+  "block.vanillaadditions.green_concrete_wall": "Green Concrete Wall",
+  "block.vanillaadditions.cyan_concrete_wall": "Cyan Concrete Wall",
+  "block.vanillaadditions.light_blue_concrete_wall": "Light Blue Concrete Wall",
+  "block.vanillaadditions.blue_concrete_wall": "Blue Concrete Wall",
+  "block.vanillaadditions.purple_concrete_wall": "Purple Concrete Wall",
+  "block.vanillaadditions.magenta_concrete_wall": "Magenta Concrete Wall",
+  "block.vanillaadditions.pink_concrete_wall": "Pink Concrete Wall",
+
+  "block.vanillaadditions.sawmill": "Sawmill",
+  "container.vanillaadditions.sawmill": "Sawmill",
+  "entity.minecraft.villager.vanillaadditions.carpenter": "Carpenter",
+
   "item.vanillaadditions.lead_nugget": "Lead Nugget",
   "item.vanillaadditions.jade": "Jade",
   "item.vanillaadditions.raw_jade": "Raw Jade",

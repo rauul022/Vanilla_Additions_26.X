@@ -14,6 +14,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
@@ -110,9 +111,23 @@ public class ModModelProvider extends ModelProvider {
     protected Stream<? extends Holder<Block>> getKnownBlocks() {
 
         return super.getKnownBlocks()
-                .filter(holder -> holder.value()
-                        != ModBlocks.CHALK_MARK.get() && holder.value() != ModBlocks.BUTTER_LAYER.get());
+                .filter(holder ->
+                        holder.value() != ModBlocks.CHALK_MARK.get()
+                                && holder.value() != ModBlocks.BUTTER_LAYER.get()
+                                && holder.value() != ModBlocks.SAWMILL.get()
+                );
     }
+
+    @Override
+    protected Stream<? extends Holder<Item>> getKnownItems() {
+
+        return super.getKnownItems()
+                .filter(holder ->
+                        holder.value() != ModItems.FARMER_HAT.get()
+                                && holder.value() != ModBlocks.SAWMILL.get().asItem()
+                );
+    }
+
 
 
 
@@ -356,7 +371,6 @@ public class ModModelProvider extends ModelProvider {
     /* ======================================================= */
     /* STORAGE BLOCK MODEL HELPER                              */
     /* ======================================================= */
-
     private static void createStorageBlockModel(
             BlockModelGenerators blockModels,
             Block block,
@@ -365,26 +379,17 @@ public class ModModelProvider extends ModelProvider {
     ) {
 
         TextureMapping mapping = new TextureMapping()
-
                 .put(
                         TextureSlot.SIDE,
-                        updateBlockTexture(
-                                textureName + "_side"
-                        )
+                        updateBlockTexture(textureName + "_side")
                 )
-
                 .put(
                         TextureSlot.TOP,
-                        updateBlockTexture(
-                                textureName + "_top"
-                        )
+                        updateBlockTexture(textureName + "_top")
                 )
-
                 .put(
                         TextureSlot.BOTTOM,
-                        updateBlockTexture(
-                                bottomTexture
-                        )
+                        updateBlockTexture(bottomTexture)
                 );
 
         Identifier model =
@@ -396,20 +401,28 @@ public class ModModelProvider extends ModelProvider {
 
         /* BLOCKSTATE */
 
-        blockModels.blockStateOutput.accept(
+        if (block instanceof RotatedPillarBlock) {
 
-                MultiVariantGenerator.dispatch(
-                        block,
-                        BlockModelGenerators.plainVariant(model)
-                )
-        );
+            blockModels.blockStateOutput.accept(
+                    BlockModelGenerators.createAxisAlignedPillarBlock(
+                            block,
+                            BlockModelGenerators.plainVariant(model)
+                    )
+            );
+
+        } else {
+
+            blockModels.blockStateOutput.accept(
+                    MultiVariantGenerator.dispatch(
+                            block,
+                            BlockModelGenerators.plainVariant(model)
+                    )
+            );
+        }
 
         /* INVENTORY MODEL */
 
-        blockModels.registerSimpleItemModel(
-                block,
-                model
-        );
+        blockModels.registerSimpleItemModel(block, model);
     }
 
 
@@ -1042,6 +1055,32 @@ public class ModModelProvider extends ModelProvider {
 
 
 
+        /* ======================================================= */
+        /* JADE BLOCKSET                                           */
+        /* ======================================================= */
+        itemModels.generateFlatItem(ModItems.JADE.get(), ModelTemplates.FLAT_ITEM);
+        blockModels.createTrivialCube(ModBlocks.JADE_ORE.get());
+        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_JADE_ORE.get());
+
+        blockModels.family(ModBlocks.JADE_BLOCK.get())
+                .stairs(ModBlocks.JADE_STAIRS.get())
+                .slab(ModBlocks.JADE_SLAB.get())
+                .wall(ModBlocks.JADE_WALL.get());
+
+        blockModels.family(ModBlocks.JADE_BRICKS.get())
+                .stairs(ModBlocks.JADE_BRICK_STAIRS.get())
+                .slab(ModBlocks.JADE_BRICK_SLAB.get())
+                .wall(ModBlocks.JADE_BRICK_WALL.get());
+
+        blockModels.family(ModBlocks.JADE_TILES.get())
+                .stairs(ModBlocks.JADE_TILE_STAIRS.get())
+                .slab(ModBlocks.JADE_TILE_SLAB.get())
+                .wall(ModBlocks.JADE_TILE_WALL.get());
+
+
+
+
+
 
 
 
@@ -1049,8 +1088,7 @@ public class ModModelProvider extends ModelProvider {
         // PENDIENTE RECOLOCAR
 
         itemModels.generateFlatItem(ModItems.LEAD_NUGGET.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.JADE.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.RAW_JADE.get(), ModelTemplates.FLAT_ITEM);
+
         itemModels.generateFlatItem(ModItems.ALUMINIUM_INGOT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.RAW_ALUMINIUM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ALUMINIUM_NUGGET.get(), ModelTemplates.FLAT_ITEM);
@@ -1069,9 +1107,6 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.COFFEE_MUG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.GOLD_HORN.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.COFFEE_CHERRY.get(), ModelTemplates.FLAT_ITEM);
-        blockModels.createTrivialCube(ModBlocks.JADE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_JADE_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.RAW_JADE_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.ALUMINIUM_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get());
         blockModels.createTrivialCube(ModBlocks.RAW_ALUMINIUM_BLOCK.get());
@@ -1699,6 +1734,18 @@ public class ModModelProvider extends ModelProvider {
                         wall.get()
                 )
         );
+
+        /* ======================================================= */
+        /* CONCRETE WALLS                                          */
+        /* ======================================================= */
+
+        ModBlocks.CONCRETE_WALLS.forEach((color, wall) -> {
+
+            Block concrete = ModBlocks.getVanillaConcrete(color);
+
+            blockModels.familyWithExistingFullBlock(concrete)
+                    .wall(wall.get());
+        });
 
 
         /* ======================================================= */

@@ -4,6 +4,7 @@ import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.custom.*;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
@@ -75,6 +76,19 @@ public class ModBlocks {
             );
 
 
+    /* ======================================================= */
+    /* SAWMILL                                                 */
+    /* ======================================================= */
+
+    public static final DeferredBlock<SawmillBlock> SAWMILL =
+            registerBlock(
+                    "sawmill",
+                    p -> new SawmillBlock(
+                            p.strength(2.5f)
+                                    .sound(BlockSoundSets.WOOD)
+                    )
+            );
+
 
 
 
@@ -121,12 +135,97 @@ public class ModBlocks {
 
 
 
-    // PENDIENTE RECOLOCAR
+    /* ======================================================= */
+    /* JADE BLOCKSET                                           */
+    /* ======================================================= */
     public static final DeferredBlock<Block> JADE_ORE = registerBlock("jade_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
     public static final DeferredBlock<Block> DEEPSLATE_JADE_ORE = registerBlock("deepslate_jade_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
 
-    public static final DeferredBlock<Block> RAW_JADE_BLOCK = registerBlock("raw_jade_block", properties -> new Block(properties.strength(4f).requiresCorrectToolForDrops().sound(BlockSoundSets.IRON)));
+
+    public static final DeferredBlock<Block> JADE_BLOCK =
+            registerBlock("jade_block", p -> new Block(
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+    public static final DeferredBlock<StairBlock> JADE_STAIRS =
+            registerBlock("jade_stairs", p -> new StairBlock(
+                    JADE_BLOCK.get().defaultBlockState(),
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+    public static final DeferredBlock<SlabBlock> JADE_SLAB =
+            registerBlock("jade_slab", p -> new SlabBlock(
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+    public static final DeferredBlock<WallBlock> JADE_WALL =
+            registerBlock("jade_wall", p -> new WallBlock(
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+    /* JADE BRICKS */
+
+    public static final DeferredBlock<Block> JADE_BRICKS =
+            registerBlock("jade_bricks", p -> new Block(
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+    public static final DeferredBlock<StairBlock> JADE_BRICK_STAIRS =
+            registerBlock("jade_brick_stairs", p -> new StairBlock(
+                    JADE_BRICKS.get().defaultBlockState(),
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+    public static final DeferredBlock<SlabBlock> JADE_BRICK_SLAB =
+            registerBlock("jade_brick_slab", p -> new SlabBlock(
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+    public static final DeferredBlock<WallBlock> JADE_BRICK_WALL =
+            registerBlock("jade_brick_wall", p -> new WallBlock(
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+    /* JADE TILES */
+
+    public static final DeferredBlock<Block> JADE_TILES =
+            registerBlock("jade_tiles", p -> new Block(
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+    public static final DeferredBlock<StairBlock> JADE_TILE_STAIRS =
+            registerBlock("jade_tile_stairs", p -> new StairBlock(
+                    JADE_TILES.get().defaultBlockState(),
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+    public static final DeferredBlock<SlabBlock> JADE_TILE_SLAB =
+            registerBlock("jade_tile_slab", p -> new SlabBlock(
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+    public static final DeferredBlock<WallBlock> JADE_TILE_WALL =
+            registerBlock("jade_tile_wall", p -> new WallBlock(
+                    p.strength(3f, 6f)
+                            .requiresCorrectToolForDrops()
+                            .sound(BlockSoundSets.STONE)));
+
+
+
+
+    // PENDIENTE RECOLOCAR
 
     public static final DeferredBlock<Block> ALUMINIUM_ORE = registerBlock("aluminium_ore", properties -> new DropExperienceBlock(UniformInt.of(3, 5), properties.strength(5f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
@@ -201,6 +300,12 @@ public class ModBlocks {
     public static final DeferredBlock<CoffeePlantBlock> COFFEE_PLANT = BLOCKS.registerBlock("coffee_plant", CoffeePlantBlock::new, p -> p.mapColor(MapColor.PLANT).randomTicks().noCollision().noOcclusion().sound(BlockSoundSets.SWEET_BERRY_BUSH).pushReaction(PushReaction.POPPED));
 
     public static final DeferredBlock<ButterLayerBlock> BUTTER_LAYER = BLOCKS.registerBlock("butter_layer", ButterLayerBlock::new, p -> p.noCollision().noOcclusion().instabreak().sound(BlockSoundSets.SLIME_BLOCK).pushReaction(PushReaction.POPPED));
+
+
+
+
+
+
 
 
 
@@ -1285,10 +1390,42 @@ public class ModBlocks {
         }
     }
 
+    /* ======================================================= */
+    /* CONCRETE WALLS                                          */
+    /* ======================================================= */
+
+    public static final Map<DyeColor, DeferredBlock<WallBlock>>
+            CONCRETE_WALLS = new EnumMap<>(DyeColor.class);
+
+    static {
+        for (DyeColor color : DyeColor.values()) {
+
+            CONCRETE_WALLS.put(
+                    color,
+                    registerBlock(
+                            color.getName() + "_concrete_wall",
+                            p -> new WallBlock(
+                                    p.strength(1.8f, 1.8f)
+                                            .requiresCorrectToolForDrops()
+                                            .sound(BlockSoundSets.STONE)
+                            )
+                    )
+            );
+        }
+    }
+
+
+
 
 
     /* OTHER REGISTERS */
-
+    public static Block getVanillaConcrete(DyeColor color) {
+        return BuiltInRegistries.BLOCK.getValue(
+                Identifier.withDefaultNamespace(
+                        color.getName() + "_concrete"
+                )
+        );
+    }
 
     /* ======================================================= */
     /* WILD CROP HELPER                                        */
@@ -1322,15 +1459,16 @@ public class ModBlocks {
     /* ======================================================= */
     /* CROP CRATE HELPER                                       */
     /* ======================================================= */
-
     private static DeferredBlock<Block> registerCropCrate(String name) {
 
-        return registerBlock(name,
-                properties -> new Block(
+        return registerBlock(
+                name,
+                properties -> new RotatedPillarBlock(
                         properties
                                 .strength(2.0f, 3.0f)
                                 .sound(BlockSoundSets.WOOD)
-                ));
+                )
+        );
     }
 
     /* ======================================================= */

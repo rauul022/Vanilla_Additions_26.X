@@ -62,10 +62,27 @@ public class ModCreativeModeTabs {
 
                         // Jade
                         output.accept(ModItems.JADE.get());
-                        output.accept(ModItems.RAW_JADE.get());
                         output.accept(ModBlocks.JADE_ORE.get());
                         output.accept(ModBlocks.DEEPSLATE_JADE_ORE.get());
-                        output.accept(ModBlocks.RAW_JADE_BLOCK.get());
+
+                        // Jade Block
+                        output.accept(ModBlocks.JADE_BLOCK.get());
+                        output.accept(ModBlocks.JADE_STAIRS.get());
+                        output.accept(ModBlocks.JADE_SLAB.get());
+                        output.accept(ModBlocks.JADE_WALL.get());
+
+                        // Jade Bricks
+                        output.accept(ModBlocks.JADE_BRICKS.get());
+                        output.accept(ModBlocks.JADE_BRICK_STAIRS.get());
+                        output.accept(ModBlocks.JADE_BRICK_SLAB.get());
+                        output.accept(ModBlocks.JADE_BRICK_WALL.get());
+
+                        // Jade Tiles
+                        output.accept(ModBlocks.JADE_TILES.get());
+                        output.accept(ModBlocks.JADE_TILE_STAIRS.get());
+                        output.accept(ModBlocks.JADE_TILE_SLAB.get());
+                        output.accept(ModBlocks.JADE_TILE_WALL.get());
+
 
                         // Aluminium
                         output.accept(ModItems.ALUMINIUM_INGOT.get());
@@ -112,6 +129,10 @@ public class ModCreativeModeTabs {
                         // Other blocks
                         output.accept(ModBlocks.PEDESTAL.get());
                         output.accept(ModBlocks.ALLOY_FURNACE.get());
+                        output.accept(ModBlocks.SAWMILL.get());
+
+                        // Equipment
+                        output.accept(ModItems.FARMER_HAT.get());
 
                         // Gold Horn variants
                         for (int i = 0; i < 10; i++) {
@@ -252,6 +273,11 @@ public class ModCreativeModeTabs {
                         // Log Walls
                         ModBlocks.LOG_WALLS.values().forEach(wall -> output.accept(wall.get()));
 
+                        // Concrete Walls
+                        for (DyeColor color : COLOR_ORDER) {
+                            output.accept(ModBlocks.CONCRETE_WALLS.get(color).get());
+                        }
+
                         // Metal Framed Glass
                         output.accept(ModBlocks.METAL_FRAMED_GLASS.get());
                         output.accept(ModBlocks.TINTED_METAL_FRAMED_GLASS.get());
@@ -301,25 +327,25 @@ public class ModCreativeModeTabs {
                     .displayItems((parameters, output) -> {
                         // Chalk sticks
                         output.accept(ModItems.CHALK_STICK.get());
-                        for (DyeColor color : DyeColor.values()) {
+                        for (DyeColor color : COLOR_ORDER) {
                             output.accept(ModItems.COLOURED_CHALK_STICKS.get(color).get());
                         }
 
                         // Natural and coloured chalk
                         addChalkSet(output, ModBlocks.CHALK_SET);
-                        for (DyeColor color : DyeColor.values()) {
+                        for (DyeColor color : COLOR_ORDER) {
                             addChalkSet(output, ModBlocks.COLOURED_CHALK.get(color));
                         }
 
                         // Polished chalk
                         addChalkSet(output, ModBlocks.POLISHED_CHALK_SET);
-                        for (DyeColor color : DyeColor.values()) {
+                        for (DyeColor color : COLOR_ORDER) {
                             addChalkSet(output, ModBlocks.COLOURED_POLISHED_CHALK.get(color));
                         }
 
                         // Chalk tiles
                         addChalkSet(output, ModBlocks.CHALK_TILES_SET);
-                        for (DyeColor color : DyeColor.values()) {
+                        for (DyeColor color : COLOR_ORDER) {
                             addChalkSet(output, ModBlocks.COLOURED_CHALK_TILES.get(color));
                         }
 

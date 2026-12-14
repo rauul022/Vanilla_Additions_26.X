@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/stonecutter",
+  "textures": {
+    "bottom": "vanillaadditions:block/sawmill_bottom",
+    "top": "vanillaadditions:block/sawmill_top",
+    "side": "vanillaadditions:block/sawmill_side",
+    "saw": "vanillaadditions:block/sawmill_saw",
+    "particle": "vanillaadditions:block/sawmill_side"
+  }
+}

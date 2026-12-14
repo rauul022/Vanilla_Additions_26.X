@@ -1,6 +1,45 @@
 {
   "block.vanillaadditions.vertical_slab_format": "%s vertical",
 
+
+  "item.vanillaadditions.farmer_hat": "Sombrero de granjero",
+
+  "block.vanillaadditions.jade_block": "Bloque de jade",
+  "block.vanillaadditions.jade_stairs": "Escaleras de jade",
+  "block.vanillaadditions.jade_slab": "Losa de jade",
+  "block.vanillaadditions.jade_wall": "Muro de jade",
+
+  "block.vanillaadditions.jade_bricks": "Ladrillos de jade",
+  "block.vanillaadditions.jade_brick_stairs": "Escaleras de ladrillos de jade",
+  "block.vanillaadditions.jade_brick_slab": "Losa de ladrillos de jade",
+  "block.vanillaadditions.jade_brick_wall": "Muro de ladrillos de jade",
+
+  "block.vanillaadditions.jade_tiles": "Baldosas de jade",
+  "block.vanillaadditions.jade_tile_stairs": "Escaleras de baldosas de jade",
+  "block.vanillaadditions.jade_tile_slab": "Losa de baldosas de jade",
+  "block.vanillaadditions.jade_tile_wall": "Muro de baldosas de jade",
+
+  "block.vanillaadditions.white_concrete_wall": "Muro de hormigón blanco",
+  "block.vanillaadditions.light_gray_concrete_wall": "Muro de hormigón gris claro",
+  "block.vanillaadditions.gray_concrete_wall": "Muro de hormigón gris",
+  "block.vanillaadditions.black_concrete_wall": "Muro de hormigón negro",
+  "block.vanillaadditions.brown_concrete_wall": "Muro de hormigón marrón",
+  "block.vanillaadditions.red_concrete_wall": "Muro de hormigón rojo",
+  "block.vanillaadditions.orange_concrete_wall": "Muro de hormigón naranja",
+  "block.vanillaadditions.yellow_concrete_wall": "Muro de hormigón amarillo",
+  "block.vanillaadditions.lime_concrete_wall": "Muro de hormigón verde lima",
+  "block.vanillaadditions.green_concrete_wall": "Muro de hormigón verde",
+  "block.vanillaadditions.cyan_concrete_wall": "Muro de hormigón cian",
+  "block.vanillaadditions.light_blue_concrete_wall": "Muro de hormigón azul claro",
+  "block.vanillaadditions.blue_concrete_wall": "Muro de hormigón azul",
+  "block.vanillaadditions.purple_concrete_wall": "Muro de hormigón morado",
+  "block.vanillaadditions.magenta_concrete_wall": "Muro de hormigón magenta",
+  "block.vanillaadditions.pink_concrete_wall": "Muro de hormigón rosa",
+
+  "block.vanillaadditions.sawmill": "Aserradero",
+  "container.vanillaadditions.sawmill": "Aserradero",
+  "entity.minecraft.villager.vanillaadditions.carpenter": "Carpintero",
+
   "item.vanillaadditions.lead_nugget": "Pepita de plomo",
   "item.vanillaadditions.jade": "Jade",
   "item.vanillaadditions.raw_jade": "Jade en bruto",

@@ -7,6 +7,7 @@ import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
@@ -32,6 +33,38 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes() {
+        /* ======================================================= */
+        /* SAWMILL                                                 */
+        /* ======================================================= */
+
+        shaped(
+                RecipeCategory.DECORATIONS,
+                ModBlocks.SAWMILL.get()
+        )
+                .pattern(" I ")
+                .pattern("PPP")
+                .define('I', Items.IRON_INGOT)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy(
+                        "has_iron_ingot",
+                        has(Items.IRON_INGOT)
+                )
+                .save(output);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         /* ======================================================= */
         /* VERTICAL SLABS                                          */
         /* ======================================================= */
@@ -87,16 +120,162 @@ public class ModRecipeProvider extends RecipeProvider {
 
 
 
+        /* ======================================================= */
+        /* JADE BLOCKSET                                           */
+        /* ======================================================= */
+
+// 9 Jade <-> 1 Jade Block
+        updateCompress(
+                ModItems.JADE.get(),
+                ModBlocks.JADE_BLOCK.get()
+        );
+
+// 4 Jade -> 4 Jade Bricks
+        createBricksRecipe(
+                ModItems.JADE.get(),
+                ModBlocks.JADE_BRICKS.get()
+        );
+
+// 2 Jade -> 2 Jade Tiles
+        updateTwoVertical(
+                ModItems.JADE.get(),
+                ModBlocks.JADE_TILES.get()
+        );
+
+        /* JADE SHAPES */
+
+        createStairsRecipe(
+                ModBlocks.JADE_BLOCK.get(),
+                ModBlocks.JADE_STAIRS.get()
+        );
+
+        createTerracottaWallRecipes(
+                ModBlocks.JADE_BLOCK.get(),
+                ModBlocks.JADE_WALL.get()
+        );
+
+        /* JADE BRICK SHAPES */
+
+        createStairsRecipe(
+                ModBlocks.JADE_BRICKS.get(),
+                ModBlocks.JADE_BRICK_STAIRS.get()
+        );
+
+        createTerracottaWallRecipes(
+                ModBlocks.JADE_BRICKS.get(),
+                ModBlocks.JADE_BRICK_WALL.get()
+        );
+
+        /* JADE TILE SHAPES */
+
+        createStairsRecipe(
+                ModBlocks.JADE_TILES.get(),
+                ModBlocks.JADE_TILE_STAIRS.get()
+        );
+
+        createTerracottaWallRecipes(
+                ModBlocks.JADE_TILES.get(),
+                ModBlocks.JADE_TILE_WALL.get()
+        );
+
+        /* STONECUTTER */
+
+        createStonecuttingRecipe(
+                ModBlocks.JADE_BLOCK.get(),
+                ModBlocks.JADE_STAIRS.get(), 1
+        );
+
+        createStonecuttingRecipe(
+                ModBlocks.JADE_BLOCK.get(),
+                ModBlocks.JADE_WALL.get(), 1
+        );
+
+        createStonecuttingRecipe(
+                ModBlocks.JADE_BRICKS.get(),
+                ModBlocks.JADE_BRICK_STAIRS.get(), 1
+        );
+
+        createStonecuttingRecipe(
+                ModBlocks.JADE_BRICKS.get(),
+                ModBlocks.JADE_BRICK_WALL.get(), 1
+        );
+
+        createStonecuttingRecipe(
+                ModBlocks.JADE_TILES.get(),
+                ModBlocks.JADE_TILE_STAIRS.get(), 1
+        );
+
+        createStonecuttingRecipe(
+                ModBlocks.JADE_TILES.get(),
+                ModBlocks.JADE_TILE_WALL.get(), 1
+        );
+
+        oreSmelting(
+                List.of(
+                        ModBlocks.JADE_ORE.get(),
+                        ModBlocks.DEEPSLATE_JADE_ORE.get()
+                ),
+                RecipeCategory.MISC,
+                CookingBookCategory.MISC,
+                ModItems.JADE.get(),
+                0.25f, 200, "jade"
+        );
+
+        oreBlasting(
+                List.of(
+                        ModBlocks.JADE_ORE.get(),
+                        ModBlocks.DEEPSLATE_JADE_ORE.get()
+                ),
+                RecipeCategory.MISC,
+                CookingBookCategory.MISC,
+                ModItems.JADE.get(),
+                0.25f, 100, "jade"
+        );
+
+        /* JADE SLABS - CRAFTING */
+
+        createSlabsRecipe(
+                ModBlocks.JADE_BLOCK.get(),
+                ModBlocks.JADE_SLAB.get()
+        );
+
+        createSlabsRecipe(
+                ModBlocks.JADE_BRICKS.get(),
+                ModBlocks.JADE_BRICK_SLAB.get()
+        );
+
+        createSlabsRecipe(
+                ModBlocks.JADE_TILES.get(),
+                ModBlocks.JADE_TILE_SLAB.get()
+        );
+
+        /* JADE SLABS - STONECUTTER */
+
+        createStonecuttingRecipe(
+                ModBlocks.JADE_BLOCK.get(),
+                ModBlocks.JADE_SLAB.get(), 2
+        );
+
+        createStonecuttingRecipe(
+                ModBlocks.JADE_BRICKS.get(),
+                ModBlocks.JADE_BRICK_SLAB.get(), 2
+        );
+
+        createStonecuttingRecipe(
+                ModBlocks.JADE_TILES.get(),
+                ModBlocks.JADE_TILE_SLAB.get(), 2
+        );
+
+
+
+
+
+
 
 
 
         // PENDIENTE RECOLOCAR
         updateCompress(ModItems.LEAD_NUGGET.get(), ModItems.LEAD_INGOT.get());
-
-        updateCompress(ModItems.RAW_JADE.get(), ModBlocks.RAW_JADE_BLOCK.get());
-
-        oreSmelting(List.of(ModItems.RAW_JADE.get(), ModBlocks.JADE_ORE.get(), ModBlocks.DEEPSLATE_JADE_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.JADE.get(), 0.25f, 200, "jade");
-        oreBlasting(List.of(ModItems.RAW_JADE.get(), ModBlocks.JADE_ORE.get(), ModBlocks.DEEPSLATE_JADE_ORE.get()), RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.JADE.get(), 0.25f, 100, "jade");
 
         updateCompress(ModItems.RAW_ALUMINIUM.get(), ModBlocks.RAW_ALUMINIUM_BLOCK.get());
 
@@ -356,6 +535,28 @@ public class ModRecipeProvider extends RecipeProvider {
                         wall.get()
                 )
         );
+
+        /* ======================================================= */
+        /* CONCRETE WALLS                                          */
+        /* ======================================================= */
+
+        ModBlocks.CONCRETE_WALLS.forEach((color, wall) -> {
+
+            Block concrete = ModBlocks.getVanillaConcrete(color);
+
+            // Crafting Table
+            createTerracottaWallRecipes(
+                    concrete,
+                    wall.get()
+            );
+
+            // Stonecutter
+            createStonecuttingRecipe(
+                    concrete,
+                    wall.get(),
+                    1
+            );
+        });
 
 
         /* ======================================================= */

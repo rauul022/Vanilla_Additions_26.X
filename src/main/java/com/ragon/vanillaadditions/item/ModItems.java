@@ -11,6 +11,7 @@ import com.ragon.vanillaadditions.item.custom.CoffeeMugItem;
 import com.ragon.vanillaadditions.item.custom.GoldHornItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumables;
 import net.neoforged.bus.api.IEventBus;
@@ -49,6 +50,21 @@ public class ModItems {
             );
 
 
+
+
+    /* ======================================================= */
+    /* FARMER HAT                                              */
+    /* ======================================================= */
+
+    public static final DeferredItem<Item> FARMER_HAT =
+            ITEMS.registerItem(
+                    "farmer_hat",
+                    properties -> new Item(
+                            properties
+                                    .stacksTo(1)
+                                    .equippable(EquipmentSlot.HEAD)
+                    )
+            );
 
 
 
@@ -242,8 +258,6 @@ public class ModItems {
     public static final DeferredItem<Item> LEAD_NUGGET = ITEMS.registerSimpleItem("lead_nugget");
 
     public static final DeferredItem<Item> JADE = ITEMS.registerSimpleItem("jade");
-
-    public static final DeferredItem<Item> RAW_JADE = ITEMS.registerSimpleItem("raw_jade");
 
     public static final DeferredItem<Item> ALUMINIUM_INGOT = ITEMS.registerSimpleItem("aluminium_ingot");
 

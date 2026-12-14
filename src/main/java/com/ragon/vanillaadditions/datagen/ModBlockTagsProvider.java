@@ -133,11 +133,71 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
 
 
+
+
+        /* ======================================================= */
+        /* JADE BLOCKSET                                           */
+        /* ======================================================= */
+
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+                ModBlocks.JADE_STAIRS.key(),
+                ModBlocks.JADE_SLAB.key(),
+                ModBlocks.JADE_WALL.key(),
+
+                ModBlocks.JADE_BRICKS.key(),
+                ModBlocks.JADE_BRICK_STAIRS.key(),
+                ModBlocks.JADE_BRICK_SLAB.key(),
+                ModBlocks.JADE_BRICK_WALL.key(),
+
+                ModBlocks.JADE_TILES.key(),
+                ModBlocks.JADE_TILE_STAIRS.key(),
+                ModBlocks.JADE_TILE_SLAB.key(),
+                ModBlocks.JADE_TILE_WALL.key()
+        );
+
+        tag(BlockTags.STAIRS).add(
+                ModBlocks.JADE_STAIRS.key(),
+                ModBlocks.JADE_BRICK_STAIRS.key(),
+                ModBlocks.JADE_TILE_STAIRS.key()
+        );
+
+        tag(BlockTags.SLABS).add(
+                ModBlocks.JADE_SLAB.key(),
+                ModBlocks.JADE_BRICK_SLAB.key(),
+                ModBlocks.JADE_TILE_SLAB.key()
+        );
+
+        tag(BlockTags.WALLS).add(
+                ModBlocks.JADE_WALL.key(),
+                ModBlocks.JADE_BRICK_WALL.key(),
+                ModBlocks.JADE_TILE_WALL.key()
+        );
+
+
+        /* CONCRETE WALLS */
+
+        ModBlocks.CONCRETE_WALLS.values().forEach(wall -> {
+
+            tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                    .add(wall.key());
+
+            tag(BlockTags.WALLS)
+                    .add(wall.key());
+        });
+
+        /* SAWMILL */
+
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlocks.SAWMILL.key());
+
+
+
+
         // PENDIENTE RECOLOCAR
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
                 ModBlocks.JADE_ORE.key(),
                 ModBlocks.DEEPSLATE_JADE_ORE.key(),
-                ModBlocks.RAW_JADE_BLOCK.key(),
+                ModBlocks.JADE_BLOCK.key(),
                 ModBlocks.ALUMINIUM_ORE.key(),
                 ModBlocks.DEEPSLATE_ALUMINIUM_ORE.key(),
                 ModBlocks.RAW_ALUMINIUM_BLOCK.key(),
@@ -174,7 +234,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_IRON_TOOL).add(
                 ModBlocks.JADE_ORE.key(),
                 ModBlocks.DEEPSLATE_JADE_ORE.key(),
-                ModBlocks.RAW_JADE_BLOCK.key(),
+                ModBlocks.JADE_BLOCK.key(),
                 ModBlocks.ALUMINIUM_ORE.key(),
                 ModBlocks.DEEPSLATE_ALUMINIUM_ORE.key(),
                 ModBlocks.RAW_ALUMINIUM_BLOCK.key()

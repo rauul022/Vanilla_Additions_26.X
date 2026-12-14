@@ -10,9 +10,11 @@ import com.ragon.vanillaadditions.effect.ModEffects;
 import com.ragon.vanillaadditions.event.ButterEvents;
 import com.ragon.vanillaadditions.event.InsomniaEvents;
 import com.ragon.vanillaadditions.item.ModItems;
+import com.ragon.vanillaadditions.menu.ModMenus;
 import com.ragon.vanillaadditions.recipe.CoffeeRecipe;
 import com.ragon.vanillaadditions.sound.ModSounds;
 import com.ragon.vanillaadditions.block.head.ModMobHeads;
+import com.ragon.vanillaadditions.villager.ModVillagers;
 import net.minecraft.world.item.CreativeModeTabs;
 import org.slf4j.Logger;
 
@@ -102,6 +104,12 @@ public class VanillaAdditions {
 
         // Vertical Slabs
         ModVerticalSlabs.register(modEventBus);
+
+        // Sawmill
+        ModMenus.register(modEventBus);
+
+        // Villagers
+        ModVillagers.register(modEventBus);
 
         /* ======================================================= */
         /* CROP HARVEST EVENTS                                     */

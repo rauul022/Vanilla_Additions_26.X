@@ -45,7 +45,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.getRK(ModBlocks.RAW_LEAD_BLOCK.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.JADE_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.DEEPSLATE_JADE_ORE.get().asItem()))
-                .add(ModItems.getRK(ModBlocks.RAW_JADE_BLOCK.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.JADE_BLOCK.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.ALUMINIUM_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.RAW_ALUMINIUM_BLOCK.get().asItem()))
@@ -60,7 +60,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.getRK(ModBlocks.RAW_LEAD_BLOCK.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.JADE_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.DEEPSLATE_JADE_ORE.get().asItem()))
-                .add(ModItems.getRK(ModBlocks.RAW_JADE_BLOCK.get().asItem()))
+                .add(ModItems.getRK(ModBlocks.JADE_BLOCK.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.ALUMINIUM_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.DEEPSLATE_ALUMINIUM_ORE.get().asItem()))
                 .add(ModItems.getRK(ModBlocks.RAW_ALUMINIUM_BLOCK.get().asItem()))
@@ -96,6 +96,43 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                         ModBlocks.BLACK_DAHLIA.get().asItem()
                                 .builtInRegistryHolder().key()
                 );
+
+
+
+
+
+
+
+
+        /* JADE STAIRS */
+        tag(ItemTags.create(Identifier.withDefaultNamespace("stairs")))
+                .add(
+                        ModItems.getRK(ModBlocks.JADE_STAIRS.get().asItem()),
+                        ModItems.getRK(ModBlocks.JADE_BRICK_STAIRS.get().asItem()),
+                        ModItems.getRK(ModBlocks.JADE_TILE_STAIRS.get().asItem())
+                );
+
+        /* JADE SLABS */
+        tag(ItemTags.create(Identifier.withDefaultNamespace("slabs")))
+                .add(
+                        ModItems.getRK(ModBlocks.JADE_SLAB.get().asItem()),
+                        ModItems.getRK(ModBlocks.JADE_BRICK_SLAB.get().asItem()),
+                        ModItems.getRK(ModBlocks.JADE_TILE_SLAB.get().asItem())
+                );
+
+        /* JADE WALLS */
+        tag(ItemTags.WALLS).add(
+                ModItems.getRK(ModBlocks.JADE_WALL.get().asItem()),
+                ModItems.getRK(ModBlocks.JADE_BRICK_WALL.get().asItem()),
+                ModItems.getRK(ModBlocks.JADE_TILE_WALL.get().asItem())
+        );
+
+        /* CONCRETE WALLS */
+
+        ModBlocks.CONCRETE_WALLS.values().forEach(wall ->
+                tag(ItemTags.WALLS)
+                        .add(ModItems.getRK(wall.get().asItem()))
+        );
 
 
 
