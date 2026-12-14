@@ -1463,7 +1463,7 @@ public class ModBlocks {
 
         return registerBlock(
                 name,
-                properties -> new RotatedPillarBlock(
+                properties -> new CropCrateBlock(
                         properties
                                 .strength(2.0f, 3.0f)
                                 .sound(BlockSoundSets.WOOD)

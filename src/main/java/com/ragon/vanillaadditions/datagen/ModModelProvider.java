@@ -10,6 +10,7 @@ import net.minecraft.client.data.models.*;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
@@ -399,15 +400,67 @@ public class ModModelProvider extends ModelProvider {
                         blockModels.modelOutput
                 );
 
-        /* BLOCKSTATE */
+        var variant = BlockModelGenerators.plainVariant(model);
 
-        if (block instanceof RotatedPillarBlock) {
+        /* =================================================== */
+        /* DIRECTIONAL CRATES                                  */
+        /* =================================================== */
+
+        if (block instanceof CropCrateBlock) {
 
             blockModels.blockStateOutput.accept(
-                    BlockModelGenerators.createAxisAlignedPillarBlock(
-                            block,
-                            BlockModelGenerators.plainVariant(model)
-                    )
+                    MultiVariantGenerator.dispatch(block)
+                            .with(
+                                    PropertyDispatch.initial(
+                                                    CropCrateBlock.FACING
+                                            )
+
+                                            .select(
+                                                    Direction.UP,
+                                                    variant
+                                            )
+
+                                            .select(
+                                                    Direction.DOWN,
+                                                    variant.with(
+                                                            BlockModelGenerators.X_ROT_180
+                                                    )
+                                            )
+
+                                            .select(
+                                                    Direction.NORTH,
+                                                    variant.with(
+                                                            BlockModelGenerators.X_ROT_90
+                                                    )
+                                            )
+
+                                            .select(
+                                                    Direction.SOUTH,
+                                                    variant.with(
+                                                            BlockModelGenerators.X_ROT_90
+                                                    ).with(
+                                                            BlockModelGenerators.Y_ROT_180
+                                                    )
+                                            )
+
+                                            .select(
+                                                    Direction.EAST,
+                                                    variant.with(
+                                                            BlockModelGenerators.X_ROT_90
+                                                    ).with(
+                                                            BlockModelGenerators.Y_ROT_90
+                                                    )
+                                            )
+
+                                            .select(
+                                                    Direction.WEST,
+                                                    variant.with(
+                                                            BlockModelGenerators.X_ROT_90
+                                                    ).with(
+                                                            BlockModelGenerators.Y_ROT_270
+                                                    )
+                                            )
+                            )
             );
 
         } else {
@@ -415,12 +468,10 @@ public class ModModelProvider extends ModelProvider {
             blockModels.blockStateOutput.accept(
                     MultiVariantGenerator.dispatch(
                             block,
-                            BlockModelGenerators.plainVariant(model)
+                            variant
                     )
             );
         }
-
-        /* INVENTORY MODEL */
 
         blockModels.registerSimpleItemModel(block, model);
     }
