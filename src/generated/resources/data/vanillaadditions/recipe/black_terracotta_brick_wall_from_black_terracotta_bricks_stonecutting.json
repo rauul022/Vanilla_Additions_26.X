@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:black_terracotta_bricks",
+  "result": {
+    "id": "vanillaadditions:black_terracotta_brick_wall"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "vanillaadditions:block/yellow_chalk_tiles"
+  }
+}

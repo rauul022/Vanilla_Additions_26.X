@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "vanillaadditions:block/black_dahlia_bottom"
+    },
+    "half=upper": {
+      "model": "vanillaadditions:block/black_dahlia_top"
+    }
+  }
+}

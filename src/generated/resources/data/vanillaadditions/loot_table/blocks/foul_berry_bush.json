@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vanillaadditions:foul_berry_bush",
+        "state": {
+          "age": "4",
+          "half": "lower"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vanillaadditions:foul_berries"
+        }
+      ],
+      "modifier": {
+        "type": "minecraft:set_count",
+        "count": {
+          "type": "minecraft:uniform",
+          "max": 4,
+          "min": 2
+        }
+      },
+      "rolls": 1
+    },
+    {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vanillaadditions:foul_berry_bush",
+        "state": {
+          "age": "5",
+          "half": "lower"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vanillaadditions:foul_berries"
+        }
+      ],
+      "modifier": {
+        "type": "minecraft:set_count",
+        "count": {
+          "type": "minecraft:uniform",
+          "max": 6,
+          "min": 4
+        }
+      },
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "vanillaadditions:blocks/foul_berry_bush"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:purple_polished_chalk",
+  "result": {
+    "id": "vanillaadditions:purple_polished_chalk_wall"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "vanillaadditions:block/light_blue_polished_chalk"
+  }
+}

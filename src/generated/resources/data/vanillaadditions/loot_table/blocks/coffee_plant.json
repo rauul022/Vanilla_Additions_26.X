@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "vanillaadditions:coffee_plant",
+        "state": {
+          "age": "6",
+          "half": "lower"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vanillaadditions:coffee_cherry"
+        }
+      ],
+      "modifier": {
+        "type": "minecraft:set_count",
+        "count": {
+          "type": "minecraft:uniform",
+          "max": 4,
+          "min": 2
+        }
+      },
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "vanillaadditions:blocks/coffee_plant"
+}

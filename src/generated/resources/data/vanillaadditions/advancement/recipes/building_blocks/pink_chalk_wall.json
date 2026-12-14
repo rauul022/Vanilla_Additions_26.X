@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pink_chalk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:pink_chalk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:pink_chalk_wall"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pink_chalk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:pink_chalk_wall"
+    ]
+  }
+}

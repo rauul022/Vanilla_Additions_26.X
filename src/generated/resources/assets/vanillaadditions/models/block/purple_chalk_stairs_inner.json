@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "vanillaadditions:block/purple_chalk",
+    "side": "vanillaadditions:block/purple_chalk",
+    "top": "vanillaadditions:block/purple_chalk"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=east,type=bottom": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_east"
+    },
+    "facing=east,type=double": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_double"
+    },
+    "facing=east,type=top": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_east"
+    },
+    "facing=north,type=bottom": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_north"
+    },
+    "facing=north,type=double": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_double"
+    },
+    "facing=north,type=top": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_north"
+    },
+    "facing=south,type=bottom": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_south"
+    },
+    "facing=south,type=double": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_double"
+    },
+    "facing=south,type=top": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_south"
+    },
+    "facing=west,type=bottom": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_west"
+    },
+    "facing=west,type=double": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_double"
+    },
+    "facing=west,type=top": {
+      "model": "vanillaadditions:block/vertical_slab/minecraft/cut_sandstone_slab_west"
+    }
+  }
+}

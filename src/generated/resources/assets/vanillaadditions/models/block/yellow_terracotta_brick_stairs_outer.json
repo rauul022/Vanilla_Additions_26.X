@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "vanillaadditions:block/yellow_terracotta_bricks",
+    "side": "vanillaadditions:block/yellow_terracotta_bricks",
+    "top": "vanillaadditions:block/yellow_terracotta_bricks"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:cyan_chalk_tiles",
+  "result": {
+    "id": "vanillaadditions:cyan_chalk_tiles_wall"
+  }
+}

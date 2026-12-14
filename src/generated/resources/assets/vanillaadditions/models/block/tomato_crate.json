@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "vanillaadditions:block/crate_bottom",
+    "side": "vanillaadditions:block/tomato_crate_side",
+    "top": "vanillaadditions:block/tomato_crate_top"
+  }
+}

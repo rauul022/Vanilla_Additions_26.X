@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "vanillaadditions:block/orange_chalk_tiles",
+    "side": "vanillaadditions:block/orange_chalk_tiles",
+    "top": "vanillaadditions:block/orange_chalk_tiles"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "vanillaadditions:orange_chalk_slab"
+  ],
+  "result": {
+    "id": "vanillaadditions:vertical_slab/vanillaadditions/orange_chalk_slab"
+  }
+}

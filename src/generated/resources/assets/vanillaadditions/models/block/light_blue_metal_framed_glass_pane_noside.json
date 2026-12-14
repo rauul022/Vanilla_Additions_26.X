@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_glass_pane_noside",
+  "textures": {
+    "pane": "vanillaadditions:block/light_blue_metal_framed_glass"
+  }
+}

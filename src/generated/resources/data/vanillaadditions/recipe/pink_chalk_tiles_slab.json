@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "vanillaadditions:pink_chalk_tiles"
+  },
+  "pattern": [
+    "CCC"
+  ],
+  "result": {
+    "count": 6,
+    "id": "vanillaadditions:pink_chalk_tiles_slab"
+  }
+}

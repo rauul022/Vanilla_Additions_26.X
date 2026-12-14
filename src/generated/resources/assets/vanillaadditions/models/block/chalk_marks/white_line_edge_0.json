@@ -1,0 +1,6 @@
+{
+  "parent": "vanillaadditions:block/chalk_mark_template",
+  "textures": {
+    "texture": "vanillaadditions:block/chalk_marks/white_line_edge_0"
+  }
+}

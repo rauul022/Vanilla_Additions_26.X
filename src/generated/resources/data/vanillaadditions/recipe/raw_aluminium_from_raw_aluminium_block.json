@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "vanillaadditions:raw_aluminium_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "vanillaadditions:raw_aluminium"
+  }
+}

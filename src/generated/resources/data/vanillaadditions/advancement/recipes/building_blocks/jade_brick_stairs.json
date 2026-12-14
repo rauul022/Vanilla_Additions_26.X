@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_jade_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:jade_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:jade_brick_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_jade_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:jade_brick_stairs"
+    ]
+  }
+}

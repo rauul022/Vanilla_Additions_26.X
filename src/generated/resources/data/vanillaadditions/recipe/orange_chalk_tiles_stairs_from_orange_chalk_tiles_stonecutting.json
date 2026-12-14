@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:orange_chalk_tiles",
+  "result": {
+    "id": "vanillaadditions:orange_chalk_tiles_stairs"
+  }
+}

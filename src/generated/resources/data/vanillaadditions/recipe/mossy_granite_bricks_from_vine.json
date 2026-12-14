@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "vanillaadditions:granite_bricks",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "vanillaadditions:mossy_granite_bricks"
+  }
+}

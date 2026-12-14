@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "vanillaadditions:block/magenta_polished_chalk",
+    "side": "vanillaadditions:block/magenta_polished_chalk",
+    "top": "vanillaadditions:block/magenta_polished_chalk"
+  }
+}

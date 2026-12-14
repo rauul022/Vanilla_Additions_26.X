@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "vanillaadditions:vertical_slab/minecraft/smooth_red_sandstone_slab"
+  ],
+  "result": {
+    "id": "minecraft:smooth_red_sandstone_slab"
+  }
+}

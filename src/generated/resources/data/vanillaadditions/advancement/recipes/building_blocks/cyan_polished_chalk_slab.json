@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cyan_polished_chalk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:cyan_polished_chalk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:cyan_polished_chalk_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cyan_polished_chalk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:cyan_polished_chalk_slab"
+    ]
+  }
+}

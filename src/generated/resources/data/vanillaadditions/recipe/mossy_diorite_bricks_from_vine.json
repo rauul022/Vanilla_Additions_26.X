@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "vanillaadditions:diorite_bricks",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "vanillaadditions:mossy_diorite_bricks"
+  }
+}

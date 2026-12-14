@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vanillaadditions:block/lime_chalk_tiles_slab"
+    },
+    "type=double": {
+      "model": "vanillaadditions:block/lime_chalk_tiles"
+    },
+    "type=top": {
+      "model": "vanillaadditions:block/lime_chalk_tiles_slab_top"
+    }
+  }
+}

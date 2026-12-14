@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_coffee_cherry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:coffee_cherry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:coffee_beans"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_coffee_cherry"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:coffee_beans"
+    ]
+  }
+}

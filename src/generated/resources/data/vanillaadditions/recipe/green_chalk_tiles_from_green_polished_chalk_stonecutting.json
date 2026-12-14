@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:green_polished_chalk",
+  "result": {
+    "id": "vanillaadditions:green_chalk_tiles"
+  }
+}

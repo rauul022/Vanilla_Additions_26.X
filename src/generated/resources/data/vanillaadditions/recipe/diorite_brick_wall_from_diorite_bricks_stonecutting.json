@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:diorite_bricks",
+  "result": {
+    "id": "vanillaadditions:diorite_brick_wall"
+  }
+}

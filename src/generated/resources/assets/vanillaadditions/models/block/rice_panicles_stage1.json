@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "vanillaadditions:block/rice_panicles_stage1"
+  }
+}

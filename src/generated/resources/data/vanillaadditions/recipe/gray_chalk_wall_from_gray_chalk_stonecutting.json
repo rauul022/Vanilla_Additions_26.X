@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:gray_chalk",
+  "result": {
+    "id": "vanillaadditions:gray_chalk_wall"
+  }
+}

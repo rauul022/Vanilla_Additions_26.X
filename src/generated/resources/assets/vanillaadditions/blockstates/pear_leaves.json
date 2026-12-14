@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "fruiting=false": {
+      "model": "minecraft:block/oak_leaves"
+    },
+    "fruiting=true": {
+      "model": "vanillaadditions:block/pear_leaves"
+    }
+  }
+}

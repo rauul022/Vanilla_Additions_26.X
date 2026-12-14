@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:jade_tiles",
+  "result": {
+    "id": "vanillaadditions:jade_tile_stairs"
+  }
+}

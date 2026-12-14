@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_light_gray_chalk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:light_gray_chalk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:light_gray_chalk_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_light_gray_chalk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:light_gray_chalk_slab"
+    ]
+  }
+}

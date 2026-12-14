@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "vanillaadditions:block/orange_chalk",
+    "side": "vanillaadditions:block/orange_chalk",
+    "top": "vanillaadditions:block/orange_chalk"
+  }
+}

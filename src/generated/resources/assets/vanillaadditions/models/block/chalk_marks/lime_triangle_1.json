@@ -1,0 +1,6 @@
+{
+  "parent": "vanillaadditions:block/chalk_mark_template",
+  "textures": {
+    "texture": "vanillaadditions:block/chalk_marks/lime_triangle_1"
+  }
+}

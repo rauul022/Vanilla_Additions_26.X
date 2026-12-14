@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:lime_chalk",
+  "result": {
+    "count": 2,
+    "id": "vanillaadditions:lime_chalk_slab"
+  }
+}

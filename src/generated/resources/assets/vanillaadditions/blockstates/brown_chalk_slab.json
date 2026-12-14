@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vanillaadditions:block/brown_chalk_slab"
+    },
+    "type=double": {
+      "model": "vanillaadditions:block/brown_chalk"
+    },
+    "type=top": {
+      "model": "vanillaadditions:block/brown_chalk_slab_top"
+    }
+  }
+}

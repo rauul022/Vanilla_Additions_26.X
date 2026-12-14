@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "vanillaadditions:block/corn_stage6_bottom"
+  }
+}

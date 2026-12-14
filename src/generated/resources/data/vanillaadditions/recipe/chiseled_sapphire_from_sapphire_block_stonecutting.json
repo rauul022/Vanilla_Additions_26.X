@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:sapphire_block",
+  "result": {
+    "id": "vanillaadditions:chiseled_sapphire"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "coloured_chalk",
+  "key": {
+    "C": "vanillaadditions:chalk",
+    "D": "minecraft:red_dye"
+  },
+  "pattern": [
+    "CCC",
+    "CDC",
+    "CCC"
+  ],
+  "result": {
+    "count": 8,
+    "id": "vanillaadditions:red_chalk"
+  }
+}

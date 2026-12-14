@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:magenta_chalk",
+  "result": {
+    "id": "vanillaadditions:magenta_chalk_stairs"
+  }
+}

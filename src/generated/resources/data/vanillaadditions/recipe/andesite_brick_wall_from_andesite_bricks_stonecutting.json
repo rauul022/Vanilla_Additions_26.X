@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:andesite_bricks",
+  "result": {
+    "id": "vanillaadditions:andesite_brick_wall"
+  }
+}

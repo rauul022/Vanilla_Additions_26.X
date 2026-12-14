@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "vanillaadditions:coffee_beans_roasted"
+  ],
+  "result": {
+    "id": "vanillaadditions:coffee_powder"
+  }
+}

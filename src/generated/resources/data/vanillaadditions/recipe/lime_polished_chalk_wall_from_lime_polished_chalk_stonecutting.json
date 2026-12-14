@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:lime_polished_chalk",
+  "result": {
+    "id": "vanillaadditions:lime_polished_chalk_wall"
+  }
+}

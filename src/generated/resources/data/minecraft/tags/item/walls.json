@@ -1,0 +1,23 @@
+{
+  "values": [
+    "vanillaadditions:jade_wall",
+    "vanillaadditions:jade_brick_wall",
+    "vanillaadditions:jade_tile_wall",
+    "vanillaadditions:white_concrete_wall",
+    "vanillaadditions:orange_concrete_wall",
+    "vanillaadditions:magenta_concrete_wall",
+    "vanillaadditions:light_blue_concrete_wall",
+    "vanillaadditions:yellow_concrete_wall",
+    "vanillaadditions:lime_concrete_wall",
+    "vanillaadditions:pink_concrete_wall",
+    "vanillaadditions:gray_concrete_wall",
+    "vanillaadditions:light_gray_concrete_wall",
+    "vanillaadditions:cyan_concrete_wall",
+    "vanillaadditions:purple_concrete_wall",
+    "vanillaadditions:blue_concrete_wall",
+    "vanillaadditions:brown_concrete_wall",
+    "vanillaadditions:green_concrete_wall",
+    "vanillaadditions:red_concrete_wall",
+    "vanillaadditions:black_concrete_wall"
+  ]
+}

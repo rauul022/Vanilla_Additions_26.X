@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "vanillaadditions:block/lime_chalk",
+    "side": "vanillaadditions:block/lime_chalk",
+    "top": "vanillaadditions:block/lime_chalk"
+  }
+}

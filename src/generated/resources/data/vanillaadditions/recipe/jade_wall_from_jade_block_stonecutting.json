@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:jade_block",
+  "result": {
+    "id": "vanillaadditions:jade_wall"
+  }
+}

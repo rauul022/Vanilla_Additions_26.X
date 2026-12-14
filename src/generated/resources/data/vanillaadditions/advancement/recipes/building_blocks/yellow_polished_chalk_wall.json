@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:yellow_polished_chalk_wall"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_yellow_polished_chalk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:yellow_polished_chalk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yellow_polished_chalk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:yellow_polished_chalk_wall"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "vanillaadditions:coffee_cherry"
+  ],
+  "result": {
+    "count": 2,
+    "id": "vanillaadditions:coffee_beans"
+  }
+}

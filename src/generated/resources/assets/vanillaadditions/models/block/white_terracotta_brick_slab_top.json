@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "vanillaadditions:block/white_terracotta_bricks",
+    "side": "vanillaadditions:block/white_terracotta_bricks",
+    "top": "vanillaadditions:block/white_terracotta_bricks"
+  }
+}

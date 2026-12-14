@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:blue_terracotta_bricks",
+  "result": {
+    "id": "vanillaadditions:blue_terracotta_brick_stairs"
+  }
+}

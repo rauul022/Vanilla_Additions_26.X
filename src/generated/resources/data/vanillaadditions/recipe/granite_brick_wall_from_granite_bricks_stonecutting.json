@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:granite_bricks",
+  "result": {
+    "id": "vanillaadditions:granite_brick_wall"
+  }
+}

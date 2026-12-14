@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_purple_chalk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:purple_chalk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:purple_polished_chalk"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_purple_chalk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:purple_polished_chalk"
+    ]
+  }
+}

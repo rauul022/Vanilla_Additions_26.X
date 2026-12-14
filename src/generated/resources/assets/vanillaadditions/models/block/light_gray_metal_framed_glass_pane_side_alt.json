@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_side_alt",
+  "textures": {
+    "edge": "vanillaadditions:block/metal_framed_glass_pane_top",
+    "pane": "vanillaadditions:block/light_gray_metal_framed_glass"
+  }
+}

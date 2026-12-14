@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:yellow_chalk",
+  "result": {
+    "id": "vanillaadditions:yellow_polished_chalk"
+  }
+}

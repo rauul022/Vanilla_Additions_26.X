@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "vanillaadditions:block/lime_chalk_tiles",
+    "side": "vanillaadditions:block/lime_chalk_tiles",
+    "top": "vanillaadditions:block/lime_chalk_tiles"
+  }
+}

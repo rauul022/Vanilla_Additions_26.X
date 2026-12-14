@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:jade_bricks",
+  "result": {
+    "count": 2,
+    "id": "vanillaadditions:jade_brick_slab"
+  }
+}

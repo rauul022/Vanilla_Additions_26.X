@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "vanillaadditions:carpenter/1/buy",
+    "vanillaadditions:carpenter/1/sell"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "vanillaadditions:andesite_bricks",
+    "minecraft:moss_block"
+  ],
+  "result": {
+    "id": "vanillaadditions:mossy_andesite_bricks"
+  }
+}

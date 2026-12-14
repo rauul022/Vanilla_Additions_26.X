@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "vanillaadditions:block/cauliflower_crop_stage2"
+  }
+}
