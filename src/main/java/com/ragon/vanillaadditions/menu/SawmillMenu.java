@@ -181,31 +181,46 @@ public final class SawmillMenu extends AbstractContainerMenu {
     @Override
     public void slotsChanged(Container container) {
 
+        if (serverSide && container == input) {
+
+            Item current = input.getItem(0).getItem();
+
+            if (current != previous) {
+
+                previous = current;
+
+                selected.set(-1);
+            }
+
+            refresh();
+        }
+
         super.slotsChanged(container);
 
-        if (container != input || !serverSide) {
-            return;
+        if (serverSide && container == input) {
+            broadcastChanges();
         }
-
-        Item item = input.getItem(0).getItem();
-
-        if (item != previous) {
-
-            previous = item;
-            selected.set(-1);
-        }
-
-        refresh();
-        broadcastChanges();
     }
 
     @Override
     public boolean clickMenuButton(Player player, int index) {
 
-        if (!serverSide
-                || !(player instanceof ServerPlayer)
-                || !stillValid(player)
-                || player.isSpectator()) {
+        if (!serverSide) {
+
+            System.out.println(
+                    "[SAWMILL MENU] Rejected: client side"
+            );
+
+            return false;
+        }
+
+        if (!(player instanceof ServerPlayer)
+                || player.isSpectator()
+                || !stillValid(player)) {
+
+            System.out.println(
+                    "[SAWMILL MENU] Rejected: invalid player/menu"
+            );
 
             return false;
         }
@@ -216,14 +231,21 @@ public final class SawmillMenu extends AbstractContainerMenu {
                 || index < 0
                 || index >= availableRecipes.size()) {
 
+            System.out.println(
+                    "[SAWMILL MENU] Rejected: invalid recipe"
+            );
+
             return false;
         }
+
+        // Synchronize the current input before selecting.
+        previous = input.getItem(0).getItem();
 
         selected.set(index);
 
         refresh();
 
-        broadcastChanges();
+        broadcastFullState();
 
         System.out.println(
                 "[SAWMILL MENU] Selected: "

@@ -62,27 +62,53 @@ public record SawmillSelectionPayload(
         context.enqueueWork(() -> {
 
             VanillaAdditions.LOGGER.info(
-                    "[SAWMILL SERVER] Received recipe: {}",
-                    payload.recipeIndex()
+                    "[SAWMILL SERVER] Received: {} | Container: {}",
+                    payload.recipeIndex(),
+                    payload.containerId()
             );
 
             if (!(context.player() instanceof ServerPlayer player)) {
+
+                VanillaAdditions.LOGGER.warn(
+                        "[SAWMILL SERVER] Rejected: not ServerPlayer"
+                );
+
                 return;
             }
 
             if (player.isSpectator()) {
+
+                VanillaAdditions.LOGGER.warn(
+                        "[SAWMILL SERVER] Rejected: spectator"
+                );
+
                 return;
             }
 
             if (!(player.containerMenu instanceof SawmillMenu menu)) {
+
+                VanillaAdditions.LOGGER.warn(
+                        "[SAWMILL SERVER] Rejected: wrong menu"
+                );
+
                 return;
             }
 
             if (menu.containerId != payload.containerId()) {
+
+                VanillaAdditions.LOGGER.warn(
+                        "[SAWMILL SERVER] Rejected: container ID mismatch"
+                );
+
                 return;
             }
 
             if (!menu.stillValid(player)) {
+
+                VanillaAdditions.LOGGER.warn(
+                        "[SAWMILL SERVER] Rejected: menu not valid"
+                );
+
                 return;
             }
 
