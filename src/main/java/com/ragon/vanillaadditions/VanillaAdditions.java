@@ -11,6 +11,7 @@ import com.ragon.vanillaadditions.event.ButterEvents;
 import com.ragon.vanillaadditions.event.InsomniaEvents;
 import com.ragon.vanillaadditions.item.ModItems;
 import com.ragon.vanillaadditions.menu.ModMenus;
+import com.ragon.vanillaadditions.network.SawmillSelectionPayload;
 import com.ragon.vanillaadditions.recipe.CoffeeRecipe;
 import com.ragon.vanillaadditions.sound.ModSounds;
 import com.ragon.vanillaadditions.block.head.ModMobHeads;
@@ -107,6 +108,7 @@ public class VanillaAdditions {
 
         // Sawmill
         ModMenus.register(modEventBus);
+        modEventBus.addListener(SawmillSelectionPayload::register);
 
         // Villagers
         ModVillagers.register(modEventBus);

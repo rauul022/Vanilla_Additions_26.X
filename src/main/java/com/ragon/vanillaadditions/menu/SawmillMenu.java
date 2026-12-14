@@ -159,17 +159,23 @@ public final class SawmillMenu extends AbstractContainerMenu {
             return;
         }
 
-        if (validSelection()) {
+        var availableRecipes = recipes();
 
-            result.setItem(
-                    0,
-                    recipes().get(selected.get()).stack()
-            );
+        int index = selected.get();
 
-        } else {
+        if (input.getItem(0).isEmpty()
+                || index < 0
+                || index >= availableRecipes.size()) {
 
             result.setItem(0, ItemStack.EMPTY);
+
+            return;
         }
+
+        result.setItem(
+                0,
+                availableRecipes.get(index).stack()
+        );
     }
 
     @Override
@@ -196,15 +202,11 @@ public final class SawmillMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player player, int index) {
 
-        System.out.println(
-                "[SAWMILL MENU]"
-                        + " | Server: " + serverSide
-                        + " | Index: " + index
-                        + " | Recipes: " + recipes().size()
-                        + " | Input: " + input.getItem(0)
-        );
+        if (!serverSide
+                || !(player instanceof ServerPlayer)
+                || !stillValid(player)
+                || player.isSpectator()) {
 
-        if (!serverSide) {
             return false;
         }
 
@@ -219,14 +221,15 @@ public final class SawmillMenu extends AbstractContainerMenu {
 
         selected.set(index);
 
-        ItemStack output = availableRecipes.get(index).stack();
-
-        result.setItem(0, output);
+        refresh();
 
         broadcastChanges();
 
         System.out.println(
-                "[SAWMILL SERVER] Output: " + output
+                "[SAWMILL MENU] Selected: "
+                        + selected.get()
+                        + " | Result: "
+                        + result.getItem(0)
         );
 
         return true;

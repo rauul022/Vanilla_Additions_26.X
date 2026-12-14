@@ -8,7 +8,10 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
+import com.ragon.vanillaadditions.network.SawmillSelectionPayload;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.bus.api.IEventBus;
@@ -35,7 +38,14 @@ public final class SawmillScreen extends AbstractContainerScreen<SawmillMenu> {
 
     private static final DependentDeferredRegister.MenuScreen SCREENS = DependentDeferredRegister.createMenuScreens(VanillaAdditions.MOD_ID);
     static { SCREENS.registerScreen(ModMenus.SAWMILL, SawmillScreen::new); }
-    public static void register(IEventBus bus) { SCREENS.register(bus); }
+    public static void register(IEventBus bus) {
+
+        SCREENS.register(bus);
+
+        NeoForge.EVENT_BUS.addListener(
+                SawmillScreen::onMousePressed
+        );
+    }
     private int row;
     private boolean dragging;
     private static Identifier id(String path) { return Identifier.fromNamespaceAndPath(VanillaAdditions.MOD_ID,path); }
@@ -68,14 +78,12 @@ public final class SawmillScreen extends AbstractContainerScreen<SawmillMenu> {
             boolean doubleClick
     ) {
 
-        clampRow();
-
-        double x = event.x() - leftPos;
-        double y = event.y() - topPos;
-
         if (event.button() == 0) {
 
-            /* SCROLLER */
+            clampRow();
+
+            double x = event.x() - leftPos;
+            double y = event.y() - topPos;
 
             if (x >= 119 && x < 131
                     && y >= 15 && y < 69
@@ -87,43 +95,74 @@ public final class SawmillScreen extends AbstractContainerScreen<SawmillMenu> {
                 return true;
             }
 
-            /* RECIPE SELECTION */
-
-            for (int i = 0; i < 12; i++) {
-
-                int index = row * 4 + i;
-
-                if (index >= menu.recipes().size()) {
-                    break;
-                }
-
-                int recipeX = 52 + (i % 4) * 16;
-                int recipeY = 14 + (i / 4) * 18;
-
-                if (x >= recipeX && x < recipeX + 16
-                        && y >= recipeY && y < recipeY + 18) {
-
-                    System.out.println(
-                            "[SAWMILL CLIENT] Selected recipe: "
-                                    + index
-                    );
-
-                    if (minecraft.getConnection() != null) {
-
-                        minecraft.getConnection().send(
-                                new ServerboundContainerButtonClickPacket(
-                                        menu.containerId,
-                                        index
-                                )
-                        );
-
-                        return true;
-                    }
-                }
+            if (selectRecipeAt(event.x(), event.y())) {
+                return true;
             }
         }
 
         return super.mouseClicked(event, doubleClick);
+    }
+    private static void onMousePressed(
+            ScreenEvent.MouseButtonPressed.Pre event
+    ) {
+
+        if (!(event.getScreen() instanceof SawmillScreen screen)) {
+            return;
+        }
+
+        if (event.getButton() != 0) {
+            return;
+        }
+
+        if (screen.selectRecipeAt(
+                event.getMouseX(),
+                event.getMouseY()
+        )) {
+            event.setCanceled(true);
+        }
+    }
+
+    private boolean selectRecipeAt(
+            double mouseX,
+            double mouseY
+    ) {
+
+        clampRow();
+
+        double x = mouseX - leftPos - 52;
+        double y = mouseY - topPos - 14;
+
+        if (x < 0 || x >= 64 || y < 0 || y >= 54) {
+            return false;
+        }
+
+        int column = (int) x / 16;
+        int recipeRow = (int) y / 18;
+
+        int index = (row + recipeRow) * 4 + column;
+
+        if (index < 0 || index >= menu.recipes().size()) {
+            return false;
+        }
+
+        if (minecraft.player == null
+                || minecraft.getConnection() == null) {
+            return false;
+        }
+
+        ClientPacketDistributor.sendToServer(
+                new SawmillSelectionPayload(
+                        menu.containerId,
+                        index
+                )
+        );
+
+        VanillaAdditions.LOGGER.info(
+                "[SAWMILL CLIENT] Recipe selected: {}",
+                index
+        );
+
+        return true;
     }
     @Override public boolean mouseDragged(MouseButtonEvent event,double dx,double dy) {
         if(dragging && event.button()==0) { scrollAt(event.y()); return true; }
