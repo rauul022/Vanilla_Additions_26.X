@@ -120,13 +120,11 @@ public final class SpecialResourcesProvider implements DataProvider {
         emit("assets/vanillaadditions/blockstates/milk.json", "{\"variants\":{\"\":{\"model\":\"vanillaadditions:block/milk\"}}}");
         emit("assets/vanillaadditions/blockstates/rail_crossing.json", "{\"variants\":{\"powered=false,shape=north_south\":{\"model\":\"vanillaadditions:block/rail_crossing\",\"y\":0},\"powered=false,shape=east_west\":{\"model\":\"vanillaadditions:block/rail_crossing\",\"y\":90},\"powered=true,shape=north_south\":{\"model\":\"vanillaadditions:block/rail_crossing_on\",\"y\":0},\"powered=true,shape=east_west\":{\"model\":\"vanillaadditions:block/rail_crossing_on\",\"y\":90}}}");
         emit("assets/vanillaadditions/blockstates/raw_turkey.json", "{\"variants\":{\"bites=0,facing=north\":{\"model\":\"vanillaadditions:block/raw_turkey\",\"y\":0},\"bites=1,facing=north\":{\"model\":\"vanillaadditions:block/raw_turkey_stage1\",\"y\":0},\"bites=2,facing=north\":{\"model\":\"vanillaadditions:block/raw_turkey_stage2\",\"y\":0},\"bites=3,facing=north\":{\"model\":\"vanillaadditions:block/raw_turkey_stage3\",\"y\":0},\"bites=4,facing=north\":{\"model\":\"vanillaadditions:block/raw_turkey_stage4\",\"y\":0},\"bites=0,facing=east\":{\"model\":\"vanillaadditions:block/raw_turkey\",\"y\":90},\"bites=1,facing=east\":{\"model\":\"vanillaadditions:block/raw_turkey_stage1\",\"y\":90},\"bites=2,facing=east\":{\"model\":\"vanillaadditions:block/raw_turkey_stage2\",\"y\":90},\"bites=3,facing=east\":{\"model\":\"vanillaadditions:block/raw_turkey_stage3\",\"y\":90},\"bites=4,facing=east\":{\"model\":\"vanillaadditions:block/raw_turkey_stage4\",\"y\":90},\"bites=0,facing=south\":{\"model\":\"vanillaadditions:block/raw_turkey\",\"y\":180},\"bites=1,facing=south\":{\"model\":\"vanillaadditions:block/raw_turkey_stage1\",\"y\":180},\"bites=2,facing=south\":{\"model\":\"vanillaadditions:block/raw_turkey_stage2\",\"y\":180},\"bites=3,facing=south\":{\"model\":\"vanillaadditions:block/raw_turkey_stage3\",\"y\":180},\"bites=4,facing=south\":{\"model\":\"vanillaadditions:block/raw_turkey_stage4\",\"y\":180},\"bites=0,facing=west\":{\"model\":\"vanillaadditions:block/raw_turkey\",\"y\":270},\"bites=1,facing=west\":{\"model\":\"vanillaadditions:block/raw_turkey_stage1\",\"y\":270},\"bites=2,facing=west\":{\"model\":\"vanillaadditions:block/raw_turkey_stage2\",\"y\":270},\"bites=3,facing=west\":{\"model\":\"vanillaadditions:block/raw_turkey_stage3\",\"y\":270},\"bites=4,facing=west\":{\"model\":\"vanillaadditions:block/raw_turkey_stage4\",\"y\":270}}}");
-        emit("assets/vanillaadditions/items/cooked_turkey.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:block/cooked_turkey\"}}");
         emit("assets/vanillaadditions/items/glazed_terracotta.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:block/glazed_terracotta\"}}");
         emit("assets/vanillaadditions/items/lead_bars.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/lead_bars\"}}");
         emit("assets/vanillaadditions/items/lead_door.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/lead_door\"}}");
         emit("assets/vanillaadditions/items/lead_trapdoor.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:block/lead_trapdoor_bottom\"}}");
         emit("assets/vanillaadditions/items/rail_crossing.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/rail_crossing\"}}");
-        emit("assets/vanillaadditions/items/raw_turkey.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:block/raw_turkey\"}}");
         emit("assets/vanillaadditions/models/block/chocolate.json", "{\"parent\":\"minecraft:block/block\",\"textures\":{\"particle\":\"vanillaadditions:block/chocolate_still\"}}");
         emit("assets/vanillaadditions/models/block/glazed_terracotta.json", "{\"parent\":\"minecraft:block/template_glazed_terracotta\",\"textures\":{\"pattern\":\"vanillaadditions:block/glazed_terracotta\"}}");
         emit("assets/vanillaadditions/models/block/lead_bars_cap.json", "{\"parent\":\"minecraft:block/iron_bars_cap\",\"textures\":{\"particle\":\"vanillaadditions:block/lead_bars\",\"bars\":\"vanillaadditions:block/lead_bars\",\"edge\":\"vanillaadditions:block/lead_bars\"}}");
@@ -153,6 +151,21 @@ public final class SpecialResourcesProvider implements DataProvider {
         emit("assets/vanillaadditions/models/item/lead_door.json", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"vanillaadditions:item/lead_door\"}}");
         emit("assets/vanillaadditions/models/item/rail_crossing.json", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"vanillaadditions:block/rail_crossing\"}}");
         emit("assets/minecraft/items/axolotl_bucket.json", "{\"model\":{\"type\":\"minecraft:select\",\"property\":\"minecraft:component\",\"component\":\"minecraft:axolotl/variant\",\"cases\":[{\"when\":\"minecraft:wild\",\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/axolotl_bucket_brown\"}},{\"when\":\"minecraft:gold\",\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/axolotl_bucket_yellow\"}},{\"when\":\"minecraft:cyan\",\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/axolotl_bucket_cyan\"}},{\"when\":\"minecraft:blue\",\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/axolotl_bucket_blue\"}}],\"fallback\":{\"type\":\"minecraft:model\",\"model\":\"minecraft:item/axolotl_bucket\"}}}");
+        for (String id : List.of("raw_turkey", "cooked_turkey")) {
+
+            emit(
+                    ASSETS + "items/" + id + ".json",
+                    "{\"model\":{\"type\":\"minecraft:model\","
+                            + "\"model\":\"vanillaadditions:item/" + id + "\"}}"
+            );
+
+            emit(
+                    ASSETS + "models/item/" + id + ".json",
+                    "{\"parent\":\"minecraft:item/generated\","
+                            + "\"textures\":{\"layer0\":\"vanillaadditions:item/"
+                            + id + "\"}}"
+            );
+        }
     }
     private void coralModels(String id) {
         emit("assets/vanillaadditions/blockstates/@ID@_coral.json", "{\"variants\":{\"\":{\"model\":\"vanillaadditions:block/@ID@_coral\"}}}" , "@ID@", id);

@@ -1,0 +1,40 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"texture_size": [32, 32],
+	"textures": {
+		"2": "vanillaadditions:block/raw_turkey",
+		"particle": "vanillaadditions:block/raw_turkey"
+	},
+	"elements": [
+		{
+			"from": [3, 0, 10],
+			"to": [13, 8, 14],
+			"faces": {
+				"north": {"uv": [0, 11.5, 5, 15.5], "texture": "#2"},
+				"east": {"uv": [0, 0, 2, 4], "texture": "#2"},
+				"south": {"uv": [11, 0, 16, 4], "texture": "#2"},
+				"west": {"uv": [2, 0, 0, 4], "texture": "#2"},
+				"up": {"uv": [8, 8, 13, 10], "texture": "#2"},
+				"down": {"uv": [8, 14, 13, 16], "rotation": 180, "texture": "#2"}
+			}
+		}
+	],
+	"display": {
+		"head": {
+			"rotation": [-90, -180, 0],
+			"translation": [0, 2, -7.25],
+			"scale": [1.85, 1.85, 1.85]
+		}
+	},
+	"groups": [
+		{
+			"name": "ESTADO 4",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		}
+	]
+}
