@@ -229,6 +229,17 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         );
 
 
+        // PTE
+        for (var holder : ModBlocks.manualResourceBlocks()) {
+            Block block = holder.get();
+            if (SpecialResourcesProvider.handlesLoot(block) || SpecialResourcesProvider.noLoot(block)) continue;
+            if (block instanceof net.minecraft.world.level.block.SlabBlock) {
+                add(block, createSlabItemTable(block));
+            } else {
+                dropSelf(block);
+            }
+        }
+
 
 
 
@@ -1361,9 +1372,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     @Override
     protected Iterable<Block> getKnownBlocks() {
         return () -> Stream.<Block>concat(
-                ModBlocks.BLOCKS.getEntries()
-                        .stream()
-                        .map(Holder::value),
+                ModBlocks.BLOCKS.getEntries().stream().map(Holder::value)
+                        .filter(block -> !SpecialResourcesProvider.handlesLoot(block)),
                 ModVerticalSlabs.blocks().stream()
         ).iterator();
     }

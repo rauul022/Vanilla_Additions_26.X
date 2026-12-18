@@ -98,6 +98,14 @@ public class ModFoods {
     public static final FoodProperties UPDATE_COOKIE = new FoodProperties.Builder().nutrition(4).saturationModifier(0.1f).build();
 
 
+    /* TURKEY */
+    public static final FoodProperties RAW_TURKEY = new FoodProperties.Builder().nutrition(2).saturationModifier(.3f).build();
+    public static final FoodProperties COOKED_TURKEY = new FoodProperties.Builder().nutrition(6).saturationModifier(.6f).build();
+    public static final float RAW_TURKEY_HUNGER_CHANCE = .30f;
+    public static final Consumable RAW_TURKEY_CONSUMABLE = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER,600),RAW_TURKEY_HUNGER_CHANCE)).build();
+
+
 
 
 

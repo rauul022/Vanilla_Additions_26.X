@@ -18,6 +18,14 @@
     "vanillaadditions:brown_concrete_wall",
     "vanillaadditions:green_concrete_wall",
     "vanillaadditions:red_concrete_wall",
-    "vanillaadditions:black_concrete_wall"
+    "vanillaadditions:black_concrete_wall",
+    "vanillaadditions:amethyst_bricks_wall",
+    "vanillaadditions:amethyst_tiles_wall",
+    "vanillaadditions:ruby_bricks_wall",
+    "vanillaadditions:ruby_tiles_wall",
+    "vanillaadditions:sapphire_bricks_wall",
+    "vanillaadditions:sapphire_tiles_wall",
+    "vanillaadditions:morion_bricks_wall",
+    "vanillaadditions:morion_tiles_wall"
   ]
 }

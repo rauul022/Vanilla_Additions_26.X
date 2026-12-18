@@ -69,5 +69,8 @@ public class VanillaAdditionsDataGen {
                         lookupProvider
                 )
         );
+
+        generator.addProvider(true, new SpecialResourcesProvider(packOutput));
+
     }
 }

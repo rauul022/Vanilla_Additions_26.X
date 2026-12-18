@@ -7,12 +7,13 @@ import com.ragon.vanillaadditions.block.entity.ModBlockEntities;
 import com.ragon.vanillaadditions.component.UpdateComponents;
 import com.ragon.vanillaadditions.creativemodetab.ModCreativeModeTabs;
 import com.ragon.vanillaadditions.effect.ModEffects;
-import com.ragon.vanillaadditions.event.ButterEvents;
-import com.ragon.vanillaadditions.event.InsomniaEvents;
+import com.ragon.vanillaadditions.event.*;
+import com.ragon.vanillaadditions.fluid.ModFluids;
 import com.ragon.vanillaadditions.item.ModItems;
 import com.ragon.vanillaadditions.menu.ModMenus;
 import com.ragon.vanillaadditions.network.SawmillSelectionPayload;
 import com.ragon.vanillaadditions.recipe.CoffeeRecipe;
+import com.ragon.vanillaadditions.recipe.PotDyeRecipe;
 import com.ragon.vanillaadditions.sound.ModSounds;
 import com.ragon.vanillaadditions.block.head.ModMobHeads;
 import com.ragon.vanillaadditions.villager.ModVillagers;
@@ -109,6 +110,17 @@ public class VanillaAdditions {
         // Sawmill
         ModMenus.register(modEventBus);
         modEventBus.addListener(SawmillSelectionPayload::register);
+
+        // Other imp
+        ModFluids.register(modEventBus);
+        PotDyeRecipe.register(modEventBus);
+        modEventBus.addListener(PotBlockEntityEvents::addDecoratedPots);
+        NeoForge.EVENT_BUS.addListener(PotEvents::interactBlock);
+        NeoForge.EVENT_BUS.addListener(CopperRailEvents::interactBlock);
+        NeoForge.EVENT_BUS.addListener(FluidBucketEvents::interactBlock);
+        NeoForge.EVENT_BUS.addListener(MobBucketEvents::interactMob);
+        NeoForge.EVENT_BUS.addListener(ChocolatePoolEvents::playerTick);
+
 
         // Villagers
         ModVillagers.register(modEventBus);

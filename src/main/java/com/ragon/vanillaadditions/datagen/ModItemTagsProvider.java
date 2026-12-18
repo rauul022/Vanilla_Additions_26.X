@@ -136,6 +136,21 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
 
 
+
+
+        // PTE
+        for (var holder : ModItems.ITEMS.getEntries()) {
+            var item = holder.get();
+            if (!ModItems.hasManualResources(item)) continue;
+            String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getPath();
+            for (String name : SpecialResourcesProvider.itemTags(id)) {
+                tag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                        Identifier.withDefaultNamespace(name))).add(holder.key());
+            }
+        }
+
+
+
         // NO ES 100% NECESARIO!!
         /* ======================================================= */
         /* METAL FRAMED GLASS - ITEM TAGS */

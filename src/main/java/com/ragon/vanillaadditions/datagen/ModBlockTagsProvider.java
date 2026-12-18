@@ -262,6 +262,16 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
 
 
+        //PTE
+        for (var holder : ModBlocks.manualResourceBlocks()) {
+            String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(holder.get()).getPath();
+            for (String name : SpecialResourcesProvider.blockTags(id)) {
+                tag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                        Identifier.withDefaultNamespace(name))).add(holder.key());
+            }
+        }
+
+
 
 
 

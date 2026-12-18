@@ -17,6 +17,19 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import com.ragon.vanillaadditions.fluid.ModFluids;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.Collections;
+import java.util.Collection;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import java.util.Optional;
 
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
@@ -302,6 +315,134 @@ public class ModBlocks {
     public static final DeferredBlock<ButterLayerBlock> BUTTER_LAYER = BLOCKS.registerBlock("butter_layer", ButterLayerBlock::new, p -> p.noCollision().noOcclusion().instabreak().sound(BlockSoundSets.SLIME_BLOCK).pushReaction(PushReaction.POPPED));
 
 
+
+    /* GEODE BLOCKSETS, LEAD, CORALS, RAILS AND POTS */
+    // These blocks have hand-authored JSON in src/main/resources. Keep datagen off their IDs.
+    private static final Map<String, DeferredBlock<? extends Block>> MANUAL_RESOURCE_BLOCKS = new LinkedHashMap<>();
+    public static boolean hasManualResources(Block block) {
+        var key = BuiltInRegistries.BLOCK.getKey(block);
+        return key.getNamespace().equals(VanillaAdditions.MOD_ID) && MANUAL_RESOURCE_BLOCKS.containsKey(key.getPath());
+    }
+    public static boolean hasManualResourceId(String id) {
+        return MANUAL_RESOURCE_BLOCKS.containsKey(id);
+    }
+    public static Collection<DeferredBlock<? extends Block>> manualResourceBlocks() {
+        return Collections.unmodifiableCollection(MANUAL_RESOURCE_BLOCKS.values());
+    }
+    private static <T extends Block> DeferredBlock<T> registerResourceBlock(String name, Function<BlockBehaviour.Properties,T> factory, Supplier<BlockBehaviour.Properties> properties, boolean withItem) {
+        DeferredBlock<T> block = BLOCKS.registerBlock(name, factory, () -> {
+            var p = properties.get();
+            // Ensure copied vanilla properties use this block's own hand-authored loot table.
+            if (!Set.of("milk", "chocolate", "raw_turkey", "cooked_turkey").contains(name)) {
+                p.overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE,
+                        Identifier.fromNamespaceAndPath(VanillaAdditions.MOD_ID, "blocks/" + name))));
+            }
+            return p;
+        });
+        MANUAL_RESOURCE_BLOCKS.put(name, block);
+        if (withItem) ModItems.registerResourceItem(name, p -> new BlockItem(block.get(), p.useBlockDescriptionPrefix()));
+        return block;
+    }
+    private static Supplier<BlockBehaviour.Properties> copyResourceProperties(Supplier<? extends Block> block) {
+        return () -> BlockBehaviour.Properties.ofFullCopy(block.get());
+    }
+
+    /* LEAD AND ALLOYS */
+    public static final DeferredBlock<Block> LEAD_BLOCK = registerResourceBlock("lead_block", Block::new, copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<StairBlock> LEAD_STAIRS = registerResourceBlock("lead_stairs", p -> new StairBlock(LEAD_BLOCK.get().defaultBlockState(), p), copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<SlabBlock> LEAD_SLAB = registerResourceBlock("lead_slab", SlabBlock::new, copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<IronBarsBlock> LEAD_BARS = registerResourceBlock("lead_bars", IronBarsBlock::new, copyResourceProperties(() -> Blocks.IRON_BARS), true);
+    public static final DeferredBlock<DoorBlock> LEAD_DOOR = registerResourceBlock("lead_door", p -> new DoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_DOOR), false);
+    public static final DeferredBlock<TrapDoorBlock> LEAD_TRAPDOOR = registerResourceBlock("lead_trapdoor", p -> new TrapDoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_TRAPDOOR), true);
+    static { ModItems.registerResourceItem("lead_door", p -> new DoubleHighBlockItem(LEAD_DOOR.get(), p.useBlockDescriptionPrefix())); }
+    public static final DeferredBlock<Block> RAW_ROSEGOLD_BLOCK = registerResourceBlock("raw_rosegold_block", Block::new, copyResourceProperties(() -> Blocks.RAW_IRON_BLOCK), true);
+    public static final DeferredBlock<Block> ROSEGOLD_BLOCK = registerResourceBlock("rosegold_block", Block::new, copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<Block> RAW_STEEL_BLOCK = registerResourceBlock("raw_steel_block", Block::new, copyResourceProperties(() -> Blocks.RAW_IRON_BLOCK), true);
+    public static final DeferredBlock<Block> STEEL_BLOCK = registerResourceBlock("steel_block", Block::new, copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<Block> CRACKED_TUFF_BRICKS = registerResourceBlock("cracked_tuff_bricks", Block::new, copyResourceProperties(() -> Blocks.TUFF_BRICKS), true);
+    public static final DeferredBlock<GlazedTerracottaBlock> GLAZED_TERRACOTTA =
+            registerResourceBlock(
+                    "glazed_terracotta",
+                    GlazedTerracottaBlock::new,
+                    copyResourceProperties(() -> Blocks.GLAZED_TERRACOTTA.white()),
+                    true
+            );
+
+    /* TURKEY */
+    public static final DeferredBlock<TurkeyBlock> RAW_TURKEY = registerResourceBlock("raw_turkey", p -> new TurkeyBlock(false,p), () -> BlockBehaviour.Properties.of().strength(.5f).noOcclusion().noLootTable(), true);
+    public static final DeferredBlock<TurkeyBlock> COOKED_TURKEY = registerResourceBlock("cooked_turkey", p -> new TurkeyBlock(true,p), () -> BlockBehaviour.Properties.of().strength(.5f).noOcclusion().noLootTable(), true);
+
+    /* FLUID BLOCKS */
+    public static final DeferredBlock<LiquidBlock> MILK = registerResourceBlock("milk", p -> new LiquidBlock(ModFluids.MILK.get(),p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).noLootTable(), false);
+    public static final DeferredBlock<LiquidBlock> CHOCOLATE = registerResourceBlock("chocolate", p -> new LiquidBlock(ModFluids.CHOCOLATE.get(),p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).noLootTable(), false);
+
+    /* CORAL FAMILIES */
+    public static final List<String> CORAL_NAMES = List.of("acan","branch","chrome","finger","moss","petal","pillow","rock","silk","star");
+    public record CoralSet(DeferredBlock<CoralBlock> block, DeferredBlock<CoralPlantBlock> plant, DeferredBlock<CoralFanBlock> fan, DeferredBlock<CoralWallFanBlock> wallFan,
+                           DeferredBlock<Block> deadBlock, DeferredBlock<BaseCoralPlantBlock> deadPlant, DeferredBlock<BaseCoralFanBlock> deadFan, DeferredBlock<BaseCoralWallFanBlock> deadWallFan) {}
+    public static final Map<String, CoralSet> CORALS = new LinkedHashMap<>();
+    private static CoralSet registerCoralSet(String name) {
+        String n = name + "_coral", d = "dead_" + n;
+        var db = registerResourceBlock(d+"_block", Block::new, copyResourceProperties(() -> Blocks.DEAD_TUBE_CORAL_BLOCK), true);
+        var dp = registerResourceBlock(d, BaseCoralPlantBlock::new, copyResourceProperties(() -> Blocks.DEAD_TUBE_CORAL), true);
+        var df = registerResourceBlock(d+"_fan", BaseCoralFanBlock::new, copyResourceProperties(() -> Blocks.DEAD_TUBE_CORAL_FAN), false);
+        var dw = registerResourceBlock(d+"_wall_fan", BaseCoralWallFanBlock::new, copyResourceProperties(() -> Blocks.DEAD_TUBE_CORAL_WALL_FAN), false);
+        ModItems.registerResourceItem(d+"_fan", p -> new StandingAndWallBlockItem(df.get(), dw.get(), Direction.DOWN, p.useBlockDescriptionPrefix()));
+        var b = registerResourceBlock(n+"_block", p -> new CoralBlock(db.get(),p), copyResourceProperties(() -> Blocks.TUBE_CORAL_BLOCK), true);
+        var pl = registerResourceBlock(n, p -> new CoralPlantBlock(dp.get(),p), copyResourceProperties(() -> Blocks.TUBE_CORAL), true);
+        var f = registerResourceBlock(n+"_fan", p -> new CoralFanBlock(df.get(),p), copyResourceProperties(() -> Blocks.TUBE_CORAL_FAN), false);
+        var w = registerResourceBlock(n+"_wall_fan", p -> new CoralWallFanBlock(dw.get(),p), copyResourceProperties(() -> Blocks.TUBE_CORAL_WALL_FAN), false);
+        ModItems.registerResourceItem(n+"_fan", p -> new StandingAndWallBlockItem(f.get(), w.get(), Direction.DOWN, p.useBlockDescriptionPrefix()));
+        return new CoralSet(b,pl,f,w,db,dp,df,dw);
+    }
+    static { CORAL_NAMES.forEach(name -> CORALS.put(name, registerCoralSet(name))); }
+
+    /* COPPER RAILS */
+    public static final List<DeferredBlock<CopperRailBlock>> COPPER_RAILS = new ArrayList<>();
+    private static DeferredBlock<CopperRailBlock> registerCopperRail(String name, int oxidation, boolean waxed) {
+        var rail = registerResourceBlock(name, p -> new CopperRailBlock(oxidation,waxed,p), () -> {
+            var p = BlockBehaviour.Properties.ofFullCopy(Blocks.POWERED_RAIL);
+            if (!waxed && oxidation < 3) p.randomTicks();
+            return p;
+        }, true);
+        COPPER_RAILS.add(rail);
+        return rail;
+    }
+    public static final DeferredBlock<CopperRailBlock> COPPER_RAIL = registerCopperRail("copper_rail", 0, false);
+    public static final DeferredBlock<CopperRailBlock> EXPOSED_COPPER_RAIL = registerCopperRail("exposed_copper_rail", 1, false);
+    public static final DeferredBlock<CopperRailBlock> WEATHERED_COPPER_RAIL = registerCopperRail("weathered_copper_rail", 2, false);
+    public static final DeferredBlock<CopperRailBlock> OXIDIZED_COPPER_RAIL = registerCopperRail("oxidized_copper_rail", 3, false);
+    public static final DeferredBlock<CopperRailBlock> WAXED_COPPER_RAIL = registerCopperRail("waxed_copper_rail", 0, true);
+    public static final DeferredBlock<CopperRailBlock> WAXED_EXPOSED_COPPER_RAIL = registerCopperRail("waxed_exposed_copper_rail", 1, true);
+    public static final DeferredBlock<CopperRailBlock> WAXED_WEATHERED_COPPER_RAIL = registerCopperRail("waxed_weathered_copper_rail", 2, true);
+    public static final DeferredBlock<CopperRailBlock> WAXED_OXIDIZED_COPPER_RAIL = registerCopperRail("waxed_oxidized_copper_rail", 3, true);
+    public static final DeferredBlock<RailCrossingBlock> RAIL_CROSSING = registerResourceBlock("rail_crossing", RailCrossingBlock::new, copyResourceProperties(() -> Blocks.POWERED_RAIL), true);
+
+    /* COLORED FLOWER POTS AND DECORATED POTS */
+    public static final Map<DyeColor, DeferredBlock<FlowerPotBlock>> FLOWER_POTS = new EnumMap<>(DyeColor.class);
+    public static final Map<DyeColor, DeferredBlock<DecoratedPotBlock>> DECORATED_POTS = new EnumMap<>(DyeColor.class);
+    public record Potted(DyeColor color, Block plant, DeferredBlock<FlowerPotBlock> block) {}
+    public static final List<Potted> POTTED = new ArrayList<>();
+    private static final Set<String> POTTED_IDS=Set.of("potted_oak_sapling","potted_spruce_sapling","potted_birch_sapling","potted_jungle_sapling","potted_acacia_sapling","potted_dark_oak_sapling","potted_mangrove_propagule","potted_cherry_sapling","potted_pale_oak_sapling","potted_fern","potted_dandelion","potted_poppy","potted_blue_orchid","potted_allium","potted_azure_bluet","potted_red_tulip","potted_orange_tulip","potted_white_tulip","potted_pink_tulip","potted_oxeye_daisy","potted_cornflower","potted_lily_of_the_valley","potted_wither_rose","potted_red_mushroom","potted_brown_mushroom","potted_dead_bush","potted_cactus","potted_bamboo","potted_azalea_bush","potted_flowering_azalea_bush","potted_crimson_fungus","potted_warped_fungus","potted_crimson_roots","potted_warped_roots","potted_torchflower","potted_open_eyeblossom","potted_closed_eyeblossom");
+    private static void registerColoredPots() {
+        for (DyeColor c:DyeColor.values()) {
+            String color=c.getName();
+            var empty=registerResourceBlock(color+"_flower_pot",FlowerPotBlock::new,copyResourceProperties(()->Blocks.FLOWER_POT),true);
+            FLOWER_POTS.put(c,empty);
+            DECORATED_POTS.put(c,registerResourceBlock(color+"_decorated_pot",DecoratedPotBlock::new,copyResourceProperties(()->Blocks.DECORATED_POT),true));
+            // All vanilla potted plants, discovered from the registry before mod block registration.
+            for (Block b: BuiltInRegistries.BLOCK) {
+                if (!(b instanceof FlowerPotBlock fp) || b==Blocks.FLOWER_POT) continue;
+                if (!BuiltInRegistries.BLOCK.getKey(b).getNamespace().equals("minecraft")) continue;
+                Block plant=fp.getPotted();
+                String pth=BuiltInRegistries.BLOCK.getKey(b).getPath();
+                if(!POTTED_IDS.contains(pth))continue;
+                var full=registerResourceBlock(color+"_"+pth,p->new FlowerPotBlock(empty,()->plant,p),copyResourceProperties(()->b),false);
+                POTTED.add(new Potted(c,plant,full));
+            }
+        }
+    }
+    static { registerColoredPots(); }
 
 
 
@@ -1004,6 +1145,41 @@ public class ModBlocks {
                                     .pushReaction(PushReaction.POPPED)
                     )
             );
+
+    // BLOCKSETS GEODES
+    public static final DeferredBlock<Block> AMETHYST_BRICKS = registerResourceBlock("amethyst_bricks", Block::new, copyResourceProperties(() -> Blocks.AMETHYST_BLOCK), true);
+    public static final DeferredBlock<StairBlock> AMETHYST_BRICKS_STAIRS = registerResourceBlock("amethyst_bricks_stairs", p -> new StairBlock(AMETHYST_BRICKS.get().defaultBlockState(), p), copyResourceProperties(() -> Blocks.AMETHYST_BLOCK), true);
+    public static final DeferredBlock<SlabBlock> AMETHYST_BRICKS_SLAB = registerResourceBlock("amethyst_bricks_slab", SlabBlock::new, copyResourceProperties(() -> Blocks.AMETHYST_BLOCK), true);
+    public static final DeferredBlock<WallBlock> AMETHYST_BRICKS_WALL = registerResourceBlock("amethyst_bricks_wall", WallBlock::new, copyResourceProperties(() -> Blocks.AMETHYST_BLOCK), true);
+    public static final DeferredBlock<Block> AMETHYST_TILES = registerResourceBlock("amethyst_tiles", Block::new, copyResourceProperties(() -> Blocks.AMETHYST_BLOCK), true);
+    public static final DeferredBlock<StairBlock> AMETHYST_TILES_STAIRS = registerResourceBlock("amethyst_tiles_stairs", p -> new StairBlock(AMETHYST_TILES.get().defaultBlockState(), p), copyResourceProperties(() -> Blocks.AMETHYST_BLOCK), true);
+    public static final DeferredBlock<SlabBlock> AMETHYST_TILES_SLAB = registerResourceBlock("amethyst_tiles_slab", SlabBlock::new, copyResourceProperties(() -> Blocks.AMETHYST_BLOCK), true);
+    public static final DeferredBlock<WallBlock> AMETHYST_TILES_WALL = registerResourceBlock("amethyst_tiles_wall", WallBlock::new, copyResourceProperties(() -> Blocks.AMETHYST_BLOCK), true);
+    public static final DeferredBlock<Block> RUBY_BRICKS = registerResourceBlock("ruby_bricks", Block::new, copyResourceProperties(RUBY_BLOCK), true);
+    public static final DeferredBlock<StairBlock> RUBY_BRICKS_STAIRS = registerResourceBlock("ruby_bricks_stairs", p -> new StairBlock(RUBY_BRICKS.get().defaultBlockState(), p), copyResourceProperties(RUBY_BLOCK), true);
+    public static final DeferredBlock<SlabBlock> RUBY_BRICKS_SLAB = registerResourceBlock("ruby_bricks_slab", SlabBlock::new, copyResourceProperties(RUBY_BLOCK), true);
+    public static final DeferredBlock<WallBlock> RUBY_BRICKS_WALL = registerResourceBlock("ruby_bricks_wall", WallBlock::new, copyResourceProperties(RUBY_BLOCK), true);
+    public static final DeferredBlock<Block> RUBY_TILES = registerResourceBlock("ruby_tiles", Block::new, copyResourceProperties(RUBY_BLOCK), true);
+    public static final DeferredBlock<StairBlock> RUBY_TILES_STAIRS = registerResourceBlock("ruby_tiles_stairs", p -> new StairBlock(RUBY_TILES.get().defaultBlockState(), p), copyResourceProperties(RUBY_BLOCK), true);
+    public static final DeferredBlock<SlabBlock> RUBY_TILES_SLAB = registerResourceBlock("ruby_tiles_slab", SlabBlock::new, copyResourceProperties(RUBY_BLOCK), true);
+    public static final DeferredBlock<WallBlock> RUBY_TILES_WALL = registerResourceBlock("ruby_tiles_wall", WallBlock::new, copyResourceProperties(RUBY_BLOCK), true);
+    public static final DeferredBlock<Block> SAPPHIRE_BRICKS = registerResourceBlock("sapphire_bricks", Block::new, copyResourceProperties(SAPPHIRE_BLOCK), true);
+    public static final DeferredBlock<StairBlock> SAPPHIRE_BRICKS_STAIRS = registerResourceBlock("sapphire_bricks_stairs", p -> new StairBlock(SAPPHIRE_BRICKS.get().defaultBlockState(), p), copyResourceProperties(SAPPHIRE_BLOCK), true);
+    public static final DeferredBlock<SlabBlock> SAPPHIRE_BRICKS_SLAB = registerResourceBlock("sapphire_bricks_slab", SlabBlock::new, copyResourceProperties(SAPPHIRE_BLOCK), true);
+    public static final DeferredBlock<WallBlock> SAPPHIRE_BRICKS_WALL = registerResourceBlock("sapphire_bricks_wall", WallBlock::new, copyResourceProperties(SAPPHIRE_BLOCK), true);
+    public static final DeferredBlock<Block> SAPPHIRE_TILES = registerResourceBlock("sapphire_tiles", Block::new, copyResourceProperties(SAPPHIRE_BLOCK), true);
+    public static final DeferredBlock<StairBlock> SAPPHIRE_TILES_STAIRS = registerResourceBlock("sapphire_tiles_stairs", p -> new StairBlock(SAPPHIRE_TILES.get().defaultBlockState(), p), copyResourceProperties(SAPPHIRE_BLOCK), true);
+    public static final DeferredBlock<SlabBlock> SAPPHIRE_TILES_SLAB = registerResourceBlock("sapphire_tiles_slab", SlabBlock::new, copyResourceProperties(SAPPHIRE_BLOCK), true);
+    public static final DeferredBlock<WallBlock> SAPPHIRE_TILES_WALL = registerResourceBlock("sapphire_tiles_wall", WallBlock::new, copyResourceProperties(SAPPHIRE_BLOCK), true);
+    public static final DeferredBlock<Block> MORION_BRICKS = registerResourceBlock("morion_bricks", Block::new, copyResourceProperties(MORION_BLOCK), true);
+    public static final DeferredBlock<StairBlock> MORION_BRICKS_STAIRS = registerResourceBlock("morion_bricks_stairs", p -> new StairBlock(MORION_BRICKS.get().defaultBlockState(), p), copyResourceProperties(MORION_BLOCK), true);
+    public static final DeferredBlock<SlabBlock> MORION_BRICKS_SLAB = registerResourceBlock("morion_bricks_slab", SlabBlock::new, copyResourceProperties(MORION_BLOCK), true);
+    public static final DeferredBlock<WallBlock> MORION_BRICKS_WALL = registerResourceBlock("morion_bricks_wall", WallBlock::new, copyResourceProperties(MORION_BLOCK), true);
+    public static final DeferredBlock<Block> MORION_TILES = registerResourceBlock("morion_tiles", Block::new, copyResourceProperties(MORION_BLOCK), true);
+    public static final DeferredBlock<StairBlock> MORION_TILES_STAIRS = registerResourceBlock("morion_tiles_stairs", p -> new StairBlock(MORION_TILES.get().defaultBlockState(), p), copyResourceProperties(MORION_BLOCK), true);
+    public static final DeferredBlock<SlabBlock> MORION_TILES_SLAB = registerResourceBlock("morion_tiles_slab", SlabBlock::new, copyResourceProperties(MORION_BLOCK), true);
+    public static final DeferredBlock<WallBlock> MORION_TILES_WALL = registerResourceBlock("morion_tiles_wall", WallBlock::new, copyResourceProperties(MORION_BLOCK), true);
+
 
 
 

@@ -5,6 +5,7 @@ import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import com.ragon.vanillaadditions.item.ModItems;
 import com.ragon.vanillaadditions.item.custom.GoldHornItem;
+import com.ragon.vanillaadditions.item.custom.MusicalInstrumentItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -59,30 +60,32 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.LEAD_ORE.get());
                         output.accept(ModBlocks.DEEPSLATE_LEAD_ORE.get());
                         output.accept(ModBlocks.RAW_LEAD_BLOCK.get());
+                        output.accept(ModBlocks.LEAD_BLOCK.get());
+                        output.accept(ModBlocks.LEAD_STAIRS.get());
+                        output.accept(ModBlocks.LEAD_SLAB.get());
+                        output.accept(ModBlocks.LEAD_BARS.get());
+                        output.accept(ModBlocks.LEAD_DOOR.get());
+                        output.accept(ModBlocks.LEAD_TRAPDOOR.get());
 
                         // Jade
                         output.accept(ModItems.JADE.get());
                         output.accept(ModBlocks.JADE_ORE.get());
                         output.accept(ModBlocks.DEEPSLATE_JADE_ORE.get());
-
                         // Jade Block
                         output.accept(ModBlocks.JADE_BLOCK.get());
                         output.accept(ModBlocks.JADE_STAIRS.get());
                         output.accept(ModBlocks.JADE_SLAB.get());
                         output.accept(ModBlocks.JADE_WALL.get());
-
                         // Jade Bricks
                         output.accept(ModBlocks.JADE_BRICKS.get());
                         output.accept(ModBlocks.JADE_BRICK_STAIRS.get());
                         output.accept(ModBlocks.JADE_BRICK_SLAB.get());
                         output.accept(ModBlocks.JADE_BRICK_WALL.get());
-
                         // Jade Tiles
                         output.accept(ModBlocks.JADE_TILES.get());
                         output.accept(ModBlocks.JADE_TILE_STAIRS.get());
                         output.accept(ModBlocks.JADE_TILE_SLAB.get());
                         output.accept(ModBlocks.JADE_TILE_WALL.get());
-
 
                         // Aluminium
                         output.accept(ModItems.ALUMINIUM_INGOT.get());
@@ -93,9 +96,26 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.RAW_ALUMINIUM_BLOCK.get());
                         output.accept(ModBlocks.ALUMINIUM_BLOCK.get());
 
+                        // Alloys
+                        output.accept(ModItems.RAW_ROSEGOLD.get());
+                        output.accept(ModBlocks.RAW_ROSEGOLD_BLOCK.get());
+                        output.accept(ModItems.ROSEGOLD_INGOT.get());
+                        output.accept(ModBlocks.ROSEGOLD_BLOCK.get());
+                        output.accept(ModItems.RAW_STEEL.get());
+                        output.accept(ModBlocks.RAW_STEEL_BLOCK.get());
+                        output.accept(ModItems.STEEL_INGOT.get());
+                        output.accept(ModBlocks.STEEL_BLOCK.get());
+
                         // Geodes
                         output.accept(ModBlocks.CHISELED_AMETHYST.get());
-
+                        output.accept(ModBlocks.AMETHYST_BRICKS.get());
+                        output.accept(ModBlocks.AMETHYST_BRICKS_STAIRS.get());
+                        output.accept(ModBlocks.AMETHYST_BRICKS_SLAB.get());
+                        output.accept(ModBlocks.AMETHYST_BRICKS_WALL.get());
+                        output.accept(ModBlocks.AMETHYST_TILES.get());
+                        output.accept(ModBlocks.AMETHYST_TILES_STAIRS.get());
+                        output.accept(ModBlocks.AMETHYST_TILES_SLAB.get());
+                        output.accept(ModBlocks.AMETHYST_TILES_WALL.get());
                         // Ruby
                         output.accept(ModItems.RUBY_SHARD.get());
                         output.accept(ModItems.RUBY_BLOCK.get());
@@ -105,7 +125,14 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.LARGE_RUBY_BUD.get());
                         output.accept(ModItems.RUBY_CLUSTER.get());
                         output.accept(ModBlocks.CHISELED_RUBY.get());
-
+                        output.accept(ModBlocks.RUBY_BRICKS.get());
+                        output.accept(ModBlocks.RUBY_BRICKS_STAIRS.get());
+                        output.accept(ModBlocks.RUBY_BRICKS_SLAB.get());
+                        output.accept(ModBlocks.RUBY_BRICKS_WALL.get());
+                        output.accept(ModBlocks.RUBY_TILES.get());
+                        output.accept(ModBlocks.RUBY_TILES_STAIRS.get());
+                        output.accept(ModBlocks.RUBY_TILES_SLAB.get());
+                        output.accept(ModBlocks.RUBY_TILES_WALL.get());
                         // Morion
                         output.accept(ModItems.MORION_SHARD.get());
                         output.accept(ModItems.MORION_BLOCK.get());
@@ -115,7 +142,14 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.LARGE_MORION_BUD.get());
                         output.accept(ModItems.MORION_CLUSTER.get());
                         output.accept(ModBlocks.CHISELED_MORION.get());
-
+                        output.accept(ModBlocks.SAPPHIRE_BRICKS.get());
+                        output.accept(ModBlocks.SAPPHIRE_BRICKS_STAIRS.get());
+                        output.accept(ModBlocks.SAPPHIRE_BRICKS_SLAB.get());
+                        output.accept(ModBlocks.SAPPHIRE_BRICKS_WALL.get());
+                        output.accept(ModBlocks.SAPPHIRE_TILES.get());
+                        output.accept(ModBlocks.SAPPHIRE_TILES_STAIRS.get());
+                        output.accept(ModBlocks.SAPPHIRE_TILES_SLAB.get());
+                        output.accept(ModBlocks.SAPPHIRE_TILES_WALL.get());
                         // Sapphire
                         output.accept(ModItems.SAPPHIRE_SHARD.get());
                         output.accept(ModItems.SAPPHIRE_BLOCK.get());
@@ -125,6 +159,14 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.LARGE_SAPPHIRE_BUD.get());
                         output.accept(ModItems.SAPPHIRE_CLUSTER.get());
                         output.accept(ModBlocks.CHISELED_SAPPHIRE.get());
+                        output.accept(ModBlocks.MORION_BRICKS.get());
+                        output.accept(ModBlocks.MORION_BRICKS_STAIRS.get());
+                        output.accept(ModBlocks.MORION_BRICKS_SLAB.get());
+                        output.accept(ModBlocks.MORION_BRICKS_WALL.get());
+                        output.accept(ModBlocks.MORION_TILES.get());
+                        output.accept(ModBlocks.MORION_TILES_STAIRS.get());
+                        output.accept(ModBlocks.MORION_TILES_SLAB.get());
+                        output.accept(ModBlocks.MORION_TILES_WALL.get());
 
                         // Other blocks
                         output.accept(ModBlocks.PEDESTAL.get());
@@ -133,11 +175,22 @@ public class ModCreativeModeTabs {
 
                         // Equipment
                         output.accept(ModItems.FARMER_HAT.get());
+                        output.accept(ModItems.KNIFE.get());
+
+                        // Buckets
+                        output.accept(ModItems.SQUID_BUCKET.get());
+                        output.accept(ModItems.GLOW_SQUID_BUCKET.get());
+                        output.accept(ModItems.NAUTILUS_BUCKET.get());
 
                         // Gold Horn variants
                         for (int i = 0; i < 10; i++) {
                             output.accept(GoldHornItem.createVariant(i));
                         }
+
+                        // Other instruments
+                        output.accept(ModItems.LUTE.get());
+                        for (int call=0;call<10;call++) output.accept(MusicalInstrumentItem.variantStack(call));
+
                     }).build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FARMING_TAB =
@@ -188,8 +241,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.WILD_TOMATOES.get());
                         output.accept(ModItems.WILD_RICE.get());
 
-                        // Food and fruits
-                        output.accept(ModItems.FRIED_EGG.get());
+                        // Berries and fruits
                         output.accept(ModItems.BLUE_BERRIES.get());
                         output.accept(ModItems.FOUL_BERRIES.get());
                         output.accept(ModItems.PEAR.get());
@@ -199,7 +251,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ROTTEN_APPLE.get());
                         output.accept(ModItems.ROTTEN_PEAR.get());
                         output.accept(ModItems.ROTTEN_ORANGE.get());
-                        output.accept(ModItems.PIZZA.get());
+
                         output.accept(ModBlocks.APPLE_LEAVES.get());
                         output.accept(ModBlocks.PEAR_LEAVES.get());
                         output.accept(ModBlocks.ORANGE_LEAVES.get());
@@ -227,6 +279,18 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.WHITE_CHOCOLATE.get());
                         output.accept(ModItems.CHOCOLATE_COOKIE.get());
                         output.accept(ModItems.CHOCOLATE_CAKE.get());
+                        output.accept(ModItems.CHOCOLATE_BUCKET.get());
+
+                        // Foods
+                        output.accept(ModItems.PIZZA.get());
+                        output.accept(ModItems.FRIED_EGG.get());
+                        output.accept(ModBlocks.RAW_TURKEY.get());
+                        output.accept(ModItems.RAW_TURKEY_PIECE.get());
+                        output.accept(ModBlocks.COOKED_TURKEY.get());
+                        output.accept(ModItems.COOKED_TURKEY_PIECE.get());
+                        output.accept(ModItems.CHEESE_WHEEL.get());
+                        output.accept(ModItems.CHEESE_WEDGE.get());
+
 
                     }).build());
 
@@ -267,6 +331,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.MOSSY_GRANITE_BRICKS.get());
                         output.accept(ModBlocks.GRANITE_PILLAR.get());
 
+                        // Tuff
+                        output.accept(ModBlocks.CRACKED_TUFF_BRICKS.get());
+
                         // Vertical Slabs
                         ModVerticalSlabs.blocks().forEach(slab -> output.accept(slab));
 
@@ -284,6 +351,20 @@ public class ModCreativeModeTabs {
                         for (DyeColor color : COLOR_ORDER) output.accept(ModBlocks.COLOURED_METAL_FRAMED_GLASS.get(color).get());
                         output.accept(ModBlocks.METAL_FRAMED_GLASS_PANE.get());
                         for (DyeColor color : COLOR_ORDER) output.accept(ModBlocks.COLOURED_METAL_FRAMED_GLASS_PANES.get(color).get());
+
+                        // Rails
+                        output.accept(ModBlocks.RAIL_CROSSING.get());
+                        ModBlocks.COPPER_RAILS.forEach(rail -> output.accept(rail.get()));
+
+                        // Corals
+                        ModBlocks.CORALS.values().forEach(coral -> {
+                            output.accept(coral.block().get());
+                            output.accept(coral.plant().get());
+                            output.accept(coral.fan().get());
+                            output.accept(coral.deadBlock().get());
+                            output.accept(coral.deadPlant().get());
+                            output.accept(coral.deadFan().get());
+                        });
 
                     }).build());
 
@@ -315,6 +396,15 @@ public class ModCreativeModeTabs {
                             output.accept(ModBlocks.COLOURED_TERRACOTTA_BRICK_SLABS.get(color).get());
                             output.accept(ModBlocks.COLOURED_TERRACOTTA_BRICK_WALLS.get(color).get());
                             output.accept(ModBlocks.COLOURED_TERRACOTTA_SHINGLES.get(color).get());
+                        }
+
+                        // Glazed terracotta
+                        output.accept(ModBlocks.GLAZED_TERRACOTTA.get());
+
+                        // Pots
+                        for (DyeColor color : COLOR_ORDER) {
+                            output.accept(ModBlocks.FLOWER_POTS.get(color).get());
+                            output.accept(ModBlocks.DECORATED_POTS.get(color).get());
                         }
 
                     }).build());

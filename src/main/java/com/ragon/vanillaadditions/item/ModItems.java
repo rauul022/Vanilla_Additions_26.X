@@ -3,7 +3,6 @@ package com.ragon.vanillaadditions.item;
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.block.custom.ChalkColor;
-import com.ragon.vanillaadditions.block.custom.ChalkMarkBlock;
 import com.ragon.vanillaadditions.food.ModFoods;
 import com.ragon.vanillaadditions.item.custom.ButterItem;
 import com.ragon.vanillaadditions.item.custom.ChalkStickItem;
@@ -11,16 +10,24 @@ import com.ragon.vanillaadditions.item.custom.CoffeeMugItem;
 import com.ragon.vanillaadditions.item.custom.GoldHornItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumables;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.ragon.vanillaadditions.item.custom.CapturedMobBucketItem;
+import com.ragon.vanillaadditions.item.custom.ChocolateBucketItem;
+import com.ragon.vanillaadditions.item.custom.MusicalInstrumentItem;
+import net.minecraft.world.entity.EntityType;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.function.Function;
+
 
 import java.util.EnumMap;
 import java.util.Map;
-import java.util.function.Supplier;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(VanillaAdditions.MOD_ID);
@@ -300,6 +307,36 @@ public class ModItems {
 
 
 
+
+
+    /* ITEMS WITH MANUAL RESOURCE MODELS */
+    private static final class ManualResourceItems {
+        static final Set<String> IDS = new LinkedHashSet<>();
+    }
+    public static <T extends Item> DeferredItem<T> registerResourceItem(String name, Function<Item.Properties,T> factory) {
+        var item = ITEMS.registerItem(name, factory);
+        ManualResourceItems.IDS.add(name);
+        return item;
+    }
+    public static boolean hasManualResources(Item item) {
+        var key = BuiltInRegistries.ITEM.getKey(item);
+        return key.getNamespace().equals(VanillaAdditions.MOD_ID) && ManualResourceItems.IDS.contains(key.getPath());
+    }
+    public static final DeferredItem<Item> RAW_ROSEGOLD = registerResourceItem("raw_rosegold", Item::new);
+    public static final DeferredItem<Item> ROSEGOLD_INGOT = registerResourceItem("rosegold_ingot", Item::new);
+    public static final DeferredItem<Item> RAW_STEEL = registerResourceItem("raw_steel", Item::new);
+    public static final DeferredItem<Item> STEEL_INGOT = registerResourceItem("steel_ingot", Item::new);
+    public static final DeferredItem<Item> CHEESE_WHEEL = registerResourceItem("cheese_wheel", Item::new);
+    public static final DeferredItem<Item> CHEESE_WEDGE = registerResourceItem("cheese_wedge", Item::new);
+    public static final DeferredItem<Item> KNIFE = registerResourceItem("knife", Item::new);
+    public static final DeferredItem<Item> RAW_TURKEY_PIECE = registerResourceItem("raw_turkey_piece", p -> new Item(p.food(ModFoods.RAW_TURKEY, ModFoods.RAW_TURKEY_CONSUMABLE)));
+    public static final DeferredItem<Item> COOKED_TURKEY_PIECE = registerResourceItem("cooked_turkey_piece", p -> new Item(p.food(ModFoods.COOKED_TURKEY)));
+    public static final DeferredItem<CapturedMobBucketItem> SQUID_BUCKET = registerResourceItem("squid_bucket", p -> new CapturedMobBucketItem(EntityTypes.SQUID, p));
+    public static final DeferredItem<CapturedMobBucketItem> GLOW_SQUID_BUCKET = registerResourceItem("glow_squid_bucket", p -> new CapturedMobBucketItem(EntityTypes.GLOW_SQUID, p));
+    public static final DeferredItem<CapturedMobBucketItem> NAUTILUS_BUCKET = registerResourceItem("nautilus_bucket", p -> new CapturedMobBucketItem(EntityTypes.NAUTILUS, p));
+    public static final DeferredItem<MusicalInstrumentItem> LUTE = registerResourceItem("lute", p -> new MusicalInstrumentItem(false,p.stacksTo(1)));
+    public static final DeferredItem<MusicalInstrumentItem> FLUTE = registerResourceItem("flute", p -> new MusicalInstrumentItem(true,p.stacksTo(1)));
+    public static final DeferredItem<ChocolateBucketItem> CHOCOLATE_BUCKET = registerResourceItem("chocolate_bucket", p -> new ChocolateBucketItem(p.stacksTo(1).craftRemainder(Items.BUCKET)));
 
 
 

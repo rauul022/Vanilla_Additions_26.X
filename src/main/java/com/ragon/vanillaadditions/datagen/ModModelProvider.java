@@ -116,6 +116,7 @@ public class ModModelProvider extends ModelProvider {
                         holder.value() != ModBlocks.CHALK_MARK.get()
                                 && holder.value() != ModBlocks.BUTTER_LAYER.get()
                                 && holder.value() != ModBlocks.SAWMILL.get()
+                                && !SpecialResourcesProvider.handlesModel(holder.value())
                 );
     }
 
@@ -126,6 +127,7 @@ public class ModModelProvider extends ModelProvider {
                 .filter(holder ->
                         holder.value() != ModItems.FARMER_HAT.get()
                                 && holder.value() != ModBlocks.SAWMILL.get().asItem()
+                                && !SpecialResourcesProvider.handlesModel(holder.value())
                 );
     }
 
@@ -1213,6 +1215,49 @@ public class ModModelProvider extends ModelProvider {
 
 
 
+
+        // PTE RECOLOCAR
+        // Geode building families, lead and alloys.
+        for (String material : java.util.List.of("amethyst", "ruby", "sapphire", "morion")) {
+            for (String form : java.util.List.of("bricks", "tiles")) {
+                String id = material + "_" + form;
+                Block base = SpecialResourcesProvider.block(id);
+                blockModels.createTrivialCube(base);
+                blockModels.familyWithExistingFullBlock(base)
+                        .stairs(SpecialResourcesProvider.block(id + "_stairs"))
+                        .slab(SpecialResourcesProvider.block(id + "_slab"))
+                        .wall(SpecialResourcesProvider.block(id + "_wall"));
+            }
+        }
+        blockModels.createTrivialCube(ModBlocks.LEAD_BLOCK.get());
+        blockModels.familyWithExistingFullBlock(ModBlocks.LEAD_BLOCK.get())
+                .stairs(ModBlocks.LEAD_STAIRS.get()).slab(ModBlocks.LEAD_SLAB.get());
+        for (Block block : java.util.List.of(
+                ModBlocks.CRACKED_TUFF_BRICKS.get(),
+                ModBlocks.RAW_ROSEGOLD_BLOCK.get(),
+                ModBlocks.RAW_STEEL_BLOCK.get(),
+                ModBlocks.ROSEGOLD_BLOCK.get(),
+                ModBlocks.STEEL_BLOCK.get())) {
+            blockModels.createTrivialCube(block);
+        }
+        for (Item item : java.util.List.<Item>of(
+                ModItems.RAW_ROSEGOLD.get(),
+                ModItems.ROSEGOLD_INGOT.get(),
+                ModItems.RAW_STEEL.get(),
+                ModItems.STEEL_INGOT.get(),
+                ModItems.CHEESE_WHEEL.get(),
+                ModItems.CHEESE_WEDGE.get(),
+                ModItems.KNIFE.get(),
+                ModItems.RAW_TURKEY_PIECE.get(),
+                ModItems.COOKED_TURKEY_PIECE.get(),
+                ModItems.SQUID_BUCKET.get(),
+                ModItems.GLOW_SQUID_BUCKET.get(),
+                ModItems.NAUTILUS_BUCKET.get(),
+                ModItems.LUTE.get(),
+                ModItems.FLUTE.get(),
+                ModItems.CHOCOLATE_BUCKET.get())) {
+            itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+        }
 
 
 

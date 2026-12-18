@@ -1,6 +1,7 @@
 package com.ragon.vanillaadditions;
 
 import com.ragon.vanillaadditions.block.entity.ModBlockEntities;
+import com.ragon.vanillaadditions.client.FluidRenderEvents;
 import com.ragon.vanillaadditions.client.renderer.PedestalBlockEntityRenderer;
 
 import com.ragon.vanillaadditions.client.screen.SawmillScreen;
@@ -43,6 +44,7 @@ public class VanillaAdditionsClient {
 
         BLOCK_ENTITY_RENDERERS.register(modEventBus);
         SawmillScreen.register(modEventBus);
+        FluidRenderEvents.register(modEventBus);
 
         container.registerExtensionPoint(
                 IConfigScreenFactory.class,

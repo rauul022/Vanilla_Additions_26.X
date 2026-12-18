@@ -2,6 +2,15 @@
   "values": [
     "vanillaadditions:jade_stairs",
     "vanillaadditions:jade_brick_stairs",
-    "vanillaadditions:jade_tile_stairs"
+    "vanillaadditions:jade_tile_stairs",
+    "vanillaadditions:lead_stairs",
+    "vanillaadditions:amethyst_bricks_stairs",
+    "vanillaadditions:amethyst_tiles_stairs",
+    "vanillaadditions:ruby_bricks_stairs",
+    "vanillaadditions:ruby_tiles_stairs",
+    "vanillaadditions:sapphire_bricks_stairs",
+    "vanillaadditions:sapphire_tiles_stairs",
+    "vanillaadditions:morion_bricks_stairs",
+    "vanillaadditions:morion_tiles_stairs"
   ]
 }

@@ -427,6 +427,68 @@ public class ModRecipeProvider extends RecipeProvider {
 
 
 
+        // pte ordenar
+        // Geode building sets: full block -> bricks -> tiles, including stonecutting.
+        for (String material : java.util.List.of("amethyst", "ruby", "sapphire", "morion")) {
+            Block mineral = material.equals("amethyst") ? Blocks.AMETHYST_BLOCK
+                    : SpecialResourcesProvider.block(material + "_block");
+            Block bricks = SpecialResourcesProvider.block(material + "_bricks");
+            Block tiles = SpecialResourcesProvider.block(material + "_tiles");
+            createBricksRecipe(mineral, bricks);
+            createBricksRecipe(bricks, tiles);
+            createStonecuttingRecipe(mineral, bricks, 1);
+            createStonecuttingRecipe(bricks, tiles, 1);
+            createStonecuttingRecipe(mineral, tiles, 1);
+            for (String form : java.util.List.of("bricks", "tiles")) {
+                String id = material + "_" + form;
+                Block base = SpecialResourcesProvider.block(id);
+                Block stairs = SpecialResourcesProvider.block(id + "_stairs");
+                Block slab = SpecialResourcesProvider.block(id + "_slab");
+                Block wall = SpecialResourcesProvider.block(id + "_wall");
+                shaped(RecipeCategory.BUILDING_BLOCKS, stairs, 4)
+                        .pattern("A  ").pattern("AA ").pattern("AAA").define('A', base)
+                        .unlockedBy(getHasName(base), has(base)).save(output);
+                createSlabsRecipe(base, slab);
+                createTerracottaWallRecipes(base, wall);
+                createStonecuttingRecipe(base, stairs, 1);
+                createStonecuttingRecipe(base, slab, 2);
+                createStonecuttingRecipe(base, wall, 1);
+            }
+        }
+        updateCompress(ModItems.LEAD_INGOT.get(), ModBlocks.LEAD_BLOCK.get());
+        shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LEAD_STAIRS.get(), 4)
+                .pattern("A  ").pattern("AA ").pattern("AAA").define('A', ModBlocks.LEAD_BLOCK.get())
+                .unlockedBy("has_lead_block", has(ModBlocks.LEAD_BLOCK.get())).save(output);
+        createSlabsRecipe(ModBlocks.LEAD_BLOCK.get(), ModBlocks.LEAD_SLAB.get());
+        createStonecuttingRecipe(ModBlocks.LEAD_BLOCK.get(), ModBlocks.LEAD_STAIRS.get(), 1);
+        createStonecuttingRecipe(ModBlocks.LEAD_BLOCK.get(), ModBlocks.LEAD_SLAB.get(), 2);
+        shaped(RecipeCategory.DECORATIONS, ModBlocks.LEAD_BARS.get(), 16)
+                .pattern("AAA").pattern("AAA").define('A', ModItems.LEAD_INGOT.get())
+                .unlockedBy("has_lead_ingot", has(ModItems.LEAD_INGOT.get())).save(output);
+        shaped(RecipeCategory.DECORATIONS, ModBlocks.LEAD_DOOR.get(), 3)
+                .pattern("AA").pattern("AA").pattern("AA").define('A', ModItems.LEAD_INGOT.get())
+                .unlockedBy("has_lead_ingot", has(ModItems.LEAD_INGOT.get())).save(output);
+        shaped(RecipeCategory.DECORATIONS, ModBlocks.LEAD_TRAPDOOR.get(), 2)
+                .pattern("AAA").pattern("AAA").define('A', ModItems.LEAD_INGOT.get())
+                .unlockedBy("has_lead_ingot", has(ModItems.LEAD_INGOT.get())).save(output);
+        shaped(RecipeCategory.TRANSPORTATION, ModBlocks.COPPER_RAIL.get(), 6)
+                .pattern("C C").pattern("CSC").pattern("CRC")
+                .define('C', Items.COPPER_INGOT).define('S', Items.STICK).define('R', Items.REDSTONE)
+                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT)).save(output);
+        for (String id : java.util.List.of("copper_rail", "exposed_copper_rail", "weathered_copper_rail", "oxidized_copper_rail")) {
+            Block rail = SpecialResourcesProvider.block(id);
+            createWaxedRailRecipe(rail, SpecialResourcesProvider.block("waxed_" + id));
+        }
+        oreSmelting(List.of(ModItems.RAW_TURKEY_PIECE.get()), RecipeCategory.FOOD, CookingBookCategory.FOOD,
+                ModItems.COOKED_TURKEY_PIECE.get(), 0.35f, 200, "turkey");
+        oreSmelting(List.of(ModBlocks.RAW_TURKEY.get()), RecipeCategory.FOOD, CookingBookCategory.FOOD,
+                ModBlocks.COOKED_TURKEY.get(), 0.35f, 200, "turkey");
+        oreSmelting(List.of(Blocks.TERRACOTTA), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS,
+                ModBlocks.GLAZED_TERRACOTTA.get(), 0.1f, 200, "terracotta");
+        oreSmelting(List.of(Blocks.TUFF_BRICKS), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS,
+                ModBlocks.CRACKED_TUFF_BRICKS.get(), 0.1f, 200, "tuff_bricks");
+
+
 
 
 
@@ -764,6 +826,11 @@ public class ModRecipeProvider extends RecipeProvider {
     /* ======================================================= */
     /* RECIPE HELPERS */
     /* ======================================================= */
+    private void createWaxedRailRecipe(Block rail, Block waxed) {
+        shapeless(RecipeCategory.TRANSPORTATION, waxed).requires(rail).requires(Items.HONEYCOMB)
+                .unlockedBy(getHasName(rail), has(rail)).save(output);
+    }
+
     private void updateCompress(ItemLike small, ItemLike large) {
         shaped(RecipeCategory.MISC, large).pattern("AAA").pattern("AAA").pattern("AAA")
                 .define('A', small).unlockedBy(getHasName(small), has(small))

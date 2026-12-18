@@ -2,6 +2,15 @@
   "values": [
     "vanillaadditions:jade_slab",
     "vanillaadditions:jade_brick_slab",
-    "vanillaadditions:jade_tile_slab"
+    "vanillaadditions:jade_tile_slab",
+    "vanillaadditions:lead_slab",
+    "vanillaadditions:amethyst_bricks_slab",
+    "vanillaadditions:amethyst_tiles_slab",
+    "vanillaadditions:ruby_bricks_slab",
+    "vanillaadditions:ruby_tiles_slab",
+    "vanillaadditions:sapphire_bricks_slab",
+    "vanillaadditions:sapphire_tiles_slab",
+    "vanillaadditions:morion_bricks_slab",
+    "vanillaadditions:morion_tiles_slab"
   ]
 }
