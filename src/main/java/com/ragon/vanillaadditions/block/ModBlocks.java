@@ -423,7 +423,6 @@ public class ModBlocks {
     public static final Map<DyeColor, DeferredBlock<DecoratedPotBlock>> DECORATED_POTS = new EnumMap<>(DyeColor.class);
     public record Potted(DyeColor color, Block plant, DeferredBlock<FlowerPotBlock> block) {}
     public static final List<Potted> POTTED = new ArrayList<>();
-    private static final Set<String> POTTED_IDS=Set.of("potted_oak_sapling","potted_spruce_sapling","potted_birch_sapling","potted_jungle_sapling","potted_acacia_sapling","potted_dark_oak_sapling","potted_mangrove_propagule","potted_cherry_sapling","potted_pale_oak_sapling","potted_fern","potted_dandelion","potted_poppy","potted_blue_orchid","potted_allium","potted_azure_bluet","potted_red_tulip","potted_orange_tulip","potted_white_tulip","potted_pink_tulip","potted_oxeye_daisy","potted_cornflower","potted_lily_of_the_valley","potted_wither_rose","potted_red_mushroom","potted_brown_mushroom","potted_dead_bush","potted_cactus","potted_bamboo","potted_azalea_bush","potted_flowering_azalea_bush","potted_crimson_fungus","potted_warped_fungus","potted_crimson_roots","potted_warped_roots","potted_torchflower","potted_open_eyeblossom","potted_closed_eyeblossom");
     private static void registerColoredPots() {
         for (DyeColor c:DyeColor.values()) {
             String color=c.getName();
@@ -436,7 +435,7 @@ public class ModBlocks {
                 if (!BuiltInRegistries.BLOCK.getKey(b).getNamespace().equals("minecraft")) continue;
                 Block plant=fp.getPotted();
                 String pth=BuiltInRegistries.BLOCK.getKey(b).getPath();
-                if(!POTTED_IDS.contains(pth))continue;
+                if (!pth.startsWith("potted_")) continue;
                 var full=registerResourceBlock(color+"_"+pth,p->new FlowerPotBlock(empty,()->plant,p),copyResourceProperties(()->b),false);
                 POTTED.add(new Potted(c,plant,full));
             }

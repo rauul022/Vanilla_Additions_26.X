@@ -85,7 +85,6 @@ public final class SpecialResourcesProvider implements DataProvider {
         for (DyeColor color : DyeColor.values()) {
             coloredPotModels(color.getName()); coloredPotLoot(color.getName());
         }
-        emit(ASSETS + "models/block/potted_plant_template.json", POTTED_TEMPLATE);
         for (var potted : ModBlocks.POTTED) {
             String color = potted.color().getName();
             String id = BuiltInRegistries.BLOCK.getKey(potted.block().get()).getPath();
@@ -109,7 +108,6 @@ public final class SpecialResourcesProvider implements DataProvider {
         if (!paths.add(path)) throw new IllegalStateException("Duplicate datagen path: " + path);
         writes.add(DataProvider.saveStable(cache, JsonParser.parseString(json), root.resolve(path)));
     }
-    private static final String POTTED_TEMPLATE = "{\"textures\":{\"particle\":\"#pot\"},\"elements\":[{\"from\":[5,0,5],\"to\":[11,1,11],\"faces\":{\"north\":{\"texture\":\"#pot\"},\"south\":{\"texture\":\"#pot\"},\"east\":{\"texture\":\"#pot\"},\"west\":{\"texture\":\"#pot\"},\"up\":{\"texture\":\"#pot\"},\"down\":{\"texture\":\"#pot\"}}},{\"from\":[5,1,5],\"to\":[6,6,11],\"faces\":{\"north\":{\"texture\":\"#pot\"},\"south\":{\"texture\":\"#pot\"},\"east\":{\"texture\":\"#pot\"},\"west\":{\"texture\":\"#pot\"},\"up\":{\"texture\":\"#pot\"},\"down\":{\"texture\":\"#pot\"}}},{\"from\":[10,1,5],\"to\":[11,6,11],\"faces\":{\"north\":{\"texture\":\"#pot\"},\"south\":{\"texture\":\"#pot\"},\"east\":{\"texture\":\"#pot\"},\"west\":{\"texture\":\"#pot\"},\"up\":{\"texture\":\"#pot\"},\"down\":{\"texture\":\"#pot\"}}},{\"from\":[6,1,5],\"to\":[10,6,6],\"faces\":{\"north\":{\"texture\":\"#pot\"},\"south\":{\"texture\":\"#pot\"},\"east\":{\"texture\":\"#pot\"},\"west\":{\"texture\":\"#pot\"},\"up\":{\"texture\":\"#pot\"},\"down\":{\"texture\":\"#pot\"}}},{\"from\":[6,1,10],\"to\":[10,6,11],\"faces\":{\"north\":{\"texture\":\"#pot\"},\"south\":{\"texture\":\"#pot\"},\"east\":{\"texture\":\"#pot\"},\"west\":{\"texture\":\"#pot\"},\"up\":{\"texture\":\"#pot\"},\"down\":{\"texture\":\"#pot\"}}},{\"from\":[4,5,8],\"to\":[12,15,8],\"rotation\":{\"origin\":[8,5,8],\"axis\":\"y\",\"angle\":45,\"rescale\":false},\"faces\":{\"north\":{\"texture\":\"#plant\"},\"south\":{\"texture\":\"#plant\"}}},{\"from\":[8,5,4],\"to\":[8,15,12],\"rotation\":{\"origin\":[8,5,8],\"axis\":\"y\",\"angle\":45,\"rescale\":false},\"faces\":{\"east\":{\"texture\":\"#plant\"},\"west\":{\"texture\":\"#plant\"}}}]}";
     private void singleModels() {
         emit("assets/vanillaadditions/blockstates/chocolate.json", "{\"variants\":{\"\":{\"model\":\"vanillaadditions:block/chocolate\"}}}");
         emit("assets/vanillaadditions/blockstates/cooked_turkey.json", "{\"variants\":{\"bites=0,facing=north\":{\"model\":\"vanillaadditions:block/cooked_turkey\",\"y\":0},\"bites=1,facing=north\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage1\",\"y\":0},\"bites=2,facing=north\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage2\",\"y\":0},\"bites=3,facing=north\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage3\",\"y\":0},\"bites=4,facing=north\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage4\",\"y\":0},\"bites=0,facing=east\":{\"model\":\"vanillaadditions:block/cooked_turkey\",\"y\":90},\"bites=1,facing=east\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage1\",\"y\":90},\"bites=2,facing=east\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage2\",\"y\":90},\"bites=3,facing=east\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage3\",\"y\":90},\"bites=4,facing=east\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage4\",\"y\":90},\"bites=0,facing=south\":{\"model\":\"vanillaadditions:block/cooked_turkey\",\"y\":180},\"bites=1,facing=south\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage1\",\"y\":180},\"bites=2,facing=south\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage2\",\"y\":180},\"bites=3,facing=south\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage3\",\"y\":180},\"bites=4,facing=south\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage4\",\"y\":180},\"bites=0,facing=west\":{\"model\":\"vanillaadditions:block/cooked_turkey\",\"y\":270},\"bites=1,facing=west\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage1\",\"y\":270},\"bites=2,facing=west\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage2\",\"y\":270},\"bites=3,facing=west\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage3\",\"y\":270},\"bites=4,facing=west\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage4\",\"y\":270}}}");
@@ -118,7 +116,29 @@ public final class SpecialResourcesProvider implements DataProvider {
         emit("assets/vanillaadditions/blockstates/lead_door.json", "{\"variants\":{\"facing=east,half=lower,hinge=left,open=false\":{\"model\":\"vanillaadditions:block/lead_door_bottom_left\",\"y\":0},\"facing=south,half=lower,hinge=left,open=false\":{\"model\":\"vanillaadditions:block/lead_door_bottom_left\",\"y\":90},\"facing=west,half=lower,hinge=left,open=false\":{\"model\":\"vanillaadditions:block/lead_door_bottom_left\",\"y\":180},\"facing=north,half=lower,hinge=left,open=false\":{\"model\":\"vanillaadditions:block/lead_door_bottom_left\",\"y\":270},\"facing=east,half=lower,hinge=left,open=true\":{\"model\":\"vanillaadditions:block/lead_door_bottom_left_open\",\"y\":0},\"facing=south,half=lower,hinge=left,open=true\":{\"model\":\"vanillaadditions:block/lead_door_bottom_left_open\",\"y\":90},\"facing=west,half=lower,hinge=left,open=true\":{\"model\":\"vanillaadditions:block/lead_door_bottom_left_open\",\"y\":180},\"facing=north,half=lower,hinge=left,open=true\":{\"model\":\"vanillaadditions:block/lead_door_bottom_left_open\",\"y\":270},\"facing=east,half=lower,hinge=right,open=false\":{\"model\":\"vanillaadditions:block/lead_door_bottom_right\",\"y\":0},\"facing=south,half=lower,hinge=right,open=false\":{\"model\":\"vanillaadditions:block/lead_door_bottom_right\",\"y\":90},\"facing=west,half=lower,hinge=right,open=false\":{\"model\":\"vanillaadditions:block/lead_door_bottom_right\",\"y\":180},\"facing=north,half=lower,hinge=right,open=false\":{\"model\":\"vanillaadditions:block/lead_door_bottom_right\",\"y\":270},\"facing=east,half=lower,hinge=right,open=true\":{\"model\":\"vanillaadditions:block/lead_door_bottom_right_open\",\"y\":0},\"facing=south,half=lower,hinge=right,open=true\":{\"model\":\"vanillaadditions:block/lead_door_bottom_right_open\",\"y\":90},\"facing=west,half=lower,hinge=right,open=true\":{\"model\":\"vanillaadditions:block/lead_door_bottom_right_open\",\"y\":180},\"facing=north,half=lower,hinge=right,open=true\":{\"model\":\"vanillaadditions:block/lead_door_bottom_right_open\",\"y\":270},\"facing=east,half=upper,hinge=left,open=false\":{\"model\":\"vanillaadditions:block/lead_door_top_left\",\"y\":0},\"facing=south,half=upper,hinge=left,open=false\":{\"model\":\"vanillaadditions:block/lead_door_top_left\",\"y\":90},\"facing=west,half=upper,hinge=left,open=false\":{\"model\":\"vanillaadditions:block/lead_door_top_left\",\"y\":180},\"facing=north,half=upper,hinge=left,open=false\":{\"model\":\"vanillaadditions:block/lead_door_top_left\",\"y\":270},\"facing=east,half=upper,hinge=left,open=true\":{\"model\":\"vanillaadditions:block/lead_door_top_left_open\",\"y\":0},\"facing=south,half=upper,hinge=left,open=true\":{\"model\":\"vanillaadditions:block/lead_door_top_left_open\",\"y\":90},\"facing=west,half=upper,hinge=left,open=true\":{\"model\":\"vanillaadditions:block/lead_door_top_left_open\",\"y\":180},\"facing=north,half=upper,hinge=left,open=true\":{\"model\":\"vanillaadditions:block/lead_door_top_left_open\",\"y\":270},\"facing=east,half=upper,hinge=right,open=false\":{\"model\":\"vanillaadditions:block/lead_door_top_right\",\"y\":0},\"facing=south,half=upper,hinge=right,open=false\":{\"model\":\"vanillaadditions:block/lead_door_top_right\",\"y\":90},\"facing=west,half=upper,hinge=right,open=false\":{\"model\":\"vanillaadditions:block/lead_door_top_right\",\"y\":180},\"facing=north,half=upper,hinge=right,open=false\":{\"model\":\"vanillaadditions:block/lead_door_top_right\",\"y\":270},\"facing=east,half=upper,hinge=right,open=true\":{\"model\":\"vanillaadditions:block/lead_door_top_right_open\",\"y\":0},\"facing=south,half=upper,hinge=right,open=true\":{\"model\":\"vanillaadditions:block/lead_door_top_right_open\",\"y\":90},\"facing=west,half=upper,hinge=right,open=true\":{\"model\":\"vanillaadditions:block/lead_door_top_right_open\",\"y\":180},\"facing=north,half=upper,hinge=right,open=true\":{\"model\":\"vanillaadditions:block/lead_door_top_right_open\",\"y\":270}}}");
         emit("assets/vanillaadditions/blockstates/lead_trapdoor.json", "{\"variants\":{\"facing=north,half=bottom,open=false\":{\"model\":\"vanillaadditions:block/lead_trapdoor_bottom\",\"y\":0},\"facing=east,half=bottom,open=false\":{\"model\":\"vanillaadditions:block/lead_trapdoor_bottom\",\"y\":90},\"facing=south,half=bottom,open=false\":{\"model\":\"vanillaadditions:block/lead_trapdoor_bottom\",\"y\":180},\"facing=west,half=bottom,open=false\":{\"model\":\"vanillaadditions:block/lead_trapdoor_bottom\",\"y\":270},\"facing=north,half=bottom,open=true\":{\"model\":\"vanillaadditions:block/lead_trapdoor_open\",\"y\":0},\"facing=east,half=bottom,open=true\":{\"model\":\"vanillaadditions:block/lead_trapdoor_open\",\"y\":90},\"facing=south,half=bottom,open=true\":{\"model\":\"vanillaadditions:block/lead_trapdoor_open\",\"y\":180},\"facing=west,half=bottom,open=true\":{\"model\":\"vanillaadditions:block/lead_trapdoor_open\",\"y\":270},\"facing=north,half=top,open=false\":{\"model\":\"vanillaadditions:block/lead_trapdoor_top\",\"y\":0},\"facing=east,half=top,open=false\":{\"model\":\"vanillaadditions:block/lead_trapdoor_top\",\"y\":90},\"facing=south,half=top,open=false\":{\"model\":\"vanillaadditions:block/lead_trapdoor_top\",\"y\":180},\"facing=west,half=top,open=false\":{\"model\":\"vanillaadditions:block/lead_trapdoor_top\",\"y\":270},\"facing=north,half=top,open=true\":{\"model\":\"vanillaadditions:block/lead_trapdoor_open\",\"y\":0},\"facing=east,half=top,open=true\":{\"model\":\"vanillaadditions:block/lead_trapdoor_open\",\"y\":90},\"facing=south,half=top,open=true\":{\"model\":\"vanillaadditions:block/lead_trapdoor_open\",\"y\":180},\"facing=west,half=top,open=true\":{\"model\":\"vanillaadditions:block/lead_trapdoor_open\",\"y\":270}}}");
         emit("assets/vanillaadditions/blockstates/milk.json", "{\"variants\":{\"\":{\"model\":\"vanillaadditions:block/milk\"}}}");
-        emit("assets/vanillaadditions/blockstates/rail_crossing.json", "{\"variants\":{\"powered=false,shape=north_south\":{\"model\":\"vanillaadditions:block/rail_crossing\",\"y\":0},\"powered=false,shape=east_west\":{\"model\":\"vanillaadditions:block/rail_crossing\",\"y\":90},\"powered=true,shape=north_south\":{\"model\":\"vanillaadditions:block/rail_crossing_on\",\"y\":0},\"powered=true,shape=east_west\":{\"model\":\"vanillaadditions:block/rail_crossing_on\",\"y\":90}}}");
+        emit(
+                ASSETS + "blockstates/rail_crossing.json",
+                """
+                {
+                  "variants": {
+                    "powered=false,shape=north_south": {
+                      "model": "vanillaadditions:block/rail_crossing"
+                    },
+                    "powered=false,shape=east_west": {
+                      "model": "vanillaadditions:block/rail_crossing",
+                      "y": 90
+                    },
+                    "powered=true,shape=north_south": {
+                      "model": "vanillaadditions:block/rail_crossing_on",
+                      "y": 90
+                    },
+                    "powered=true,shape=east_west": {
+                      "model": "vanillaadditions:block/rail_crossing_on"
+                    }
+                  }
+                }
+                """
+        );
         emit("assets/vanillaadditions/blockstates/raw_turkey.json", "{\"variants\":{\"bites=0,facing=north\":{\"model\":\"vanillaadditions:block/raw_turkey\",\"y\":0},\"bites=1,facing=north\":{\"model\":\"vanillaadditions:block/raw_turkey_stage1\",\"y\":0},\"bites=2,facing=north\":{\"model\":\"vanillaadditions:block/raw_turkey_stage2\",\"y\":0},\"bites=3,facing=north\":{\"model\":\"vanillaadditions:block/raw_turkey_stage3\",\"y\":0},\"bites=4,facing=north\":{\"model\":\"vanillaadditions:block/raw_turkey_stage4\",\"y\":0},\"bites=0,facing=east\":{\"model\":\"vanillaadditions:block/raw_turkey\",\"y\":90},\"bites=1,facing=east\":{\"model\":\"vanillaadditions:block/raw_turkey_stage1\",\"y\":90},\"bites=2,facing=east\":{\"model\":\"vanillaadditions:block/raw_turkey_stage2\",\"y\":90},\"bites=3,facing=east\":{\"model\":\"vanillaadditions:block/raw_turkey_stage3\",\"y\":90},\"bites=4,facing=east\":{\"model\":\"vanillaadditions:block/raw_turkey_stage4\",\"y\":90},\"bites=0,facing=south\":{\"model\":\"vanillaadditions:block/raw_turkey\",\"y\":180},\"bites=1,facing=south\":{\"model\":\"vanillaadditions:block/raw_turkey_stage1\",\"y\":180},\"bites=2,facing=south\":{\"model\":\"vanillaadditions:block/raw_turkey_stage2\",\"y\":180},\"bites=3,facing=south\":{\"model\":\"vanillaadditions:block/raw_turkey_stage3\",\"y\":180},\"bites=4,facing=south\":{\"model\":\"vanillaadditions:block/raw_turkey_stage4\",\"y\":180},\"bites=0,facing=west\":{\"model\":\"vanillaadditions:block/raw_turkey\",\"y\":270},\"bites=1,facing=west\":{\"model\":\"vanillaadditions:block/raw_turkey_stage1\",\"y\":270},\"bites=2,facing=west\":{\"model\":\"vanillaadditions:block/raw_turkey_stage2\",\"y\":270},\"bites=3,facing=west\":{\"model\":\"vanillaadditions:block/raw_turkey_stage3\",\"y\":270},\"bites=4,facing=west\":{\"model\":\"vanillaadditions:block/raw_turkey_stage4\",\"y\":270}}}");
         emit("assets/vanillaadditions/items/glazed_terracotta.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:block/glazed_terracotta\"}}");
         emit("assets/vanillaadditions/items/lead_bars.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/lead_bars\"}}");
@@ -150,7 +170,59 @@ public final class SpecialResourcesProvider implements DataProvider {
         emit("assets/vanillaadditions/models/item/lead_bars.json", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"vanillaadditions:block/lead_bars\"}}");
         emit("assets/vanillaadditions/models/item/lead_door.json", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"vanillaadditions:item/lead_door\"}}");
         emit("assets/vanillaadditions/models/item/rail_crossing.json", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"vanillaadditions:block/rail_crossing\"}}");
-        emit("assets/minecraft/items/axolotl_bucket.json", "{\"model\":{\"type\":\"minecraft:select\",\"property\":\"minecraft:component\",\"component\":\"minecraft:axolotl/variant\",\"cases\":[{\"when\":\"minecraft:wild\",\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/axolotl_bucket_brown\"}},{\"when\":\"minecraft:gold\",\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/axolotl_bucket_yellow\"}},{\"when\":\"minecraft:cyan\",\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/axolotl_bucket_cyan\"}},{\"when\":\"minecraft:blue\",\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/axolotl_bucket_blue\"}}],\"fallback\":{\"type\":\"minecraft:model\",\"model\":\"minecraft:item/axolotl_bucket\"}}}");
+        emit(
+                "assets/minecraft/items/axolotl_bucket.json",
+                """
+                {
+                  "model": {
+                    "type": "minecraft:select",
+                    "property": "minecraft:component",
+                    "component": "minecraft:axolotl/variant",
+                    "cases": [
+                      {
+                        "when": "lucy",
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "minecraft:item/axolotl_bucket"
+                        }
+                      },
+                      {
+                        "when": "wild",
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "vanillaadditions:item/axolotl_bucket_brown"
+                        }
+                      },
+                      {
+                        "when": "gold",
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "vanillaadditions:item/axolotl_bucket_yellow"
+                        }
+                      },
+                      {
+                        "when": "cyan",
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "vanillaadditions:item/axolotl_bucket_cyan"
+                        }
+                      },
+                      {
+                        "when": "blue",
+                        "model": {
+                          "type": "minecraft:model",
+                          "model": "vanillaadditions:item/axolotl_bucket_blue"
+                        }
+                      }
+                    ],
+                    "fallback": {
+                      "type": "minecraft:model",
+                      "model": "minecraft:item/axolotl_bucket"
+                    }
+                  }
+                }
+                """
+        );
         for (String id : List.of("raw_turkey", "cooked_turkey")) {
 
             emit(
@@ -212,10 +284,37 @@ public final class SpecialResourcesProvider implements DataProvider {
     private void coloredPotModels(String id) {
         emit("assets/vanillaadditions/blockstates/@ID@_decorated_pot.json", "{\"variants\":{\"\":{\"model\":\"vanillaadditions:block/@ID@_decorated_pot\"}}}" , "@ID@", id);
         emit("assets/vanillaadditions/blockstates/@ID@_flower_pot.json", "{\"variants\":{\"\":{\"model\":\"vanillaadditions:block/@ID@_flower_pot\"}}}" , "@ID@", id);
-        emit("assets/vanillaadditions/items/@ID@_decorated_pot.json", "{\"model\":{\"type\":\"minecraft:special\",\"base\":\"minecraft:item/decorated_pot\",\"model\":{\"type\":\"minecraft:decorated_pot\"}}}" , "@ID@", id);
+        emit(
+                ASSETS + "items/@ID@_decorated_pot.json",
+                """
+                {
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "minecraft:item/decorated_pot",
+                    "model": {
+                      "type": "vanillaadditions:colored_decorated_pot",
+                      "color": "@ID@"
+                    }
+                  }
+                }
+                """,
+                "@ID@", id
+        );
         emit("assets/vanillaadditions/items/@ID@_flower_pot.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"vanillaadditions:item/@ID@_flower_pot\"}}" , "@ID@", id);
         emit("assets/vanillaadditions/models/block/@ID@_decorated_pot.json", "{\"parent\":\"minecraft:block/decorated_pot\",\"textures\":{\"particle\":\"vanillaadditions:block/@ID@_flower_pot\"}}" , "@ID@", id);
-        emit("assets/vanillaadditions/models/block/@ID@_flower_pot.json", "{\"textures\":{\"pot\":\"vanillaadditions:block/@ID@_flower_pot\",\"particle\":\"vanillaadditions:block/@ID@_flower_pot\"},\"elements\":[{\"from\":[5,0,5],\"to\":[11,1,11],\"faces\":{\"north\":{\"texture\":\"#pot\"},\"south\":{\"texture\":\"#pot\"},\"east\":{\"texture\":\"#pot\"},\"west\":{\"texture\":\"#pot\"},\"up\":{\"texture\":\"#pot\"},\"down\":{\"texture\":\"#pot\"}}},{\"from\":[5,1,5],\"to\":[6,6,11],\"faces\":{\"north\":{\"texture\":\"#pot\"},\"south\":{\"texture\":\"#pot\"},\"east\":{\"texture\":\"#pot\"},\"west\":{\"texture\":\"#pot\"},\"up\":{\"texture\":\"#pot\"},\"down\":{\"texture\":\"#pot\"}}},{\"from\":[10,1,5],\"to\":[11,6,11],\"faces\":{\"north\":{\"texture\":\"#pot\"},\"south\":{\"texture\":\"#pot\"},\"east\":{\"texture\":\"#pot\"},\"west\":{\"texture\":\"#pot\"},\"up\":{\"texture\":\"#pot\"},\"down\":{\"texture\":\"#pot\"}}},{\"from\":[6,1,5],\"to\":[10,6,6],\"faces\":{\"north\":{\"texture\":\"#pot\"},\"south\":{\"texture\":\"#pot\"},\"east\":{\"texture\":\"#pot\"},\"west\":{\"texture\":\"#pot\"},\"up\":{\"texture\":\"#pot\"},\"down\":{\"texture\":\"#pot\"}}},{\"from\":[6,1,10],\"to\":[10,6,11],\"faces\":{\"north\":{\"texture\":\"#pot\"},\"south\":{\"texture\":\"#pot\"},\"east\":{\"texture\":\"#pot\"},\"west\":{\"texture\":\"#pot\"},\"up\":{\"texture\":\"#pot\"},\"down\":{\"texture\":\"#pot\"}}}]}" , "@ID@", id);
+        emit(
+                ASSETS + "models/block/@ID@_flower_pot.json",
+                """
+                {
+                  "parent": "minecraft:block/flower_pot",
+                  "textures": {
+                    "flowerpot": "vanillaadditions:block/@ID@_flower_pot",
+                    "particle": "vanillaadditions:block/@ID@_flower_pot"
+                  }
+                }
+                """,
+                "@ID@", id
+        );
         emit("assets/vanillaadditions/models/item/@ID@_flower_pot.json", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"vanillaadditions:item/@ID@_flower_pot\"}}" , "@ID@", id);
     }
     private void coralLoot(String id) {
@@ -235,49 +334,42 @@ public final class SpecialResourcesProvider implements DataProvider {
     private void singleLoot() {
         emit("data/vanillaadditions/loot_table/blocks/lead_door.json", "{\"type\":\"minecraft:block\",\"pools\":[{\"rolls\":1,\"entries\":[{\"type\":\"minecraft:item\",\"name\":\"vanillaadditions:lead_door\"}],\"condition\":{\"type\":\"minecraft:match_block\",\"blocks\":\"vanillaadditions:lead_door\",\"state\":{\"half\":\"lower\"}}}],\"random_sequence\":\"vanillaadditions:blocks/lead_door\"}");
     }
-    private void pottedModels(String id, String color, String vanillaPot) {
-        String plant = switch (vanillaPot) {
-            case "potted_acacia_sapling" -> "minecraft:block/acacia_sapling";
-            case "potted_allium" -> "minecraft:block/allium";
-            case "potted_azalea_bush" -> "minecraft:block/azalea";
-            case "potted_azure_bluet" -> "minecraft:block/azure_bluet";
-            case "potted_bamboo" -> "minecraft:block/bamboo";
-            case "potted_birch_sapling" -> "minecraft:block/birch_sapling";
-            case "potted_blue_orchid" -> "minecraft:block/blue_orchid";
-            case "potted_brown_mushroom" -> "minecraft:block/brown_mushroom";
-            case "potted_cactus" -> "minecraft:block/cactus";
-            case "potted_cherry_sapling" -> "minecraft:block/cherry_sapling";
-            case "potted_closed_eyeblossom" -> "minecraft:block/closed_eyeblossom";
-            case "potted_cornflower" -> "minecraft:block/cornflower";
-            case "potted_crimson_fungus" -> "minecraft:block/crimson_fungus";
-            case "potted_crimson_roots" -> "minecraft:block/crimson_roots";
-            case "potted_dandelion" -> "minecraft:block/dandelion";
-            case "potted_dark_oak_sapling" -> "minecraft:block/dark_oak_sapling";
-            case "potted_dead_bush" -> "minecraft:block/dead_bush";
-            case "potted_fern" -> "minecraft:block/fern";
-            case "potted_flowering_azalea_bush" -> "minecraft:block/flowering_azalea";
-            case "potted_jungle_sapling" -> "minecraft:block/jungle_sapling";
-            case "potted_lily_of_the_valley" -> "minecraft:block/lily_of_the_valley";
-            case "potted_mangrove_propagule" -> "minecraft:block/mangrove_propagule";
-            case "potted_oak_sapling" -> "minecraft:block/oak_sapling";
-            case "potted_open_eyeblossom" -> "minecraft:block/open_eyeblossom";
-            case "potted_orange_tulip" -> "minecraft:block/orange_tulip";
-            case "potted_oxeye_daisy" -> "minecraft:block/oxeye_daisy";
-            case "potted_pale_oak_sapling" -> "minecraft:block/pale_oak_sapling";
-            case "potted_pink_tulip" -> "minecraft:block/pink_tulip";
-            case "potted_poppy" -> "minecraft:block/poppy";
-            case "potted_red_mushroom" -> "minecraft:block/red_mushroom";
-            case "potted_red_tulip" -> "minecraft:block/red_tulip";
-            case "potted_spruce_sapling" -> "minecraft:block/spruce_sapling";
-            case "potted_torchflower" -> "minecraft:block/torchflower";
-            case "potted_warped_fungus" -> "minecraft:block/warped_fungus";
-            case "potted_warped_roots" -> "minecraft:block/warped_roots";
-            case "potted_white_tulip" -> "minecraft:block/white_tulip";
-            case "potted_wither_rose" -> "minecraft:block/wither_rose";
-            default -> "minecraft:block/" + vanillaPot.replaceFirst("^potted_", "");
-        };
-        emit(ASSETS + "blockstates/" + id + ".json", "{\"variants\":{\"\":{\"model\":\"vanillaadditions:block/@ID@\"}}}", "@ID@", id);
-        emit(ASSETS + "models/block/" + id + ".json", "{\"parent\":\"vanillaadditions:block/potted_plant_template\",\"textures\":{\"pot\":\"vanillaadditions:block/@COLOR@_flower_pot\",\"plant\":\"@PLANT@\",\"particle\":\"vanillaadditions:block/@COLOR@_flower_pot\"}}", "@COLOR@", color, "@PLANT@", plant);
+    private void pottedModels(
+            String id,
+            String color,
+            String vanillaPot
+    ) {
+
+        // Blockstate
+        emit(
+                ASSETS + "blockstates/" + id + ".json",
+                """
+                {
+                  "variants": {
+                    "": {
+                      "model": "vanillaadditions:block/@ID@"
+                    }
+                  }
+                }
+                """,
+                "@ID@", id
+        );
+
+        // Inherit the original vanilla plant and pot geometry
+        emit(
+                ASSETS + "models/block/" + id + ".json",
+                """
+                {
+                  "parent": "minecraft:block/@VANILLA_POT@",
+                  "textures": {
+                    "flowerpot": "vanillaadditions:block/@COLOR@_flower_pot",
+                    "particle": "vanillaadditions:block/@COLOR@_flower_pot"
+                  }
+                }
+                """,
+                "@VANILLA_POT@", vanillaPot,
+                "@COLOR@", color
+        );
     }
     private void pottedLoot(String id, String color, String plant) {
         emit(DATA + "loot_table/blocks/" + id + ".json", "{\"type\":\"minecraft:block\",\"pools\":[{\"rolls\":1,\"entries\":[{\"type\":\"minecraft:item\",\"name\":\"vanillaadditions:@COLOR@_flower_pot\"}]},{\"rolls\":1,\"entries\":[{\"type\":\"minecraft:item\",\"name\":\"@PLANT@\"}]}],\"random_sequence\":\"vanillaadditions:blocks/@ID@\"}", "@ID@", id, "@COLOR@", color, "@PLANT@", plant);

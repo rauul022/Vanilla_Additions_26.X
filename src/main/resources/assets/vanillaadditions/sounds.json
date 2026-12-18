@@ -268,5 +268,38 @@
         "stream": false
       }
     ]
+  },
+  "lute_sound": {
+    "sounds": ["vanillaadditions:lute_sound"]
+  },
+  "flute_call0": {
+    "sounds": ["vanillaadditions:flute_call0"]
+  },
+  "flute_call1": {
+    "sounds": ["vanillaadditions:flute_call1"]
+  },
+  "flute_call2": {
+    "sounds": ["vanillaadditions:flute_call2"]
+  },
+  "flute_call3": {
+    "sounds": ["vanillaadditions:flute_call3"]
+  },
+  "flute_call4": {
+    "sounds": ["vanillaadditions:flute_call4"]
+  },
+  "flute_call5": {
+    "sounds": ["vanillaadditions:flute_call5"]
+  },
+  "flute_call6": {
+    "sounds": ["vanillaadditions:flute_call6"]
+  },
+  "flute_call7": {
+    "sounds": ["vanillaadditions:flute_call7"]
+  },
+  "flute_call8": {
+    "sounds": ["vanillaadditions:flute_call8"]
+  },
+  "flute_call9": {
+    "sounds": ["vanillaadditions:flute_call9"]
   }
 }

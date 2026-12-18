@@ -10,7 +10,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 public final class CopperRailBlock extends PoweredRailBlock {
     public final int oxidation; public final boolean waxed;
-    public CopperRailBlock(int age,boolean waxed,Properties p){super(p);this.oxidation=age;this.waxed=waxed;}
+    public CopperRailBlock(int age, boolean waxed, Properties p) {
+        super(p, true);
+        this.oxidation = age;
+        this.waxed = waxed;
+    }
     public double speedPerTick(){return (40-5*oxidation)/20.0;}
     public BlockState variant(BlockState old,int age,boolean wax){return ModBlocks.COPPER_RAILS.get(age+(wax?4:0)).get().withPropertiesOf(old);}
     @Override protected boolean isRandomlyTicking(BlockState s){return !waxed&&oxidation<3;}
