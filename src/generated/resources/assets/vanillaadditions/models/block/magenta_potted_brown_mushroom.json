@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_brown_mushroom",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/magenta_flower_pot",
+    "particle": "vanillaadditions:block/magenta_flower_pot"
+  }
+}

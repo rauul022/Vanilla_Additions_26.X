@@ -1,0 +1,57 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "prefix": "entity/decorated_pot/",
+      "source": "entity/decorated_pot"
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "minecraft:entity/decorated_pot/angler_pottery_pattern",
+        "minecraft:entity/decorated_pot/archer_pottery_pattern",
+        "minecraft:entity/decorated_pot/arms_up_pottery_pattern",
+        "minecraft:entity/decorated_pot/blade_pottery_pattern",
+        "minecraft:entity/decorated_pot/brewer_pottery_pattern",
+        "minecraft:entity/decorated_pot/burn_pottery_pattern",
+        "minecraft:entity/decorated_pot/danger_pottery_pattern",
+        "minecraft:entity/decorated_pot/explorer_pottery_pattern",
+        "minecraft:entity/decorated_pot/flow_pottery_pattern",
+        "minecraft:entity/decorated_pot/friend_pottery_pattern",
+        "minecraft:entity/decorated_pot/guster_pottery_pattern",
+        "minecraft:entity/decorated_pot/heart_pottery_pattern",
+        "minecraft:entity/decorated_pot/heartbreak_pottery_pattern",
+        "minecraft:entity/decorated_pot/howl_pottery_pattern",
+        "minecraft:entity/decorated_pot/miner_pottery_pattern",
+        "minecraft:entity/decorated_pot/mourner_pottery_pattern",
+        "minecraft:entity/decorated_pot/plenty_pottery_pattern",
+        "minecraft:entity/decorated_pot/prize_pottery_pattern",
+        "minecraft:entity/decorated_pot/scrape_pottery_pattern",
+        "minecraft:entity/decorated_pot/sheaf_pottery_pattern",
+        "minecraft:entity/decorated_pot/shelter_pottery_pattern",
+        "minecraft:entity/decorated_pot/skull_pottery_pattern",
+        "minecraft:entity/decorated_pot/snort_pottery_pattern"
+      ],
+      "palette_key": "vanillaadditions:decorated_pot/terracotta",
+      "permutations": {
+        "white": "vanillaadditions:decorated_pot/white",
+        "orange": "vanillaadditions:decorated_pot/orange",
+        "magenta": "vanillaadditions:decorated_pot/magenta",
+        "light_blue": "vanillaadditions:decorated_pot/light_blue",
+        "yellow": "vanillaadditions:decorated_pot/yellow",
+        "lime": "vanillaadditions:decorated_pot/lime",
+        "pink": "vanillaadditions:decorated_pot/pink",
+        "gray": "vanillaadditions:decorated_pot/gray",
+        "light_gray": "vanillaadditions:decorated_pot/light_gray",
+        "cyan": "vanillaadditions:decorated_pot/cyan",
+        "purple": "vanillaadditions:decorated_pot/purple",
+        "blue": "vanillaadditions:decorated_pot/blue",
+        "brown": "vanillaadditions:decorated_pot/brown",
+        "green": "vanillaadditions:decorated_pot/green",
+        "red": "vanillaadditions:decorated_pot/red",
+        "black": "vanillaadditions:decorated_pot/black"
+      },
+      "separator": "_"
+    }
+  ]
+}

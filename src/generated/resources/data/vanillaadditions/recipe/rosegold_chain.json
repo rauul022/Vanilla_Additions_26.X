@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "vanillaadditions:rosegold_nugget",
+    "B": "vanillaadditions:rosegold_ingot"
+  },
+  "pattern": [
+    "A",
+    "B",
+    "A"
+  ],
+  "result": {
+    "id": "vanillaadditions:rosegold_chain"
+  }
+}

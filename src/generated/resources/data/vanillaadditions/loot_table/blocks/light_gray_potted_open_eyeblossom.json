@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vanillaadditions:light_gray_flower_pot"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:open_eyeblossom"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "vanillaadditions:blocks/light_gray_potted_open_eyeblossom"
+}

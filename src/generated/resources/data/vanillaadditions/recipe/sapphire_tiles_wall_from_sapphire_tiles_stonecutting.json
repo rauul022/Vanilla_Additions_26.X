@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:sapphire_tiles",
+  "result": {
+    "id": "vanillaadditions:sapphire_tiles_wall"
+  }
+}

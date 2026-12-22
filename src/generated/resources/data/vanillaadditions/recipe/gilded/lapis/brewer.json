@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:brewer_pottery_sherd",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/lapis/brewer",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/lapis/brewer"
+    },
+    "id": "minecraft:brewer_pottery_sherd"
+  }
+}

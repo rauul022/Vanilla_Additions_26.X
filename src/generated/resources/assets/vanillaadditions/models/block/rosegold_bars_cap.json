@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_cap",
+  "textures": {
+    "bars": "vanillaadditions:block/rosegold_bars",
+    "edge": "vanillaadditions:block/rosegold_bars"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vanillaadditions:green_flower_pot"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "vanillaadditions:blocks/green_flower_pot"
+}

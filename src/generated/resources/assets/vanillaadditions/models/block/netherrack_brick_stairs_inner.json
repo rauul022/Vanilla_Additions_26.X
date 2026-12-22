@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "vanillaadditions:block/netherrack_bricks",
+    "side": "vanillaadditions:block/netherrack_bricks",
+    "top": "vanillaadditions:block/netherrack_bricks"
+  }
+}

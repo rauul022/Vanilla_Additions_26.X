@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:sapphire_bricks",
+  "result": {
+    "count": 2,
+    "id": "vanillaadditions:sapphire_bricks_slab"
+  }
+}

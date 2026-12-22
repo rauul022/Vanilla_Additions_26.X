@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vanillaadditions:blue_flower_pot"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:acacia_sapling"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "vanillaadditions:blocks/blue_potted_acacia_sapling"
+}

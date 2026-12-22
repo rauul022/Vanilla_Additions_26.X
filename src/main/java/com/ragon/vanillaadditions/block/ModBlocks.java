@@ -1697,6 +1697,395 @@ public class ModBlocks {
         );
     }
 
+
+    // Polished End Stone
+    public static final DeferredBlock<Block> POLISHED_END_STONE =
+            registerResourceBlock("polished_end_stone", Block::new, copyResourceProperties(() -> Blocks.END_STONE), true);
+    public static final DeferredBlock<StairBlock> POLISHED_END_STONE_STAIRS =
+            registerResourceBlock("polished_end_stone_stairs", p -> new StairBlock(ModBlocks.POLISHED_END_STONE.get().defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> POLISHED_END_STONE_SLAB =
+            registerResourceBlock("polished_end_stone_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> POLISHED_END_STONE_WALL =
+            registerResourceBlock("polished_end_stone_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE).noOcclusion(), true);
+
+    // Polished Resin
+    public static final DeferredBlock<Block> POLISHED_RESIN =
+            registerResourceBlock("polished_resin", Block::new, copyResourceProperties(() -> Blocks.RESIN_BRICKS), true);
+    public static final DeferredBlock<StairBlock> POLISHED_RESIN_STAIRS =
+            registerResourceBlock("polished_resin_stairs", p -> new StairBlock(ModBlocks.POLISHED_RESIN.get().defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.RESIN_BRICKS).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> POLISHED_RESIN_SLAB =
+            registerResourceBlock("polished_resin_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.RESIN_BRICKS).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> POLISHED_RESIN_WALL =
+            registerResourceBlock("polished_resin_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.RESIN_BRICKS).noOcclusion(), true);
+
+    // Purpur Block
+    public static final DeferredBlock<WallBlock> PURPUR_WALL =
+            registerResourceBlock("purpur_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.PURPUR_BLOCK).noOcclusion(), true);
+
+    // Prismarine Bricks
+    public static final DeferredBlock<WallBlock> PRISMARINE_BRICK_WALL =
+            registerResourceBlock("prismarine_brick_wall",
+                    WallBlock::new,
+                    () -> BlockBehaviour.Properties
+                            .ofFullCopy(Blocks.PRISMARINE_BRICKS)
+                            .noOcclusion(), true);
+
+    // Cut Sandstone
+    public static final DeferredBlock<StairBlock> CUT_SANDSTONE_STAIRS =
+            registerResourceBlock("cut_sandstone_stairs", p -> new StairBlock(Blocks.CUT_SANDSTONE.defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_SANDSTONE).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> CUT_SANDSTONE_WALL =
+            registerResourceBlock("cut_sandstone_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_SANDSTONE).noOcclusion(), true);
+
+    // Smooth Sandstone
+    public static final DeferredBlock<WallBlock> SMOOTH_SANDSTONE_WALL =
+            registerResourceBlock("smooth_sandstone_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_SANDSTONE).noOcclusion(), true);
+
+    // Cut Red Sandstone
+    public static final DeferredBlock<StairBlock> CUT_RED_SANDSTONE_STAIRS =
+            registerResourceBlock("cut_red_sandstone_stairs",
+                    p -> new StairBlock(
+                            Blocks.CUT_RED_SANDSTONE.defaultBlockState(), p),
+                    () -> BlockBehaviour.Properties
+                            .ofFullCopy(Blocks.CUT_RED_SANDSTONE)
+                            .noOcclusion(), true);
+
+    public static final DeferredBlock<WallBlock> CUT_RED_SANDSTONE_WALL =
+            registerResourceBlock("cut_red_sandstone_wall",
+                    WallBlock::new,
+                    () -> BlockBehaviour.Properties
+                            .ofFullCopy(Blocks.CUT_RED_SANDSTONE)
+                            .noOcclusion(), true);
+
+    // Smooth Red Sandstone
+    public static final DeferredBlock<WallBlock> SMOOTH_RED_SANDSTONE_WALL =
+            registerResourceBlock("smooth_red_sandstone_wall",
+                    WallBlock::new,
+                    () -> BlockBehaviour.Properties
+                            .ofFullCopy(Blocks.SMOOTH_RED_SANDSTONE)
+                            .noOcclusion(), true);
+
+    // Smooth Quartz
+    public static final DeferredBlock<WallBlock> SMOOTH_QUARTZ_WALL =
+            registerResourceBlock("smooth_quartz_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_QUARTZ).noOcclusion(), true);
+
+    // Quartz Bricks
+    public static final DeferredBlock<StairBlock> QUARTZ_BRICK_STAIRS =
+            registerResourceBlock("quartz_brick_stairs", p -> new StairBlock(Blocks.QUARTZ_BRICKS.defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BRICKS).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> QUARTZ_BRICK_SLAB =
+            registerResourceBlock("quartz_brick_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BRICKS).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> QUARTZ_BRICK_WALL =
+            registerResourceBlock("quartz_brick_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BRICKS).noOcclusion(), true);
+
+    // Smooth Basalt
+    public static final DeferredBlock<StairBlock> SMOOTH_BASALT_STAIRS =
+            registerResourceBlock("smooth_basalt_stairs", p -> new StairBlock(Blocks.SMOOTH_BASALT.defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_BASALT).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> SMOOTH_BASALT_SLAB =
+            registerResourceBlock("smooth_basalt_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_BASALT).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> SMOOTH_BASALT_WALL =
+            registerResourceBlock("smooth_basalt_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_BASALT).noOcclusion(), true);
+
+    // End Stone
+    public static final DeferredBlock<StairBlock> END_STONE_STAIRS =
+            registerResourceBlock("end_stone_stairs", p -> new StairBlock(Blocks.END_STONE.defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> END_STONE_SLAB =
+            registerResourceBlock("end_stone_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> END_STONE_WALL =
+            registerResourceBlock("end_stone_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE).noOcclusion(), true);
+
+    // Dark Prismarine
+    public static final DeferredBlock<WallBlock> DARK_PRISMARINE_WALL =
+            registerResourceBlock("dark_prismarine_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_PRISMARINE).noOcclusion(), true);
+
+    // Packed Mud
+    public static final DeferredBlock<StairBlock> PACKED_MUD_STAIRS =
+            registerResourceBlock("packed_mud_stairs", p -> new StairBlock(Blocks.PACKED_MUD.defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_MUD).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> PACKED_MUD_SLAB =
+            registerResourceBlock("packed_mud_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_MUD).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> PACKED_MUD_WALL =
+            registerResourceBlock("packed_mud_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_MUD).noOcclusion(), true);
+
+    // Packed Ice
+    public static final DeferredBlock<StairBlock> PACKED_ICE_STAIRS =
+            registerResourceBlock("packed_ice_stairs", p -> new StairBlock(Blocks.PACKED_ICE.defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> PACKED_ICE_SLAB =
+            registerResourceBlock("packed_ice_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> PACKED_ICE_WALL =
+            registerResourceBlock("packed_ice_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE).noOcclusion(), true);
+
+    // Lapis lazuli
+
+    // Lapis Block
+    public static final DeferredBlock<StairBlock> LAPIS_STAIRS =
+            registerResourceBlock("lapis_stairs", p -> new StairBlock(Blocks.LAPIS_BLOCK.defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> LAPIS_SLAB =
+            registerResourceBlock("lapis_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> LAPIS_WALL =
+            registerResourceBlock("lapis_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK).noOcclusion(), true);
+
+    // Lapis Bricks
+    public static final DeferredBlock<Block> LAPIS_BRICKS =
+            registerResourceBlock("lapis_bricks", Block::new, copyResourceProperties(() -> Blocks.LAPIS_BLOCK), true);
+    public static final DeferredBlock<StairBlock> LAPIS_BRICK_STAIRS =
+            registerResourceBlock("lapis_brick_stairs", p -> new StairBlock(ModBlocks.LAPIS_BRICKS.get().defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> LAPIS_BRICK_SLAB =
+            registerResourceBlock("lapis_brick_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> LAPIS_BRICK_WALL =
+            registerResourceBlock("lapis_brick_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK).noOcclusion(), true);
+
+    // Lapis Tiles
+    public static final DeferredBlock<Block> LAPIS_TILES =
+            registerResourceBlock("lapis_tiles", Block::new, copyResourceProperties(() -> Blocks.LAPIS_BLOCK), true);
+    public static final DeferredBlock<StairBlock> LAPIS_TILE_STAIRS =
+            registerResourceBlock("lapis_tile_stairs", p -> new StairBlock(ModBlocks.LAPIS_TILES.get().defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> LAPIS_TILE_SLAB =
+            registerResourceBlock("lapis_tile_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> LAPIS_TILE_WALL =
+            registerResourceBlock("lapis_tile_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK).noOcclusion(), true);
+
+    // Netherrack
+    public static final DeferredBlock<StairBlock> NETHERRACK_STAIRS =
+            registerResourceBlock("netherrack_stairs", p -> new StairBlock(Blocks.NETHERRACK.defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> NETHERRACK_SLAB =
+            registerResourceBlock("netherrack_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> NETHERRACK_WALL =
+            registerResourceBlock("netherrack_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+
+    // Polished Netherrack
+    public static final DeferredBlock<Block> POLISHED_NETHERRACK =
+            registerResourceBlock("polished_netherrack", Block::new, copyResourceProperties(() -> Blocks.NETHERRACK), true);
+    public static final DeferredBlock<StairBlock> POLISHED_NETHERRACK_STAIRS =
+            registerResourceBlock("polished_netherrack_stairs", p -> new StairBlock(ModBlocks.POLISHED_NETHERRACK.get().defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> POLISHED_NETHERRACK_SLAB =
+            registerResourceBlock("polished_netherrack_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> POLISHED_NETHERRACK_WALL =
+            registerResourceBlock("polished_netherrack_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+
+    // Netherrack Bricks
+    public static final DeferredBlock<Block> NETHERRACK_BRICKS =
+            registerResourceBlock("netherrack_bricks", Block::new, copyResourceProperties(() -> Blocks.NETHERRACK), true);
+    public static final DeferredBlock<StairBlock> NETHERRACK_BRICK_STAIRS =
+            registerResourceBlock("netherrack_brick_stairs", p -> new StairBlock(ModBlocks.NETHERRACK_BRICKS.get().defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> NETHERRACK_BRICK_SLAB =
+            registerResourceBlock("netherrack_brick_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> NETHERRACK_BRICK_WALL =
+            registerResourceBlock("netherrack_brick_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+
+    // Netherrack Tiles
+    public static final DeferredBlock<Block> NETHERRACK_TILES =
+            registerResourceBlock("netherrack_tiles", Block::new, copyResourceProperties(() -> Blocks.NETHERRACK), true);
+    public static final DeferredBlock<StairBlock> NETHERRACK_TILE_STAIRS =
+            registerResourceBlock("netherrack_tile_stairs", p -> new StairBlock(ModBlocks.NETHERRACK_TILES.get().defaultBlockState(), p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+    public static final DeferredBlock<SlabBlock> NETHERRACK_TILE_SLAB =
+            registerResourceBlock("netherrack_tile_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+    public static final DeferredBlock<WallBlock> NETHERRACK_TILE_WALL =
+            registerResourceBlock("netherrack_tile_wall", WallBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERRACK).noOcclusion(), true);
+    public static final DeferredBlock<RotatedPillarBlock> NETHERRACK_PILLAR =
+            registerResourceBlock("netherrack_pillar", RotatedPillarBlock::new, copyResourceProperties(() -> Blocks.NETHERRACK), true);
+
+    public static final Map<Block, DeferredBlock<RotatedPillarBlock>> BUNDLED_LOGS = new LinkedHashMap<>();
+    static {
+        for (Block log : LOG_WALLS.keySet()) {
+            String wood = BuiltInRegistries.BLOCK.getKey(log).getPath().replaceFirst("_(log|stem|block)$", "");
+            BUNDLED_LOGS.put(log, registerResourceBlock("bundled_" + wood + "_posts",
+                    RotatedPillarBlock::new, copyResourceProperties(() -> log), true));
+        }
+    }
+
+    // Gold
+
+    // Cut Gold
+    public static final DeferredBlock<Block> CUT_GOLD =
+            registerResourceBlock("cut_gold", Block::new, copyResourceProperties(() -> Blocks.GOLD_BLOCK), true);
+    public static final DeferredBlock<SlabBlock> CUT_GOLD_SLAB =
+            registerResourceBlock("cut_gold_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK).noOcclusion(), true);
+    public static final DeferredBlock<Block> CHISELED_GOLD =
+            registerResourceBlock("chiseled_gold", Block::new, copyResourceProperties(() -> Blocks.GOLD_BLOCK), true);
+    public static final DeferredBlock<IronBarsBlock> GOLD_BARS =
+            registerResourceBlock("gold_bars", IronBarsBlock::new, copyResourceProperties(() -> Blocks.COPPER_BARS.waxed().unaffected()), true);
+    public static final DeferredBlock<ChainBlock> GOLD_CHAIN =
+            registerResourceBlock("gold_chain", ChainBlock::new, copyResourceProperties(() -> Blocks.COPPER_CHAIN.waxed().unaffected()), true);
+    public static final DeferredBlock<DoorBlock> GOLD_DOOR =
+            registerResourceBlock("gold_door", p -> new DoorBlock(BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.COPPER_DOOR.waxed().unaffected()), false);
+    static { ModItems.registerResourceItem("gold_door", p -> new DoubleHighBlockItem(GOLD_DOOR.get(), p.useBlockDescriptionPrefix())); }
+    public static final DeferredBlock<TrapDoorBlock> GOLD_TRAPDOOR =
+            registerResourceBlock("gold_trapdoor", p -> new TrapDoorBlock(BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.COPPER_TRAPDOOR.waxed().unaffected()), true);
+    public static final DeferredBlock<LanternBlock> GOLD_LANTERN =
+            registerResourceBlock("gold_lantern", LanternBlock::new, copyResourceProperties(() -> Blocks.LANTERN), true);
+
+    // Rose Gold
+
+    // Cut Rose Gold
+    public static final DeferredBlock<Block> CUT_ROSEGOLD =
+            registerResourceBlock("cut_rosegold", Block::new, copyResourceProperties(() -> ModBlocks.ROSEGOLD_BLOCK.get()), true);
+    public static final DeferredBlock<SlabBlock> CUT_ROSEGOLD_SLAB =
+            registerResourceBlock("cut_rosegold_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(ModBlocks.ROSEGOLD_BLOCK.get()).noOcclusion(), true);
+    public static final DeferredBlock<Block> CHISELED_ROSEGOLD =
+            registerResourceBlock("chiseled_rosegold", Block::new, copyResourceProperties(() -> ModBlocks.ROSEGOLD_BLOCK.get()), true);
+    public static final DeferredBlock<IronBarsBlock> ROSEGOLD_BARS =
+            registerResourceBlock("rosegold_bars", IronBarsBlock::new, copyResourceProperties(() -> Blocks.COPPER_BARS.waxed().unaffected()), true);
+    public static final DeferredBlock<ChainBlock> ROSEGOLD_CHAIN =
+            registerResourceBlock("rosegold_chain", ChainBlock::new, copyResourceProperties(() -> Blocks.COPPER_CHAIN.waxed().unaffected()), true);
+    public static final DeferredBlock<DoorBlock> ROSEGOLD_DOOR =
+            registerResourceBlock("rosegold_door", p -> new DoorBlock(BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.COPPER_DOOR.waxed().unaffected()), false);
+    static { ModItems.registerResourceItem("rosegold_door", p -> new DoubleHighBlockItem(ROSEGOLD_DOOR.get(), p.useBlockDescriptionPrefix())); }
+    public static final DeferredBlock<TrapDoorBlock> ROSEGOLD_TRAPDOOR =
+            registerResourceBlock("rosegold_trapdoor", p -> new TrapDoorBlock(BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.COPPER_TRAPDOOR.waxed().unaffected()), true);
+    public static final DeferredBlock<LanternBlock> ROSEGOLD_LANTERN =
+            registerResourceBlock("rosegold_lantern", LanternBlock::new, copyResourceProperties(() -> Blocks.LANTERN), true);
+
+    // Weathering families: clean to oxidized, followed by the four waxed stages.
+    public static final DeferredBlock<Block> EXPOSED_IRON_BLOCK =
+            registerResourceBlock("exposed_iron_block", Block::new, copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<Block> WEATHERED_IRON_BLOCK =
+            registerResourceBlock("weathered_iron_block", Block::new, copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<Block> OXIDIZED_IRON_BLOCK =
+            registerResourceBlock("oxidized_iron_block", Block::new, copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<Block> WAXED_IRON_BLOCK =
+            registerResourceBlock("waxed_iron_block", Block::new, copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<Block> WAXED_EXPOSED_IRON_BLOCK =
+            registerResourceBlock("waxed_exposed_iron_block", Block::new, copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<Block> WAXED_WEATHERED_IRON_BLOCK =
+            registerResourceBlock("waxed_weathered_iron_block", Block::new, copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<Block> WAXED_OXIDIZED_IRON_BLOCK =
+            registerResourceBlock("waxed_oxidized_iron_block", Block::new, copyResourceProperties(() -> Blocks.IRON_BLOCK), true);
+    public static final DeferredBlock<IronBarsBlock> EXPOSED_IRON_BARS =
+            registerResourceBlock("exposed_iron_bars", IronBarsBlock::new, copyResourceProperties(() -> Blocks.IRON_BARS), true);
+    public static final DeferredBlock<IronBarsBlock> WEATHERED_IRON_BARS =
+            registerResourceBlock("weathered_iron_bars", IronBarsBlock::new, copyResourceProperties(() -> Blocks.IRON_BARS), true);
+    public static final DeferredBlock<IronBarsBlock> OXIDIZED_IRON_BARS =
+            registerResourceBlock("oxidized_iron_bars", IronBarsBlock::new, copyResourceProperties(() -> Blocks.IRON_BARS), true);
+    public static final DeferredBlock<IronBarsBlock> WAXED_IRON_BARS =
+            registerResourceBlock("waxed_iron_bars", IronBarsBlock::new, copyResourceProperties(() -> Blocks.IRON_BARS), true);
+    public static final DeferredBlock<IronBarsBlock> WAXED_EXPOSED_IRON_BARS =
+            registerResourceBlock("waxed_exposed_iron_bars", IronBarsBlock::new, copyResourceProperties(() -> Blocks.IRON_BARS), true);
+    public static final DeferredBlock<IronBarsBlock> WAXED_WEATHERED_IRON_BARS =
+            registerResourceBlock("waxed_weathered_iron_bars", IronBarsBlock::new, copyResourceProperties(() -> Blocks.IRON_BARS), true);
+    public static final DeferredBlock<IronBarsBlock> WAXED_OXIDIZED_IRON_BARS =
+            registerResourceBlock("waxed_oxidized_iron_bars", IronBarsBlock::new, copyResourceProperties(() -> Blocks.IRON_BARS), true);
+    public static final DeferredBlock<ChainBlock> EXPOSED_IRON_CHAIN =
+            registerResourceBlock("exposed_iron_chain", ChainBlock::new, copyResourceProperties(() -> Blocks.IRON_CHAIN), true);
+    public static final DeferredBlock<ChainBlock> WEATHERED_IRON_CHAIN =
+            registerResourceBlock("weathered_iron_chain", ChainBlock::new, copyResourceProperties(() -> Blocks.IRON_CHAIN), true);
+    public static final DeferredBlock<ChainBlock> OXIDIZED_IRON_CHAIN =
+            registerResourceBlock("oxidized_iron_chain", ChainBlock::new, copyResourceProperties(() -> Blocks.IRON_CHAIN), true);
+    public static final DeferredBlock<ChainBlock> WAXED_IRON_CHAIN =
+            registerResourceBlock("waxed_iron_chain", ChainBlock::new, copyResourceProperties(() -> Blocks.IRON_CHAIN), true);
+    public static final DeferredBlock<ChainBlock> WAXED_EXPOSED_IRON_CHAIN =
+            registerResourceBlock("waxed_exposed_iron_chain", ChainBlock::new, copyResourceProperties(() -> Blocks.IRON_CHAIN), true);
+    public static final DeferredBlock<ChainBlock> WAXED_WEATHERED_IRON_CHAIN =
+            registerResourceBlock("waxed_weathered_iron_chain", ChainBlock::new, copyResourceProperties(() -> Blocks.IRON_CHAIN), true);
+    public static final DeferredBlock<ChainBlock> WAXED_OXIDIZED_IRON_CHAIN =
+            registerResourceBlock("waxed_oxidized_iron_chain", ChainBlock::new, copyResourceProperties(() -> Blocks.IRON_CHAIN), true);
+    public static final DeferredBlock<DoorBlock> EXPOSED_IRON_DOOR =
+            registerResourceBlock("exposed_iron_door", p -> new DoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_DOOR), false);
+    static { ModItems.registerResourceItem("exposed_iron_door", p -> new DoubleHighBlockItem(EXPOSED_IRON_DOOR.get(), p.useBlockDescriptionPrefix())); }
+    public static final DeferredBlock<DoorBlock> WEATHERED_IRON_DOOR =
+            registerResourceBlock("weathered_iron_door", p -> new DoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_DOOR), false);
+    static { ModItems.registerResourceItem("weathered_iron_door", p -> new DoubleHighBlockItem(WEATHERED_IRON_DOOR.get(), p.useBlockDescriptionPrefix())); }
+    public static final DeferredBlock<DoorBlock> OXIDIZED_IRON_DOOR =
+            registerResourceBlock("oxidized_iron_door", p -> new DoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_DOOR), false);
+    static { ModItems.registerResourceItem("oxidized_iron_door", p -> new DoubleHighBlockItem(OXIDIZED_IRON_DOOR.get(), p.useBlockDescriptionPrefix())); }
+    public static final DeferredBlock<DoorBlock> WAXED_IRON_DOOR =
+            registerResourceBlock("waxed_iron_door", p -> new DoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_DOOR), false);
+    static { ModItems.registerResourceItem("waxed_iron_door", p -> new DoubleHighBlockItem(WAXED_IRON_DOOR.get(), p.useBlockDescriptionPrefix())); }
+    public static final DeferredBlock<DoorBlock> WAXED_EXPOSED_IRON_DOOR =
+            registerResourceBlock("waxed_exposed_iron_door", p -> new DoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_DOOR), false);
+    static { ModItems.registerResourceItem("waxed_exposed_iron_door", p -> new DoubleHighBlockItem(WAXED_EXPOSED_IRON_DOOR.get(), p.useBlockDescriptionPrefix())); }
+    public static final DeferredBlock<DoorBlock> WAXED_WEATHERED_IRON_DOOR =
+            registerResourceBlock("waxed_weathered_iron_door", p -> new DoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_DOOR), false);
+    static { ModItems.registerResourceItem("waxed_weathered_iron_door", p -> new DoubleHighBlockItem(WAXED_WEATHERED_IRON_DOOR.get(), p.useBlockDescriptionPrefix())); }
+    public static final DeferredBlock<DoorBlock> WAXED_OXIDIZED_IRON_DOOR =
+            registerResourceBlock("waxed_oxidized_iron_door", p -> new DoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_DOOR), false);
+    static { ModItems.registerResourceItem("waxed_oxidized_iron_door", p -> new DoubleHighBlockItem(WAXED_OXIDIZED_IRON_DOOR.get(), p.useBlockDescriptionPrefix())); }
+    public static final DeferredBlock<TrapDoorBlock> EXPOSED_IRON_TRAPDOOR =
+            registerResourceBlock("exposed_iron_trapdoor", p -> new TrapDoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_TRAPDOOR), true);
+    public static final DeferredBlock<TrapDoorBlock> WEATHERED_IRON_TRAPDOOR =
+            registerResourceBlock("weathered_iron_trapdoor", p -> new TrapDoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_TRAPDOOR), true);
+    public static final DeferredBlock<TrapDoorBlock> OXIDIZED_IRON_TRAPDOOR =
+            registerResourceBlock("oxidized_iron_trapdoor", p -> new TrapDoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_TRAPDOOR), true);
+    public static final DeferredBlock<TrapDoorBlock> WAXED_IRON_TRAPDOOR =
+            registerResourceBlock("waxed_iron_trapdoor", p -> new TrapDoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_TRAPDOOR), true);
+    public static final DeferredBlock<TrapDoorBlock> WAXED_EXPOSED_IRON_TRAPDOOR =
+            registerResourceBlock("waxed_exposed_iron_trapdoor", p -> new TrapDoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_TRAPDOOR), true);
+    public static final DeferredBlock<TrapDoorBlock> WAXED_WEATHERED_IRON_TRAPDOOR =
+            registerResourceBlock("waxed_weathered_iron_trapdoor", p -> new TrapDoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_TRAPDOOR), true);
+    public static final DeferredBlock<TrapDoorBlock> WAXED_OXIDIZED_IRON_TRAPDOOR =
+            registerResourceBlock("waxed_oxidized_iron_trapdoor", p -> new TrapDoorBlock(BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.IRON_TRAPDOOR), true);
+    public static final DeferredBlock<WaterloggedTransparentBlock> IRON_GRATE =
+            registerResourceBlock("iron_grate", WaterloggedTransparentBlock::new, copyResourceProperties(() -> Blocks.COPPER_GRATE.waxed().unaffected()), true);
+    public static final DeferredBlock<WaterloggedTransparentBlock> EXPOSED_IRON_GRATE =
+            registerResourceBlock("exposed_iron_grate", WaterloggedTransparentBlock::new, copyResourceProperties(() -> Blocks.COPPER_GRATE.waxed().unaffected()), true);
+    public static final DeferredBlock<WaterloggedTransparentBlock> WEATHERED_IRON_GRATE =
+            registerResourceBlock("weathered_iron_grate", WaterloggedTransparentBlock::new, copyResourceProperties(() -> Blocks.COPPER_GRATE.waxed().unaffected()), true);
+    public static final DeferredBlock<WaterloggedTransparentBlock> OXIDIZED_IRON_GRATE =
+            registerResourceBlock("oxidized_iron_grate", WaterloggedTransparentBlock::new, copyResourceProperties(() -> Blocks.COPPER_GRATE.waxed().unaffected()), true);
+    public static final DeferredBlock<WaterloggedTransparentBlock> WAXED_IRON_GRATE =
+            registerResourceBlock("waxed_iron_grate", WaterloggedTransparentBlock::new, copyResourceProperties(() -> Blocks.COPPER_GRATE.waxed().unaffected()), true);
+    public static final DeferredBlock<WaterloggedTransparentBlock> WAXED_EXPOSED_IRON_GRATE =
+            registerResourceBlock("waxed_exposed_iron_grate", WaterloggedTransparentBlock::new, copyResourceProperties(() -> Blocks.COPPER_GRATE.waxed().unaffected()), true);
+    public static final DeferredBlock<WaterloggedTransparentBlock> WAXED_WEATHERED_IRON_GRATE =
+            registerResourceBlock("waxed_weathered_iron_grate", WaterloggedTransparentBlock::new, copyResourceProperties(() -> Blocks.COPPER_GRATE.waxed().unaffected()), true);
+    public static final DeferredBlock<WaterloggedTransparentBlock> WAXED_OXIDIZED_IRON_GRATE =
+            registerResourceBlock("waxed_oxidized_iron_grate", WaterloggedTransparentBlock::new, copyResourceProperties(() -> Blocks.COPPER_GRATE.waxed().unaffected()), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> EXPOSED_IRON_PRESSURE_PLATE =
+            registerResourceBlock("exposed_iron_pressure_plate", p -> new WeightedPressurePlateBlock(150, BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> WEATHERED_IRON_PRESSURE_PLATE =
+            registerResourceBlock("weathered_iron_pressure_plate", p -> new WeightedPressurePlateBlock(150, BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> OXIDIZED_IRON_PRESSURE_PLATE =
+            registerResourceBlock("oxidized_iron_pressure_plate", p -> new WeightedPressurePlateBlock(150, BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> WAXED_IRON_PRESSURE_PLATE =
+            registerResourceBlock("waxed_iron_pressure_plate", p -> new WeightedPressurePlateBlock(150, BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> WAXED_EXPOSED_IRON_PRESSURE_PLATE =
+            registerResourceBlock("waxed_exposed_iron_pressure_plate", p -> new WeightedPressurePlateBlock(150, BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> WAXED_WEATHERED_IRON_PRESSURE_PLATE =
+            registerResourceBlock("waxed_weathered_iron_pressure_plate", p -> new WeightedPressurePlateBlock(150, BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> WAXED_OXIDIZED_IRON_PRESSURE_PLATE =
+            registerResourceBlock("waxed_oxidized_iron_pressure_plate", p -> new WeightedPressurePlateBlock(150, BlockSetType.IRON, p), copyResourceProperties(() -> Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> COPPER_PRESSURE_PLATE =
+            registerResourceBlock("copper_pressure_plate", p -> new WeightedPressurePlateBlock(75, BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> EXPOSED_COPPER_PRESSURE_PLATE =
+            registerResourceBlock("exposed_copper_pressure_plate", p -> new WeightedPressurePlateBlock(75, BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> WEATHERED_COPPER_PRESSURE_PLATE =
+            registerResourceBlock("weathered_copper_pressure_plate", p -> new WeightedPressurePlateBlock(75, BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> OXIDIZED_COPPER_PRESSURE_PLATE =
+            registerResourceBlock("oxidized_copper_pressure_plate", p -> new WeightedPressurePlateBlock(75, BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> WAXED_COPPER_PRESSURE_PLATE =
+            registerResourceBlock("waxed_copper_pressure_plate", p -> new WeightedPressurePlateBlock(75, BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> WAXED_EXPOSED_COPPER_PRESSURE_PLATE =
+            registerResourceBlock("waxed_exposed_copper_pressure_plate", p -> new WeightedPressurePlateBlock(75, BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> WAXED_WEATHERED_COPPER_PRESSURE_PLATE =
+            registerResourceBlock("waxed_weathered_copper_pressure_plate", p -> new WeightedPressurePlateBlock(75, BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE), true);
+    public static final DeferredBlock<WeightedPressurePlateBlock> WAXED_OXIDIZED_COPPER_PRESSURE_PLATE =
+            registerResourceBlock("waxed_oxidized_copper_pressure_plate", p -> new WeightedPressurePlateBlock(75, BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE), true);
+
+    public static final Map<String, List<Supplier<? extends Block>>> METAL_SERIES = new LinkedHashMap<>();
+    static {
+        METAL_SERIES.put("iron_block", List.of(
+                () -> Blocks.IRON_BLOCK, EXPOSED_IRON_BLOCK, WEATHERED_IRON_BLOCK, OXIDIZED_IRON_BLOCK,
+                WAXED_IRON_BLOCK, WAXED_EXPOSED_IRON_BLOCK, WAXED_WEATHERED_IRON_BLOCK, WAXED_OXIDIZED_IRON_BLOCK));
+        METAL_SERIES.put("iron_bars", List.of(
+                () -> Blocks.IRON_BARS, EXPOSED_IRON_BARS, WEATHERED_IRON_BARS, OXIDIZED_IRON_BARS,
+                WAXED_IRON_BARS, WAXED_EXPOSED_IRON_BARS, WAXED_WEATHERED_IRON_BARS, WAXED_OXIDIZED_IRON_BARS));
+        METAL_SERIES.put("iron_chain", List.of(
+                () -> Blocks.IRON_CHAIN, EXPOSED_IRON_CHAIN, WEATHERED_IRON_CHAIN, OXIDIZED_IRON_CHAIN,
+                WAXED_IRON_CHAIN, WAXED_EXPOSED_IRON_CHAIN, WAXED_WEATHERED_IRON_CHAIN, WAXED_OXIDIZED_IRON_CHAIN));
+        METAL_SERIES.put("iron_door", List.of(
+                () -> Blocks.IRON_DOOR, EXPOSED_IRON_DOOR, WEATHERED_IRON_DOOR, OXIDIZED_IRON_DOOR,
+                WAXED_IRON_DOOR, WAXED_EXPOSED_IRON_DOOR, WAXED_WEATHERED_IRON_DOOR, WAXED_OXIDIZED_IRON_DOOR));
+        METAL_SERIES.put("iron_trapdoor", List.of(
+                () -> Blocks.IRON_TRAPDOOR, EXPOSED_IRON_TRAPDOOR, WEATHERED_IRON_TRAPDOOR, OXIDIZED_IRON_TRAPDOOR,
+                WAXED_IRON_TRAPDOOR, WAXED_EXPOSED_IRON_TRAPDOOR, WAXED_WEATHERED_IRON_TRAPDOOR, WAXED_OXIDIZED_IRON_TRAPDOOR));
+        METAL_SERIES.put("iron_grate", List.of(
+                IRON_GRATE, EXPOSED_IRON_GRATE, WEATHERED_IRON_GRATE, OXIDIZED_IRON_GRATE,
+                WAXED_IRON_GRATE, WAXED_EXPOSED_IRON_GRATE, WAXED_WEATHERED_IRON_GRATE, WAXED_OXIDIZED_IRON_GRATE));
+        METAL_SERIES.put("iron_pressure_plate", List.of(
+                () -> Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE, EXPOSED_IRON_PRESSURE_PLATE, WEATHERED_IRON_PRESSURE_PLATE, OXIDIZED_IRON_PRESSURE_PLATE,
+                WAXED_IRON_PRESSURE_PLATE, WAXED_EXPOSED_IRON_PRESSURE_PLATE, WAXED_WEATHERED_IRON_PRESSURE_PLATE, WAXED_OXIDIZED_IRON_PRESSURE_PLATE));
+        METAL_SERIES.put("copper_pressure_plate", List.of(
+                COPPER_PRESSURE_PLATE, EXPOSED_COPPER_PRESSURE_PLATE, WEATHERED_COPPER_PRESSURE_PLATE, OXIDIZED_COPPER_PRESSURE_PLATE,
+                WAXED_COPPER_PRESSURE_PLATE, WAXED_EXPOSED_COPPER_PRESSURE_PLATE, WAXED_WEATHERED_COPPER_PRESSURE_PLATE, WAXED_OXIDIZED_COPPER_PRESSURE_PLATE));
+    }
+
     private static DeferredBlock<WallBlock> registerLogWall(Block log) {
 
         String name = BuiltInRegistries.BLOCK

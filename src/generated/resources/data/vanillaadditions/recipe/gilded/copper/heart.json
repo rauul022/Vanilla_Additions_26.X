@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:heart_pottery_sherd",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/copper/heart",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/copper/heart"
+    },
+    "id": "minecraft:heart_pottery_sherd"
+  }
+}

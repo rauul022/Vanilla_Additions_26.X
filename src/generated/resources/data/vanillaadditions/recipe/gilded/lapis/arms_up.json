@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:arms_up_pottery_sherd",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/lapis/arms_up",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/lapis/arms_up"
+    },
+    "id": "minecraft:arms_up_pottery_sherd"
+  }
+}

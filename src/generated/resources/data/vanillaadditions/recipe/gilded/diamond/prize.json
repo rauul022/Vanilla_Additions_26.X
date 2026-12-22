@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:prize_pottery_sherd",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/diamond/prize",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/diamond/prize"
+    },
+    "id": "minecraft:prize_pottery_sherd"
+  }
+}

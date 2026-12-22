@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:explorer_pottery_sherd",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/lapis/explorer",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/lapis/explorer"
+    },
+    "id": "minecraft:explorer_pottery_sherd"
+  }
+}

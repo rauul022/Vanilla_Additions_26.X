@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_lily_of_the_valley",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/lime_flower_pot",
+    "particle": "vanillaadditions:block/lime_flower_pot"
+  }
+}

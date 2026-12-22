@@ -5,8 +5,6 @@ import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.block.ModTerrain;
 import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import com.ragon.vanillaadditions.item.ModItems;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.DyeColor;
@@ -22,7 +20,6 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.crafting.Recipe;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends RecipeProvider {
     public ModRecipeProvider(
@@ -32,8 +29,240 @@ public class ModRecipeProvider extends RecipeProvider {
         super(recipeOutput, advancementOutput);
     }
 
+
+    private void metalRecipe(ItemLike result, int count, ItemLike a, ItemLike b, String... pattern) {
+        var builder = shaped(RecipeCategory.MISC, result, count).define('A', a);
+        if (b != null) builder.define('B', b);
+        for (String row : pattern) builder.pattern(row);
+        builder.unlockedBy(getHasName(a), has(a)).save(output);
+    }
+
+    private void waxMetal(ItemLike base, ItemLike waxed) {
+        shapeless(RecipeCategory.MISC, waxed).requires(base).requires(Items.HONEYCOMB)
+                .unlockedBy(getHasName(base), has(base)).save(output);
+    }
+
+    private void buildingRecipes() {
+        createStairsRecipe(ModBlocks.POLISHED_END_STONE.get(), ModBlocks.POLISHED_END_STONE_STAIRS.get());
+        createStonecuttingRecipe(ModBlocks.POLISHED_END_STONE.get(), ModBlocks.POLISHED_END_STONE_STAIRS.get(), 1);
+        createStonecuttingRecipe(Blocks.END_STONE, ModBlocks.POLISHED_END_STONE_STAIRS.get(), 1);
+        createSlabsRecipe(ModBlocks.POLISHED_END_STONE.get(), ModBlocks.POLISHED_END_STONE_SLAB.get());
+        createStonecuttingRecipe(ModBlocks.POLISHED_END_STONE.get(), ModBlocks.POLISHED_END_STONE_SLAB.get(), 2);
+        createStonecuttingRecipe(Blocks.END_STONE, ModBlocks.POLISHED_END_STONE_SLAB.get(), 2);
+        createTerracottaWallRecipes(ModBlocks.POLISHED_END_STONE.get(), ModBlocks.POLISHED_END_STONE_WALL.get());
+        createStonecuttingRecipe(ModBlocks.POLISHED_END_STONE.get(), ModBlocks.POLISHED_END_STONE_WALL.get(), 1);
+        createStonecuttingRecipe(Blocks.END_STONE, ModBlocks.POLISHED_END_STONE_WALL.get(), 1);
+        createStonecuttingRecipe(Blocks.END_STONE, ModBlocks.POLISHED_END_STONE.get(), 1);
+        createStairsRecipe(ModBlocks.POLISHED_RESIN.get(), ModBlocks.POLISHED_RESIN_STAIRS.get());
+        createStonecuttingRecipe(ModBlocks.POLISHED_RESIN.get(), ModBlocks.POLISHED_RESIN_STAIRS.get(), 1);
+        createStonecuttingRecipe(Blocks.RESIN_BLOCK, ModBlocks.POLISHED_RESIN_STAIRS.get(), 1);
+        createSlabsRecipe(ModBlocks.POLISHED_RESIN.get(), ModBlocks.POLISHED_RESIN_SLAB.get());
+        createStonecuttingRecipe(ModBlocks.POLISHED_RESIN.get(), ModBlocks.POLISHED_RESIN_SLAB.get(), 2);
+        createStonecuttingRecipe(Blocks.RESIN_BLOCK, ModBlocks.POLISHED_RESIN_SLAB.get(), 2);
+        createTerracottaWallRecipes(ModBlocks.POLISHED_RESIN.get(), ModBlocks.POLISHED_RESIN_WALL.get());
+        createStonecuttingRecipe(ModBlocks.POLISHED_RESIN.get(), ModBlocks.POLISHED_RESIN_WALL.get(), 1);
+        createStonecuttingRecipe(Blocks.RESIN_BLOCK, ModBlocks.POLISHED_RESIN_WALL.get(), 1);
+        createStonecuttingRecipe(Blocks.RESIN_BLOCK, ModBlocks.POLISHED_RESIN.get(), 1);
+        createBricksRecipe(Blocks.RESIN_BLOCK, ModBlocks.POLISHED_RESIN.get());
+        createTerracottaWallRecipes(Blocks.PURPUR_BLOCK, ModBlocks.PURPUR_WALL.get());
+        createStonecuttingRecipe(Blocks.PURPUR_BLOCK, ModBlocks.PURPUR_WALL.get(), 1);
+
+        /* PRISMARINE BRICKS */
+        createTerracottaWallRecipes(Blocks.PRISMARINE_BRICKS,ModBlocks.PRISMARINE_BRICK_WALL.get());
+        createStonecuttingRecipe(Blocks.PRISMARINE_BRICKS,ModBlocks.PRISMARINE_BRICK_WALL.get(), 1);
+
+        createStairsRecipe(Blocks.CUT_SANDSTONE, ModBlocks.CUT_SANDSTONE_STAIRS.get());
+        createStonecuttingRecipe(Blocks.CUT_SANDSTONE, ModBlocks.CUT_SANDSTONE_STAIRS.get(), 1);
+        createTerracottaWallRecipes(Blocks.CUT_SANDSTONE, ModBlocks.CUT_SANDSTONE_WALL.get());
+        createStonecuttingRecipe(Blocks.CUT_SANDSTONE, ModBlocks.CUT_SANDSTONE_WALL.get(), 1);
+        createTerracottaWallRecipes(Blocks.SMOOTH_SANDSTONE, ModBlocks.SMOOTH_SANDSTONE_WALL.get());
+        createStonecuttingRecipe(Blocks.SMOOTH_SANDSTONE, ModBlocks.SMOOTH_SANDSTONE_WALL.get(), 1);
+        /* CUT RED SANDSTONE */
+        createStairsRecipe(Blocks.CUT_RED_SANDSTONE,ModBlocks.CUT_RED_SANDSTONE_STAIRS.get());
+        createStonecuttingRecipe(Blocks.CUT_RED_SANDSTONE,ModBlocks.CUT_RED_SANDSTONE_STAIRS.get(), 1);
+        createTerracottaWallRecipes(Blocks.CUT_RED_SANDSTONE,ModBlocks.CUT_RED_SANDSTONE_WALL.get());
+        createStonecuttingRecipe(Blocks.CUT_RED_SANDSTONE,ModBlocks.CUT_RED_SANDSTONE_WALL.get(), 1);
+        /* SMOOTH RED SANDSTONE */
+        createTerracottaWallRecipes(Blocks.SMOOTH_RED_SANDSTONE,ModBlocks.SMOOTH_RED_SANDSTONE_WALL.get());
+        createStonecuttingRecipe(Blocks.SMOOTH_RED_SANDSTONE,ModBlocks.SMOOTH_RED_SANDSTONE_WALL.get(), 1);
+
+        createTerracottaWallRecipes(Blocks.SMOOTH_QUARTZ, ModBlocks.SMOOTH_QUARTZ_WALL.get());
+        createStonecuttingRecipe(Blocks.SMOOTH_QUARTZ, ModBlocks.SMOOTH_QUARTZ_WALL.get(), 1);
+        createStairsRecipe(Blocks.QUARTZ_BRICKS, ModBlocks.QUARTZ_BRICK_STAIRS.get());
+        createStonecuttingRecipe(Blocks.QUARTZ_BRICKS, ModBlocks.QUARTZ_BRICK_STAIRS.get(), 1);
+        createSlabsRecipe(Blocks.QUARTZ_BRICKS, ModBlocks.QUARTZ_BRICK_SLAB.get());
+        createStonecuttingRecipe(Blocks.QUARTZ_BRICKS, ModBlocks.QUARTZ_BRICK_SLAB.get(), 2);
+        createTerracottaWallRecipes(Blocks.QUARTZ_BRICKS, ModBlocks.QUARTZ_BRICK_WALL.get());
+        createStonecuttingRecipe(Blocks.QUARTZ_BRICKS, ModBlocks.QUARTZ_BRICK_WALL.get(), 1);
+        createStairsRecipe(Blocks.SMOOTH_BASALT, ModBlocks.SMOOTH_BASALT_STAIRS.get());
+        createStonecuttingRecipe(Blocks.SMOOTH_BASALT, ModBlocks.SMOOTH_BASALT_STAIRS.get(), 1);
+        createSlabsRecipe(Blocks.SMOOTH_BASALT, ModBlocks.SMOOTH_BASALT_SLAB.get());
+        createStonecuttingRecipe(Blocks.SMOOTH_BASALT, ModBlocks.SMOOTH_BASALT_SLAB.get(), 2);
+        createTerracottaWallRecipes(Blocks.SMOOTH_BASALT, ModBlocks.SMOOTH_BASALT_WALL.get());
+        createStonecuttingRecipe(Blocks.SMOOTH_BASALT, ModBlocks.SMOOTH_BASALT_WALL.get(), 1);
+        createStairsRecipe(Blocks.END_STONE, ModBlocks.END_STONE_STAIRS.get());
+        createStonecuttingRecipe(Blocks.END_STONE, ModBlocks.END_STONE_STAIRS.get(), 1);
+        createSlabsRecipe(Blocks.END_STONE, ModBlocks.END_STONE_SLAB.get());
+        createStonecuttingRecipe(Blocks.END_STONE, ModBlocks.END_STONE_SLAB.get(), 2);
+        createTerracottaWallRecipes(Blocks.END_STONE, ModBlocks.END_STONE_WALL.get());
+        createStonecuttingRecipe(Blocks.END_STONE, ModBlocks.END_STONE_WALL.get(), 1);
+        createTerracottaWallRecipes(Blocks.DARK_PRISMARINE, ModBlocks.DARK_PRISMARINE_WALL.get());
+        createStonecuttingRecipe(Blocks.DARK_PRISMARINE, ModBlocks.DARK_PRISMARINE_WALL.get(), 1);
+        createStairsRecipe(Blocks.PACKED_MUD, ModBlocks.PACKED_MUD_STAIRS.get());
+        createStonecuttingRecipe(Blocks.PACKED_MUD, ModBlocks.PACKED_MUD_STAIRS.get(), 1);
+        createSlabsRecipe(Blocks.PACKED_MUD, ModBlocks.PACKED_MUD_SLAB.get());
+        createStonecuttingRecipe(Blocks.PACKED_MUD, ModBlocks.PACKED_MUD_SLAB.get(), 2);
+        createTerracottaWallRecipes(Blocks.PACKED_MUD, ModBlocks.PACKED_MUD_WALL.get());
+        createStonecuttingRecipe(Blocks.PACKED_MUD, ModBlocks.PACKED_MUD_WALL.get(), 1);
+        createStairsRecipe(Blocks.PACKED_ICE, ModBlocks.PACKED_ICE_STAIRS.get());
+        createStonecuttingRecipe(Blocks.PACKED_ICE, ModBlocks.PACKED_ICE_STAIRS.get(), 1);
+        createSlabsRecipe(Blocks.PACKED_ICE, ModBlocks.PACKED_ICE_SLAB.get());
+        createStonecuttingRecipe(Blocks.PACKED_ICE, ModBlocks.PACKED_ICE_SLAB.get(), 2);
+        createTerracottaWallRecipes(Blocks.PACKED_ICE, ModBlocks.PACKED_ICE_WALL.get());
+        createStonecuttingRecipe(Blocks.PACKED_ICE, ModBlocks.PACKED_ICE_WALL.get(), 1);
+        createStairsRecipe(Blocks.LAPIS_BLOCK, ModBlocks.LAPIS_STAIRS.get());
+        createStonecuttingRecipe(Blocks.LAPIS_BLOCK, ModBlocks.LAPIS_STAIRS.get(), 1);
+        createSlabsRecipe(Blocks.LAPIS_BLOCK, ModBlocks.LAPIS_SLAB.get());
+        createStonecuttingRecipe(Blocks.LAPIS_BLOCK, ModBlocks.LAPIS_SLAB.get(), 2);
+        createTerracottaWallRecipes(Blocks.LAPIS_BLOCK, ModBlocks.LAPIS_WALL.get());
+        createStonecuttingRecipe(Blocks.LAPIS_BLOCK, ModBlocks.LAPIS_WALL.get(), 1);
+        createStairsRecipe(ModBlocks.LAPIS_BRICKS.get(), ModBlocks.LAPIS_BRICK_STAIRS.get());
+        createStonecuttingRecipe(ModBlocks.LAPIS_BRICKS.get(), ModBlocks.LAPIS_BRICK_STAIRS.get(), 1);
+        createSlabsRecipe(ModBlocks.LAPIS_BRICKS.get(), ModBlocks.LAPIS_BRICK_SLAB.get());
+        createStonecuttingRecipe(ModBlocks.LAPIS_BRICKS.get(), ModBlocks.LAPIS_BRICK_SLAB.get(), 2);
+        createTerracottaWallRecipes(ModBlocks.LAPIS_BRICKS.get(), ModBlocks.LAPIS_BRICK_WALL.get());
+        createStonecuttingRecipe(ModBlocks.LAPIS_BRICKS.get(), ModBlocks.LAPIS_BRICK_WALL.get(), 1);
+        createStairsRecipe(ModBlocks.LAPIS_TILES.get(), ModBlocks.LAPIS_TILE_STAIRS.get());
+        createStonecuttingRecipe(ModBlocks.LAPIS_TILES.get(), ModBlocks.LAPIS_TILE_STAIRS.get(), 1);
+        createSlabsRecipe(ModBlocks.LAPIS_TILES.get(), ModBlocks.LAPIS_TILE_SLAB.get());
+        createStonecuttingRecipe(ModBlocks.LAPIS_TILES.get(), ModBlocks.LAPIS_TILE_SLAB.get(), 2);
+        createTerracottaWallRecipes(ModBlocks.LAPIS_TILES.get(), ModBlocks.LAPIS_TILE_WALL.get());
+        createStonecuttingRecipe(ModBlocks.LAPIS_TILES.get(), ModBlocks.LAPIS_TILE_WALL.get(), 1);
+        createBricksRecipe(Items.LAPIS_LAZULI, ModBlocks.LAPIS_BRICKS.get());
+        updateTwoVertical(Items.LAPIS_LAZULI, ModBlocks.LAPIS_TILES.get());
+        createStairsRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_STAIRS.get());
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_STAIRS.get(), 1);
+        createSlabsRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_SLAB.get());
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_SLAB.get(), 2);
+        createTerracottaWallRecipes(Blocks.NETHERRACK, ModBlocks.NETHERRACK_WALL.get());
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_WALL.get(), 1);
+        createStairsRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.POLISHED_NETHERRACK_STAIRS.get());
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.POLISHED_NETHERRACK_STAIRS.get(), 1);
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.POLISHED_NETHERRACK_STAIRS.get(), 1);
+        createSlabsRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.POLISHED_NETHERRACK_SLAB.get());
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.POLISHED_NETHERRACK_SLAB.get(), 2);
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.POLISHED_NETHERRACK_SLAB.get(), 2);
+        createTerracottaWallRecipes(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.POLISHED_NETHERRACK_WALL.get());
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.POLISHED_NETHERRACK_WALL.get(), 1);
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.POLISHED_NETHERRACK_WALL.get(), 1);
+        createBricksRecipe(Blocks.NETHERRACK, ModBlocks.POLISHED_NETHERRACK.get());
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.POLISHED_NETHERRACK.get(), 1);
+        createStairsRecipe(ModBlocks.NETHERRACK_BRICKS.get(), ModBlocks.NETHERRACK_BRICK_STAIRS.get());
+        createStonecuttingRecipe(ModBlocks.NETHERRACK_BRICKS.get(), ModBlocks.NETHERRACK_BRICK_STAIRS.get(), 1);
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_BRICK_STAIRS.get(), 1);
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.NETHERRACK_BRICK_STAIRS.get(), 1);
+        createSlabsRecipe(ModBlocks.NETHERRACK_BRICKS.get(), ModBlocks.NETHERRACK_BRICK_SLAB.get());
+        createStonecuttingRecipe(ModBlocks.NETHERRACK_BRICKS.get(), ModBlocks.NETHERRACK_BRICK_SLAB.get(), 2);
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_BRICK_SLAB.get(), 2);
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.NETHERRACK_BRICK_SLAB.get(), 2);
+        createTerracottaWallRecipes(ModBlocks.NETHERRACK_BRICKS.get(), ModBlocks.NETHERRACK_BRICK_WALL.get());
+        createStonecuttingRecipe(ModBlocks.NETHERRACK_BRICKS.get(), ModBlocks.NETHERRACK_BRICK_WALL.get(), 1);
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_BRICK_WALL.get(), 1);
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.NETHERRACK_BRICK_WALL.get(), 1);
+        createBricksRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.NETHERRACK_BRICKS.get());
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_BRICKS.get(), 1);
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.NETHERRACK_BRICKS.get(), 1);
+        createStairsRecipe(ModBlocks.NETHERRACK_TILES.get(), ModBlocks.NETHERRACK_TILE_STAIRS.get());
+        createStonecuttingRecipe(ModBlocks.NETHERRACK_TILES.get(), ModBlocks.NETHERRACK_TILE_STAIRS.get(), 1);
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_TILE_STAIRS.get(), 1);
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.NETHERRACK_TILE_STAIRS.get(), 1);
+        createStonecuttingRecipe(ModBlocks.NETHERRACK_BRICKS.get(), ModBlocks.NETHERRACK_TILE_STAIRS.get(), 1);
+        createSlabsRecipe(ModBlocks.NETHERRACK_TILES.get(), ModBlocks.NETHERRACK_TILE_SLAB.get());
+        createStonecuttingRecipe(ModBlocks.NETHERRACK_TILES.get(), ModBlocks.NETHERRACK_TILE_SLAB.get(), 2);
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_TILE_SLAB.get(), 2);
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.NETHERRACK_TILE_SLAB.get(), 2);
+        createStonecuttingRecipe(ModBlocks.NETHERRACK_BRICKS.get(), ModBlocks.NETHERRACK_TILE_SLAB.get(), 2);
+        createTerracottaWallRecipes(ModBlocks.NETHERRACK_TILES.get(), ModBlocks.NETHERRACK_TILE_WALL.get());
+        createStonecuttingRecipe(ModBlocks.NETHERRACK_TILES.get(), ModBlocks.NETHERRACK_TILE_WALL.get(), 1);
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_TILE_WALL.get(), 1);
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.NETHERRACK_TILE_WALL.get(), 1);
+        createStonecuttingRecipe(ModBlocks.NETHERRACK_BRICKS.get(), ModBlocks.NETHERRACK_TILE_WALL.get(), 1);
+        createBricksRecipe(ModBlocks.NETHERRACK_BRICKS.get(), ModBlocks.NETHERRACK_TILES.get());
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_TILES.get(), 1);
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.NETHERRACK_TILES.get(), 1);
+        createStonecuttingRecipe(ModBlocks.NETHERRACK_BRICKS.get(), ModBlocks.NETHERRACK_TILES.get(), 1);
+        updateTwoVertical(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.NETHERRACK_PILLAR.get());
+        createStonecuttingRecipe(Blocks.NETHERRACK, ModBlocks.NETHERRACK_PILLAR.get(), 1);
+        createStonecuttingRecipe(ModBlocks.POLISHED_NETHERRACK.get(), ModBlocks.NETHERRACK_PILLAR.get(), 1);
+        createSlabsRecipe(ModBlocks.CUT_GOLD.get(), ModBlocks.CUT_GOLD_SLAB.get());
+        createStonecuttingRecipe(ModBlocks.CUT_GOLD.get(), ModBlocks.CUT_GOLD_SLAB.get(), 2);
+        createBricksRecipe(Blocks.GOLD_BLOCK, ModBlocks.CUT_GOLD.get());
+        metalRecipe(ModBlocks.CHISELED_GOLD.get(), 1, ModBlocks.CUT_GOLD_SLAB.get(), null, "A", "A");
+        createStonecuttingRecipe(Blocks.GOLD_BLOCK, ModBlocks.CUT_GOLD.get(), 4);
+        createStonecuttingRecipe(Blocks.GOLD_BLOCK, ModBlocks.CUT_GOLD_SLAB.get(), 8);
+        createStonecuttingRecipe(Blocks.GOLD_BLOCK, ModBlocks.CHISELED_GOLD.get(), 4);
+        createStonecuttingRecipe(ModBlocks.CUT_GOLD.get(), ModBlocks.CHISELED_GOLD.get(), 1);
+        metalRecipe(ModBlocks.GOLD_BARS.get(), 16, Items.GOLD_INGOT, null, "AAA", "AAA");
+        metalRecipe(ModBlocks.GOLD_CHAIN.get(), 1, Items.GOLD_NUGGET, Items.GOLD_INGOT, "A", "B", "A");
+        metalRecipe(ModBlocks.GOLD_DOOR.get(), 3, Items.GOLD_INGOT, null, "AA", "AA", "AA");
+        metalRecipe(ModBlocks.GOLD_TRAPDOOR.get(), 1, Items.GOLD_INGOT, null, "AA", "AA");
+        metalRecipe(ModBlocks.GOLD_LANTERN.get(), 1, Items.GOLD_NUGGET, Items.TORCH, "AAA", "ABA", "AAA");
+        createSlabsRecipe(ModBlocks.CUT_ROSEGOLD.get(), ModBlocks.CUT_ROSEGOLD_SLAB.get());
+        createStonecuttingRecipe(ModBlocks.CUT_ROSEGOLD.get(), ModBlocks.CUT_ROSEGOLD_SLAB.get(), 2);
+        createBricksRecipe(ModBlocks.ROSEGOLD_BLOCK.get(), ModBlocks.CUT_ROSEGOLD.get());
+        metalRecipe(ModBlocks.CHISELED_ROSEGOLD.get(), 1, ModBlocks.CUT_ROSEGOLD_SLAB.get(), null, "A", "A");
+        createStonecuttingRecipe(ModBlocks.ROSEGOLD_BLOCK.get(), ModBlocks.CUT_ROSEGOLD.get(), 4);
+        createStonecuttingRecipe(ModBlocks.ROSEGOLD_BLOCK.get(), ModBlocks.CUT_ROSEGOLD_SLAB.get(), 8);
+        createStonecuttingRecipe(ModBlocks.ROSEGOLD_BLOCK.get(), ModBlocks.CHISELED_ROSEGOLD.get(), 4);
+        createStonecuttingRecipe(ModBlocks.CUT_ROSEGOLD.get(), ModBlocks.CHISELED_ROSEGOLD.get(), 1);
+        metalRecipe(ModBlocks.ROSEGOLD_BARS.get(), 16, ModItems.ROSEGOLD_INGOT.get(), null, "AAA", "AAA");
+        metalRecipe(ModBlocks.ROSEGOLD_CHAIN.get(), 1, ModItems.ROSEGOLD_NUGGET.get(), ModItems.ROSEGOLD_INGOT.get(), "A", "B", "A");
+        metalRecipe(ModBlocks.ROSEGOLD_DOOR.get(), 3, ModItems.ROSEGOLD_INGOT.get(), null, "AA", "AA", "AA");
+        metalRecipe(ModBlocks.ROSEGOLD_TRAPDOOR.get(), 1, ModItems.ROSEGOLD_INGOT.get(), null, "AA", "AA");
+        metalRecipe(ModBlocks.ROSEGOLD_LANTERN.get(), 1, ModItems.ROSEGOLD_NUGGET.get(), Items.TORCH, "AAA", "ABA", "AAA");
+        waxMetal(Blocks.IRON_BLOCK, ModBlocks.WAXED_IRON_BLOCK.get());
+        waxMetal(ModBlocks.EXPOSED_IRON_BLOCK.get(), ModBlocks.WAXED_EXPOSED_IRON_BLOCK.get());
+        waxMetal(ModBlocks.WEATHERED_IRON_BLOCK.get(), ModBlocks.WAXED_WEATHERED_IRON_BLOCK.get());
+        waxMetal(ModBlocks.OXIDIZED_IRON_BLOCK.get(), ModBlocks.WAXED_OXIDIZED_IRON_BLOCK.get());
+        waxMetal(Blocks.IRON_BARS, ModBlocks.WAXED_IRON_BARS.get());
+        waxMetal(ModBlocks.EXPOSED_IRON_BARS.get(), ModBlocks.WAXED_EXPOSED_IRON_BARS.get());
+        waxMetal(ModBlocks.WEATHERED_IRON_BARS.get(), ModBlocks.WAXED_WEATHERED_IRON_BARS.get());
+        waxMetal(ModBlocks.OXIDIZED_IRON_BARS.get(), ModBlocks.WAXED_OXIDIZED_IRON_BARS.get());
+        waxMetal(Blocks.IRON_CHAIN, ModBlocks.WAXED_IRON_CHAIN.get());
+        waxMetal(ModBlocks.EXPOSED_IRON_CHAIN.get(), ModBlocks.WAXED_EXPOSED_IRON_CHAIN.get());
+        waxMetal(ModBlocks.WEATHERED_IRON_CHAIN.get(), ModBlocks.WAXED_WEATHERED_IRON_CHAIN.get());
+        waxMetal(ModBlocks.OXIDIZED_IRON_CHAIN.get(), ModBlocks.WAXED_OXIDIZED_IRON_CHAIN.get());
+        waxMetal(Blocks.IRON_DOOR, ModBlocks.WAXED_IRON_DOOR.get());
+        waxMetal(ModBlocks.EXPOSED_IRON_DOOR.get(), ModBlocks.WAXED_EXPOSED_IRON_DOOR.get());
+        waxMetal(ModBlocks.WEATHERED_IRON_DOOR.get(), ModBlocks.WAXED_WEATHERED_IRON_DOOR.get());
+        waxMetal(ModBlocks.OXIDIZED_IRON_DOOR.get(), ModBlocks.WAXED_OXIDIZED_IRON_DOOR.get());
+        waxMetal(Blocks.IRON_TRAPDOOR, ModBlocks.WAXED_IRON_TRAPDOOR.get());
+        waxMetal(ModBlocks.EXPOSED_IRON_TRAPDOOR.get(), ModBlocks.WAXED_EXPOSED_IRON_TRAPDOOR.get());
+        waxMetal(ModBlocks.WEATHERED_IRON_TRAPDOOR.get(), ModBlocks.WAXED_WEATHERED_IRON_TRAPDOOR.get());
+        waxMetal(ModBlocks.OXIDIZED_IRON_TRAPDOOR.get(), ModBlocks.WAXED_OXIDIZED_IRON_TRAPDOOR.get());
+        waxMetal(ModBlocks.IRON_GRATE.get(), ModBlocks.WAXED_IRON_GRATE.get());
+        waxMetal(ModBlocks.EXPOSED_IRON_GRATE.get(), ModBlocks.WAXED_EXPOSED_IRON_GRATE.get());
+        waxMetal(ModBlocks.WEATHERED_IRON_GRATE.get(), ModBlocks.WAXED_WEATHERED_IRON_GRATE.get());
+        waxMetal(ModBlocks.OXIDIZED_IRON_GRATE.get(), ModBlocks.WAXED_OXIDIZED_IRON_GRATE.get());
+        waxMetal(Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE, ModBlocks.WAXED_IRON_PRESSURE_PLATE.get());
+        waxMetal(ModBlocks.EXPOSED_IRON_PRESSURE_PLATE.get(), ModBlocks.WAXED_EXPOSED_IRON_PRESSURE_PLATE.get());
+        waxMetal(ModBlocks.WEATHERED_IRON_PRESSURE_PLATE.get(), ModBlocks.WAXED_WEATHERED_IRON_PRESSURE_PLATE.get());
+        waxMetal(ModBlocks.OXIDIZED_IRON_PRESSURE_PLATE.get(), ModBlocks.WAXED_OXIDIZED_IRON_PRESSURE_PLATE.get());
+        waxMetal(ModBlocks.COPPER_PRESSURE_PLATE.get(), ModBlocks.WAXED_COPPER_PRESSURE_PLATE.get());
+        waxMetal(ModBlocks.EXPOSED_COPPER_PRESSURE_PLATE.get(), ModBlocks.WAXED_EXPOSED_COPPER_PRESSURE_PLATE.get());
+        waxMetal(ModBlocks.WEATHERED_COPPER_PRESSURE_PLATE.get(), ModBlocks.WAXED_WEATHERED_COPPER_PRESSURE_PLATE.get());
+        waxMetal(ModBlocks.OXIDIZED_COPPER_PRESSURE_PLATE.get(), ModBlocks.WAXED_OXIDIZED_COPPER_PRESSURE_PLATE.get());
+        metalRecipe(ModBlocks.IRON_GRATE.get(), 4, Blocks.IRON_BLOCK, null, " A ",  "A A", " A ");
+        createStonecuttingRecipe(Blocks.IRON_BLOCK, ModBlocks.IRON_GRATE.get(), 4);
+        metalRecipe(ModBlocks.COPPER_PRESSURE_PLATE.get(), 1, Items.COPPER_INGOT, null, "AA");
+        updateCompress(ModItems.ROSEGOLD_NUGGET.get(), ModItems.ROSEGOLD_INGOT.get());
+        metalRecipe(ModItems.ROSEGOLD_APPLE.get(), 1, ModItems.ROSEGOLD_INGOT.get(), Items.APPLE, "AAA", "ABA", "AAA");
+        metalRecipe(ModItems.ROSEGOLD_CARROT.get(), 1, ModItems.ROSEGOLD_NUGGET.get(), Items.CARROT, "AAA", "ABA", "AAA");
+    }
+
     @Override
     protected void buildRecipes() {
+        buildingRecipes();
         /* ======================================================= */
         /* SAWMILL                                                 */
         /* ======================================================= */

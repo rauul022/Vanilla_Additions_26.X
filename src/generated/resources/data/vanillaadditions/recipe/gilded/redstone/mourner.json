@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:mourner_pottery_sherd",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/redstone/mourner",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/redstone/mourner"
+    },
+    "id": "minecraft:mourner_pottery_sherd"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vanillaadditions:orange_flower_pot"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:closed_eyeblossom"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "vanillaadditions:blocks/orange_potted_closed_eyeblossom"
+}

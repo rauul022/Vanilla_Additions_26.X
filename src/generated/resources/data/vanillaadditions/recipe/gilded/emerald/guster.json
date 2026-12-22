@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:guster_pottery_sherd",
+    "minecraft:emerald"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/emerald/guster",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/emerald/guster"
+    },
+    "id": "minecraft:guster_pottery_sherd"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:heartbreak_pottery_sherd",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/gold/heartbreak",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/gold/heartbreak"
+    },
+    "id": "minecraft:heartbreak_pottery_sherd"
+  }
+}

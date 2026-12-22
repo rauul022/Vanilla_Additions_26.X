@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:snort_pottery_sherd",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/quartz/snort",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/quartz/snort"
+    },
+    "id": "minecraft:snort_pottery_sherd"
+  }
+}

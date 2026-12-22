@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "vanillaadditions:exposed_copper_rail",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "vanillaadditions:waxed_exposed_copper_rail"
+  }
+}

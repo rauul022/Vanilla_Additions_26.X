@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:prize_pottery_sherd",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/lapis/prize",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/lapis/prize"
+    },
+    "id": "minecraft:prize_pottery_sherd"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_cap",
+  "textures": {
+    "bars": "vanillaadditions:block/oxidized_iron_bars",
+    "edge": "vanillaadditions:block/oxidized_iron_bars"
+  }
+}

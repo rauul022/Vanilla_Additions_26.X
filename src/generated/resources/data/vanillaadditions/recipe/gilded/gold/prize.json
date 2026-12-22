@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:prize_pottery_sherd",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/gold/prize",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/gold/prize"
+    },
+    "id": "minecraft:prize_pottery_sherd"
+  }
+}

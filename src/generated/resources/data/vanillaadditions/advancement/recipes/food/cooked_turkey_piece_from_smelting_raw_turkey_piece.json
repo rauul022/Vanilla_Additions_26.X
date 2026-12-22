@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_turkey_piece": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:raw_turkey_piece"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:cooked_turkey_piece_from_smelting_raw_turkey_piece"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_turkey_piece"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:cooked_turkey_piece_from_smelting_raw_turkey_piece"
+    ]
+  }
+}

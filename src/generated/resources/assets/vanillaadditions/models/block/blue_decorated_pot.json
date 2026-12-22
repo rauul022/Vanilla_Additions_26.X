@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/decorated_pot",
+  "textures": {
+    "particle": "vanillaadditions:block/blue_flower_pot"
+  }
+}

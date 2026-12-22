@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_dead_bush",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/red_flower_pot",
+    "particle": "vanillaadditions:block/red_flower_pot"
+  }
+}

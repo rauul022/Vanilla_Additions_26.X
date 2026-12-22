@@ -1,0 +1,11 @@
+{
+  "values": [
+    "vanillaadditions:exposed_iron_block",
+    "vanillaadditions:weathered_iron_block",
+    "vanillaadditions:oxidized_iron_block",
+    "vanillaadditions:waxed_iron_block",
+    "vanillaadditions:waxed_exposed_iron_block",
+    "vanillaadditions:waxed_weathered_iron_block",
+    "vanillaadditions:waxed_oxidized_iron_block"
+  ]
+}

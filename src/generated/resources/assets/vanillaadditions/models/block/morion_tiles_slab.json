@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "vanillaadditions:block/morion_tiles",
+    "side": "vanillaadditions:block/morion_tiles",
+    "top": "vanillaadditions:block/morion_tiles"
+  }
+}

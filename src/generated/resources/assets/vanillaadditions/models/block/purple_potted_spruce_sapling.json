@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_spruce_sapling",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/purple_flower_pot",
+    "particle": "vanillaadditions:block/purple_flower_pot"
+  }
+}

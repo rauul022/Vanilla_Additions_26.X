@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "vanillaadditions:oxidized_iron_door",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "vanillaadditions:waxed_oxidized_iron_door"
+  }
+}

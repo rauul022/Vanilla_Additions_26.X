@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:scrape_pottery_sherd",
+    "minecraft:netherite_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/netherite/scrape",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/netherite/scrape"
+    },
+    "id": "minecraft:scrape_pottery_sherd"
+  }
+}

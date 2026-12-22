@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:danger_pottery_sherd",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/copper/danger",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/copper/danger"
+    },
+    "id": "minecraft:danger_pottery_sherd"
+  }
+}

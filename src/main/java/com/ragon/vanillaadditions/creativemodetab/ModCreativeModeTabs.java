@@ -102,6 +102,18 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.RAW_ROSEGOLD_BLOCK.get());
                         output.accept(ModItems.ROSEGOLD_INGOT.get());
                         output.accept(ModBlocks.ROSEGOLD_BLOCK.get());
+                        output.accept(ModItems.ROSEGOLD_NUGGET.get());
+                        output.accept(ModItems.ROSEGOLD_HORSE_ARMOR.get());
+                        output.accept(ModItems.ROSEGOLD_NAUTILUS_ARMOR.get());
+                        output.accept(ModItems.ROSEGOLD_APPLE.get());
+                        output.accept(ModItems.ROSEGOLD_CARROT.get());
+                        output.accept(ModItems.STONE_HAMMER.get());
+                        output.accept(ModItems.COPPER_HAMMER.get());
+                        output.accept(ModItems.IRON_HAMMER.get());
+                        output.accept(ModItems.GOLD_HAMMER.get());
+                        output.accept(ModItems.DIAMOND_HAMMER.get());
+                        output.accept(ModItems.NETHERITE_HAMMER.get());
+
                         output.accept(ModItems.RAW_STEEL.get());
                         output.accept(ModBlocks.RAW_STEEL_BLOCK.get());
                         output.accept(ModItems.STEEL_INGOT.get());
@@ -334,6 +346,142 @@ public class ModCreativeModeTabs {
 
                         // Tuff
                         output.accept(ModBlocks.CRACKED_TUFF_BRICKS.get());
+                        output.accept(ModBlocks.POLISHED_END_STONE.get());
+                        output.accept(ModBlocks.POLISHED_END_STONE_STAIRS.get());
+                        output.accept(ModBlocks.POLISHED_END_STONE_SLAB.get());
+                        output.accept(ModBlocks.POLISHED_END_STONE_WALL.get());
+                        output.accept(ModBlocks.POLISHED_RESIN.get());
+                        output.accept(ModBlocks.POLISHED_RESIN_STAIRS.get());
+                        output.accept(ModBlocks.POLISHED_RESIN_SLAB.get());
+                        output.accept(ModBlocks.POLISHED_RESIN_WALL.get());
+                        output.accept(ModBlocks.PURPUR_WALL.get());
+                        output.accept(ModBlocks.PRISMARINE_BRICK_WALL.get());
+                        output.accept(ModBlocks.CUT_SANDSTONE_STAIRS.get());
+                        output.accept(ModBlocks.CUT_SANDSTONE_WALL.get());
+                        output.accept(ModBlocks.SMOOTH_SANDSTONE_WALL.get());
+                        output.accept(ModBlocks.CUT_RED_SANDSTONE_STAIRS.get());
+                        output.accept(ModBlocks.CUT_RED_SANDSTONE_WALL.get());
+                        output.accept(ModBlocks.SMOOTH_RED_SANDSTONE_WALL.get());
+                        output.accept(ModBlocks.SMOOTH_QUARTZ_WALL.get());
+                        output.accept(ModBlocks.QUARTZ_BRICK_STAIRS.get());
+                        output.accept(ModBlocks.QUARTZ_BRICK_SLAB.get());
+                        output.accept(ModBlocks.QUARTZ_BRICK_WALL.get());
+                        output.accept(ModBlocks.SMOOTH_BASALT_STAIRS.get());
+                        output.accept(ModBlocks.SMOOTH_BASALT_SLAB.get());
+                        output.accept(ModBlocks.SMOOTH_BASALT_WALL.get());
+                        output.accept(ModBlocks.END_STONE_STAIRS.get());
+                        output.accept(ModBlocks.END_STONE_SLAB.get());
+                        output.accept(ModBlocks.END_STONE_WALL.get());
+                        output.accept(ModBlocks.DARK_PRISMARINE_WALL.get());
+                        output.accept(ModBlocks.PACKED_MUD_STAIRS.get());
+                        output.accept(ModBlocks.PACKED_MUD_SLAB.get());
+                        output.accept(ModBlocks.PACKED_MUD_WALL.get());
+                        output.accept(ModBlocks.PACKED_ICE_STAIRS.get());
+                        output.accept(ModBlocks.PACKED_ICE_SLAB.get());
+                        output.accept(ModBlocks.PACKED_ICE_WALL.get());
+
+                        output.accept(ModBlocks.LAPIS_STAIRS.get());
+                        output.accept(ModBlocks.LAPIS_SLAB.get());
+                        output.accept(ModBlocks.LAPIS_WALL.get());
+                        output.accept(ModBlocks.LAPIS_BRICKS.get());
+                        output.accept(ModBlocks.LAPIS_BRICK_STAIRS.get());
+                        output.accept(ModBlocks.LAPIS_BRICK_SLAB.get());
+                        output.accept(ModBlocks.LAPIS_BRICK_WALL.get());
+                        output.accept(ModBlocks.LAPIS_TILES.get());
+                        output.accept(ModBlocks.LAPIS_TILE_STAIRS.get());
+                        output.accept(ModBlocks.LAPIS_TILE_SLAB.get());
+                        output.accept(ModBlocks.LAPIS_TILE_WALL.get());
+                        output.accept(ModBlocks.NETHERRACK_STAIRS.get());
+                        output.accept(ModBlocks.NETHERRACK_SLAB.get());
+                        output.accept(ModBlocks.NETHERRACK_WALL.get());
+                        output.accept(ModBlocks.POLISHED_NETHERRACK.get());
+                        output.accept(ModBlocks.POLISHED_NETHERRACK_STAIRS.get());
+                        output.accept(ModBlocks.POLISHED_NETHERRACK_SLAB.get());
+                        output.accept(ModBlocks.POLISHED_NETHERRACK_WALL.get());
+                        output.accept(ModBlocks.NETHERRACK_BRICKS.get());
+                        output.accept(ModBlocks.NETHERRACK_BRICK_STAIRS.get());
+                        output.accept(ModBlocks.NETHERRACK_BRICK_SLAB.get());
+                        output.accept(ModBlocks.NETHERRACK_BRICK_WALL.get());
+                        output.accept(ModBlocks.NETHERRACK_TILES.get());
+                        output.accept(ModBlocks.NETHERRACK_TILE_STAIRS.get());
+                        output.accept(ModBlocks.NETHERRACK_TILE_SLAB.get());
+                        output.accept(ModBlocks.NETHERRACK_TILE_WALL.get());
+                        output.accept(ModBlocks.NETHERRACK_PILLAR.get());
+                        output.accept(ModBlocks.CUT_GOLD.get());
+                        output.accept(ModBlocks.CUT_GOLD_SLAB.get());
+                        output.accept(ModBlocks.CHISELED_GOLD.get());
+                        output.accept(ModBlocks.GOLD_BARS.get());
+                        output.accept(ModBlocks.GOLD_CHAIN.get());
+                        output.accept(ModBlocks.GOLD_DOOR.get());
+                        output.accept(ModBlocks.GOLD_TRAPDOOR.get());
+                        output.accept(ModBlocks.GOLD_LANTERN.get());
+                        output.accept(ModBlocks.CUT_ROSEGOLD.get());
+                        output.accept(ModBlocks.CUT_ROSEGOLD_SLAB.get());
+                        output.accept(ModBlocks.CHISELED_ROSEGOLD.get());
+                        output.accept(ModBlocks.ROSEGOLD_BARS.get());
+                        output.accept(ModBlocks.ROSEGOLD_CHAIN.get());
+                        output.accept(ModBlocks.ROSEGOLD_DOOR.get());
+                        output.accept(ModBlocks.ROSEGOLD_TRAPDOOR.get());
+                        output.accept(ModBlocks.ROSEGOLD_LANTERN.get());
+                        output.accept(ModBlocks.EXPOSED_IRON_BLOCK.get());
+                        output.accept(ModBlocks.WEATHERED_IRON_BLOCK.get());
+                        output.accept(ModBlocks.OXIDIZED_IRON_BLOCK.get());
+                        output.accept(ModBlocks.WAXED_IRON_BLOCK.get());
+                        output.accept(ModBlocks.WAXED_EXPOSED_IRON_BLOCK.get());
+                        output.accept(ModBlocks.WAXED_WEATHERED_IRON_BLOCK.get());
+                        output.accept(ModBlocks.WAXED_OXIDIZED_IRON_BLOCK.get());
+                        output.accept(ModBlocks.EXPOSED_IRON_BARS.get());
+                        output.accept(ModBlocks.WEATHERED_IRON_BARS.get());
+                        output.accept(ModBlocks.OXIDIZED_IRON_BARS.get());
+                        output.accept(ModBlocks.WAXED_IRON_BARS.get());
+                        output.accept(ModBlocks.WAXED_EXPOSED_IRON_BARS.get());
+                        output.accept(ModBlocks.WAXED_WEATHERED_IRON_BARS.get());
+                        output.accept(ModBlocks.WAXED_OXIDIZED_IRON_BARS.get());
+                        output.accept(ModBlocks.EXPOSED_IRON_CHAIN.get());
+                        output.accept(ModBlocks.WEATHERED_IRON_CHAIN.get());
+                        output.accept(ModBlocks.OXIDIZED_IRON_CHAIN.get());
+                        output.accept(ModBlocks.WAXED_IRON_CHAIN.get());
+                        output.accept(ModBlocks.WAXED_EXPOSED_IRON_CHAIN.get());
+                        output.accept(ModBlocks.WAXED_WEATHERED_IRON_CHAIN.get());
+                        output.accept(ModBlocks.WAXED_OXIDIZED_IRON_CHAIN.get());
+                        output.accept(ModBlocks.EXPOSED_IRON_DOOR.get());
+                        output.accept(ModBlocks.WEATHERED_IRON_DOOR.get());
+                        output.accept(ModBlocks.OXIDIZED_IRON_DOOR.get());
+                        output.accept(ModBlocks.WAXED_IRON_DOOR.get());
+                        output.accept(ModBlocks.WAXED_EXPOSED_IRON_DOOR.get());
+                        output.accept(ModBlocks.WAXED_WEATHERED_IRON_DOOR.get());
+                        output.accept(ModBlocks.WAXED_OXIDIZED_IRON_DOOR.get());
+                        output.accept(ModBlocks.EXPOSED_IRON_TRAPDOOR.get());
+                        output.accept(ModBlocks.WEATHERED_IRON_TRAPDOOR.get());
+                        output.accept(ModBlocks.OXIDIZED_IRON_TRAPDOOR.get());
+                        output.accept(ModBlocks.WAXED_IRON_TRAPDOOR.get());
+                        output.accept(ModBlocks.WAXED_EXPOSED_IRON_TRAPDOOR.get());
+                        output.accept(ModBlocks.WAXED_WEATHERED_IRON_TRAPDOOR.get());
+                        output.accept(ModBlocks.WAXED_OXIDIZED_IRON_TRAPDOOR.get());
+                        output.accept(ModBlocks.IRON_GRATE.get());
+                        output.accept(ModBlocks.EXPOSED_IRON_GRATE.get());
+                        output.accept(ModBlocks.WEATHERED_IRON_GRATE.get());
+                        output.accept(ModBlocks.OXIDIZED_IRON_GRATE.get());
+                        output.accept(ModBlocks.WAXED_IRON_GRATE.get());
+                        output.accept(ModBlocks.WAXED_EXPOSED_IRON_GRATE.get());
+                        output.accept(ModBlocks.WAXED_WEATHERED_IRON_GRATE.get());
+                        output.accept(ModBlocks.WAXED_OXIDIZED_IRON_GRATE.get());
+                        output.accept(ModBlocks.EXPOSED_IRON_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.WEATHERED_IRON_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.OXIDIZED_IRON_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.WAXED_IRON_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.WAXED_EXPOSED_IRON_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.WAXED_WEATHERED_IRON_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.WAXED_OXIDIZED_IRON_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.COPPER_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.EXPOSED_COPPER_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.WEATHERED_COPPER_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.OXIDIZED_COPPER_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.WAXED_COPPER_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.WAXED_EXPOSED_COPPER_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.WAXED_WEATHERED_COPPER_PRESSURE_PLATE.get());
+                        output.accept(ModBlocks.WAXED_OXIDIZED_COPPER_PRESSURE_PLATE.get());
+
 
                         // Terrain slabs
                         for (var soil : ModTerrain.Soil.values()) {
@@ -342,8 +490,8 @@ public class ModCreativeModeTabs {
                         }
                         output.accept(ModTerrain.FARM.get());
 
-                        // Vertical Slabs
-                        ModVerticalSlabs.blocks().forEach(slab -> output.accept(slab));
+                        // Bundled logs follow the same order as their walls.
+                        ModBlocks.BUNDLED_LOGS.values().forEach(post -> output.accept(post.get()));
 
                         // Log Walls
                         ModBlocks.LOG_WALLS.values().forEach(wall -> output.accept(wall.get()));
@@ -376,9 +524,64 @@ public class ModCreativeModeTabs {
 
                     }).build());
 
+
+    private static final List<String> SLAB_FAMILIES = List.of(
+            "oak", "petrified_oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove",
+            "cherry", "pale_oak", "poplar", "bamboo", "bamboo_mosaic", "crimson", "warped",
+            "stone", "smooth_stone", "cobblestone", "mossy_cobblestone", "stone_brick", "mossy_stone_brick",
+            "andesite", "polished_andesite", "andesite_brick", "diorite", "polished_diorite", "diorite_brick",
+            "granite", "polished_granite", "granite_brick", "calcite", "polished_calcite", "polished_calcite_brick",
+            "tuff", "polished_tuff", "tuff_brick", "cobbled_deepslate", "polished_deepslate", "deepslate_brick",
+            "deepslate_tile", "brick", "packed_mud", "mud_brick", "sandstone", "cut_sandstone", "smooth_sandstone",
+            "red_sandstone", "cut_red_sandstone", "smooth_red_sandstone", "prismarine", "prismarine_brick",
+            "dark_prismarine", "packed_ice", "packed_ice_brick", "snow_brick", "polished_resin", "resin_brick",
+            "sulfur", "polished_sulfur", "sulfur_brick", "cinnabar", "polished_cinnabar", "cinnabar_brick",
+            "netherrack", "polished_netherrack", "netherrack_brick", "netherrack_tile", "nether_brick",
+            "red_nether_brick", "smooth_basalt", "blackstone", "polished_blackstone", "polished_blackstone_brick",
+            "quartz", "smooth_quartz", "quartz_brick", "end_stone", "polished_end_stone", "end_stone_brick", "purpur",
+            "jade", "jade_brick", "jade_tile", "lapis", "lapis_brick", "lapis_tile",
+            "amethyst", "amethyst_bricks", "amethyst_tiles", "ruby", "ruby_bricks", "ruby_tiles",
+            "sapphire", "sapphire_bricks", "sapphire_tiles", "morion", "morion_bricks", "morion_tiles",
+            "lead", "cut_gold", "cut_rosegold", "cut_copper", "exposed_cut_copper", "weathered_cut_copper",
+            "oxidized_cut_copper", "waxed_cut_copper", "waxed_exposed_cut_copper", "waxed_weathered_cut_copper",
+            "waxed_oxidized_cut_copper", "dirt", "grass", "grass_block", "coarse_dirt", "rooted_dirt", "podzol",
+            "mycelium", "mud", "clay", "wool", "concrete", "terracotta", "terracotta_brick", "terracotta_shingles",
+            "chalk", "polished_chalk", "chalk_tiles");
+
+    private static int slabOrder(net.minecraft.world.level.block.SlabBlock slab) {
+        String material = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(slab)
+                .getPath().replaceFirst("_slab$", "");
+        int colour = 0;
+        for (int i = 0; i < COLOR_ORDER.size(); i++) {
+            String prefix = COLOR_ORDER.get(i).getName() + "_";
+            if (!material.startsWith(prefix)) continue;
+            String candidate = material.substring(prefix.length());
+            // Red sandstone and red nether bricks are independent families.
+            if (List.of("wool", "concrete", "terracotta", "terracotta_brick", "terracotta_shingles",
+                    "chalk", "polished_chalk", "chalk_tiles").contains(candidate)) {
+                material = candidate;
+                colour = i + 1;
+                break;
+            }
+        }
+        int family = SLAB_FAMILIES.indexOf(material);
+        return (family < 0 ? SLAB_FAMILIES.size() : family) * 17 + colour;
+    }
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> VERTICAL_SLABS_TAB =
+            CREATIVE_MODE_TABS.register("vertical_slabs_tab", () -> CreativeModeTab.builder()
+                    .withTabsBefore(BUILDING_BLOCKS_TAB.getId())
+                    .icon(() -> new ItemStack(ModVerticalSlabs.entries().get(ModBlocks.JADE_SLAB.get())))
+                    .title(Component.translatable("creativetab.vanillaadditions.vertical_slabs"))
+                    .displayItems((parameters, output) -> ModVerticalSlabs.entries().keySet().stream()
+                            .sorted(java.util.Comparator.comparingInt(ModCreativeModeTabs::slabOrder)
+                                    .thenComparing(slab -> ModVerticalSlabs.id(slab).toString()))
+                            .forEach(slab -> output.accept(ModVerticalSlabs.entries().get(slab))))
+                    .build());
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TERRACOTTA_TAB =
             CREATIVE_MODE_TABS.register("terracotta_tab", () -> CreativeModeTab.builder()
-                    .withTabsBefore(BUILDING_BLOCKS_TAB.getId())
+                    .withTabsBefore(VERTICAL_SLABS_TAB.getId())
                     .icon(() -> new ItemStack(ModBlocks.TERRACOTTA_BRICKS.get()))
                     .title(Component.translatable("creativetab.vanillaadditions.terracotta"))
                     .displayItems((parameters, output) -> {

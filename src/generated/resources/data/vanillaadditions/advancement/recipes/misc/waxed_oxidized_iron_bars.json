@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_oxidized_iron_bars": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:oxidized_iron_bars"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:waxed_oxidized_iron_bars"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_oxidized_iron_bars"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:waxed_oxidized_iron_bars"
+    ]
+  }
+}

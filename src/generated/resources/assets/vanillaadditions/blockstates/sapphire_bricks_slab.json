@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vanillaadditions:block/sapphire_bricks_slab"
+    },
+    "type=double": {
+      "model": "vanillaadditions:block/sapphire_bricks"
+    },
+    "type=top": {
+      "model": "vanillaadditions:block/sapphire_bricks_slab_top"
+    }
+  }
+}

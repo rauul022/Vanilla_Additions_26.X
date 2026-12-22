@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:cut_rosegold",
+  "result": {
+    "id": "vanillaadditions:chiseled_rosegold"
+  }
+}

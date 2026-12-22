@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:lapis_bricks",
+  "result": {
+    "id": "vanillaadditions:lapis_brick_stairs"
+  }
+}

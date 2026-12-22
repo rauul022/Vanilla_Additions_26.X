@@ -1,5 +1,7 @@
 {
   "values": [
+    "vanillaadditions:vertical_slab/vanillaadditions/cut_gold_slab",
+    "vanillaadditions:vertical_slab/vanillaadditions/cut_rosegold_slab",
     "vanillaadditions:lead_ore",
     "vanillaadditions:deepslate_lead_ore",
     "vanillaadditions:raw_lead_block",
@@ -9,6 +11,12 @@
     "vanillaadditions:jade_block",
     "vanillaadditions:aluminium_ore",
     "vanillaadditions:deepslate_aluminium_ore",
-    "vanillaadditions:raw_aluminium_block"
+    "vanillaadditions:raw_aluminium_block",
+    "vanillaadditions:cut_gold",
+    "vanillaadditions:cut_gold_slab",
+    "vanillaadditions:chiseled_gold",
+    "vanillaadditions:cut_rosegold",
+    "vanillaadditions:cut_rosegold_slab",
+    "vanillaadditions:chiseled_rosegold"
   ]
 }

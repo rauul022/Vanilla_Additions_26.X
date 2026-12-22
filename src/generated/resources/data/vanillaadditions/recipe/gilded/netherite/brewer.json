@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:brewer_pottery_sherd",
+    "minecraft:netherite_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/netherite/brewer",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/netherite/brewer"
+    },
+    "id": "minecraft:brewer_pottery_sherd"
+  }
+}

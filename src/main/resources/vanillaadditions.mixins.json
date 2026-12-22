@@ -6,7 +6,9 @@
     "MinecartBehaviorAccess",
     "MinecartSpeedMixin",
     "SignBlockEntityMixin",
-    "TerrainPlantSupportMixin"
+    "TerrainPlantSupportMixin",
+    "MetalWeatheringMixin",
+    "HammerMiningMixin"
   ],
   "client": [
     "DecoratedPotRendererMixin",

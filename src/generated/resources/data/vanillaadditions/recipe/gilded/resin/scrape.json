@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:scrape_pottery_sherd",
+    "minecraft:resin_brick"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/resin/scrape",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/resin/scrape"
+    },
+    "id": "minecraft:scrape_pottery_sherd"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:polished_end_stone",
+  "result": {
+    "id": "vanillaadditions:polished_end_stone_wall"
+  }
+}

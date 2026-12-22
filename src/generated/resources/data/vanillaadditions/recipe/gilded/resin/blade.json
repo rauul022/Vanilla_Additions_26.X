@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:blade_pottery_sherd",
+    "minecraft:resin_brick"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/resin/blade",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/resin/blade"
+    },
+    "id": "minecraft:blade_pottery_sherd"
+  }
+}

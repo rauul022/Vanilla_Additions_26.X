@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_flowering_azalea_bush",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/yellow_flower_pot",
+    "particle": "vanillaadditions:block/yellow_flower_pot"
+  }
+}

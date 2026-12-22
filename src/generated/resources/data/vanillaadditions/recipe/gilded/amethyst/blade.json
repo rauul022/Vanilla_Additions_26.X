@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:blade_pottery_sherd",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/amethyst/blade",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/amethyst/blade"
+    },
+    "id": "minecraft:blade_pottery_sherd"
+  }
+}

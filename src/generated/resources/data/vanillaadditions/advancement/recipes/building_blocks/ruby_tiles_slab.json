@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ruby_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:ruby_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:ruby_tiles_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ruby_tiles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:ruby_tiles_slab"
+    ]
+  }
+}

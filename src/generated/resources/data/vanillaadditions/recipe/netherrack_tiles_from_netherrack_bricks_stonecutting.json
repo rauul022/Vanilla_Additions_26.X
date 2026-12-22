@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:netherrack_bricks",
+  "result": {
+    "id": "vanillaadditions:netherrack_tiles"
+  }
+}

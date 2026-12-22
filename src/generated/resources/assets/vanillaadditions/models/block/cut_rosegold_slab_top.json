@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "vanillaadditions:block/cut_rosegold",
+    "side": "vanillaadditions:block/cut_rosegold",
+    "top": "vanillaadditions:block/cut_rosegold"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_crimson_fungus",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/purple_flower_pot",
+    "particle": "vanillaadditions:block/purple_flower_pot"
+  }
+}

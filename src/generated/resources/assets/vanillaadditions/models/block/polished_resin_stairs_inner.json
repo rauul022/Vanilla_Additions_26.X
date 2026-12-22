@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "vanillaadditions:block/polished_resin",
+    "side": "vanillaadditions:block/polished_resin",
+    "top": "vanillaadditions:block/polished_resin"
+  }
+}

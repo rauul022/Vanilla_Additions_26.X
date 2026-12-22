@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_side_alt",
+  "textures": {
+    "bars": "vanillaadditions:block/gold_bars",
+    "edge": "vanillaadditions:block/gold_bars"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:polished_netherrack",
+  "result": {
+    "id": "vanillaadditions:polished_netherrack_stairs"
+  }
+}

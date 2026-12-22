@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_warped_roots",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/green_flower_pot",
+    "particle": "vanillaadditions:block/green_flower_pot"
+  }
+}

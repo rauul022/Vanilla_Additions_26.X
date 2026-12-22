@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "vanillaadditions:rooted_dirt_slab"
+  ],
+  "result": {
+    "id": "vanillaadditions:vertical_slab/vanillaadditions/rooted_dirt_slab"
+  }
+}

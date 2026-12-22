@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_wither_rose",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/gray_flower_pot",
+    "particle": "vanillaadditions:block/gray_flower_pot"
+  }
+}

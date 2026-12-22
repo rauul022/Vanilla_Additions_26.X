@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:guster_pottery_sherd",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/quartz/guster",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/quartz/guster"
+    },
+    "id": "minecraft:guster_pottery_sherd"
+  }
+}

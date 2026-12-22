@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:polished_resin",
+  "result": {
+    "id": "vanillaadditions:polished_resin_stairs"
+  }
+}

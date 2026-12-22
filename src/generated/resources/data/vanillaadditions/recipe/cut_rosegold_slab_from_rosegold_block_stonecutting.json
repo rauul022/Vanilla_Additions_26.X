@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:rosegold_block",
+  "result": {
+    "count": 8,
+    "id": "vanillaadditions:cut_rosegold_slab"
+  }
+}

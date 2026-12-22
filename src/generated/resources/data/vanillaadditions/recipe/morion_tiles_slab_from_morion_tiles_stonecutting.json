@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:morion_tiles",
+  "result": {
+    "count": 2,
+    "id": "vanillaadditions:morion_tiles_slab"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "vanillaadditions:weathered_iron_bars",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "vanillaadditions:waxed_weathered_iron_bars"
+  }
+}

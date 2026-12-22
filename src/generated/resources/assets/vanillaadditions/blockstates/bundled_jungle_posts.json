@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "vanillaadditions:block/bundled_jungle_posts",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "vanillaadditions:block/bundled_jungle_posts"
+    },
+    "axis=z": {
+      "model": "vanillaadditions:block/bundled_jungle_posts",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:lapis_tiles",
+  "result": {
+    "id": "vanillaadditions:lapis_tile_stairs"
+  }
+}

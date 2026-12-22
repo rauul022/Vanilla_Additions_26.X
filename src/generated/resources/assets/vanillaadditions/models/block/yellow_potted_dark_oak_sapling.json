@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_dark_oak_sapling",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/yellow_flower_pot",
+    "particle": "vanillaadditions:block/yellow_flower_pot"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_crimson_roots",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/magenta_flower_pot",
+    "particle": "vanillaadditions:block/magenta_flower_pot"
+  }
+}

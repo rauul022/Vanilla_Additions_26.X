@@ -20,6 +20,22 @@
     "vanillaadditions:sapphire_bricks_stairs",
     "vanillaadditions:sapphire_tiles_stairs",
     "vanillaadditions:morion_bricks_stairs",
-    "vanillaadditions:morion_tiles_stairs"
+    "vanillaadditions:morion_tiles_stairs",
+    "vanillaadditions:polished_end_stone_stairs",
+    "vanillaadditions:polished_resin_stairs",
+    "vanillaadditions:cut_sandstone_stairs",
+    "vanillaadditions:cut_red_sandstone_stairs",
+    "vanillaadditions:quartz_brick_stairs",
+    "vanillaadditions:smooth_basalt_stairs",
+    "vanillaadditions:end_stone_stairs",
+    "vanillaadditions:packed_mud_stairs",
+    "vanillaadditions:packed_ice_stairs",
+    "vanillaadditions:lapis_stairs",
+    "vanillaadditions:lapis_brick_stairs",
+    "vanillaadditions:lapis_tile_stairs",
+    "vanillaadditions:netherrack_stairs",
+    "vanillaadditions:polished_netherrack_stairs",
+    "vanillaadditions:netherrack_brick_stairs",
+    "vanillaadditions:netherrack_tile_stairs"
   ]
 }

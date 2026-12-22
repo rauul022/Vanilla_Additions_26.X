@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/guster_pottery_sherd",
+    "layer1": "vanillaadditions:item/gilded/guster_mask"
+  }
+}

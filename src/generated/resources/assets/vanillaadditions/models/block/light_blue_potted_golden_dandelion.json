@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_golden_dandelion",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/light_blue_flower_pot",
+    "particle": "vanillaadditions:block/light_blue_flower_pot"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:amethyst_bricks",
+  "result": {
+    "count": 2,
+    "id": "vanillaadditions:amethyst_bricks_slab"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sapphire_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:sapphire_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:sapphire_bricks_slab_from_sapphire_bricks_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sapphire_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:sapphire_bricks_slab_from_sapphire_bricks_stonecutting"
+    ]
+  }
+}

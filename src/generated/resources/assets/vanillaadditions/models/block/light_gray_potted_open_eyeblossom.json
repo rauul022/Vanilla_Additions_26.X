@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_open_eyeblossom",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/light_gray_flower_pot",
+    "particle": "vanillaadditions:block/light_gray_flower_pot"
+  }
+}

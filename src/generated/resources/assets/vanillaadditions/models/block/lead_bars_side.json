@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/iron_bars_side",
+  "textures": {
+    "bars": "vanillaadditions:block/lead_bars",
+    "edge": "vanillaadditions:block/lead_bars",
+    "particle": "vanillaadditions:block/lead_bars"
+  }
+}

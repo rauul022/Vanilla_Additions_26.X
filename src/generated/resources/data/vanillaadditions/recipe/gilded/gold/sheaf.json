@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sheaf_pottery_sherd",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/gold/sheaf",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/gold/sheaf"
+    },
+    "id": "minecraft:sheaf_pottery_sherd"
+  }
+}

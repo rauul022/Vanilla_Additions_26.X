@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_allium",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/white_flower_pot",
+    "particle": "vanillaadditions:block/white_flower_pot"
+  }
+}

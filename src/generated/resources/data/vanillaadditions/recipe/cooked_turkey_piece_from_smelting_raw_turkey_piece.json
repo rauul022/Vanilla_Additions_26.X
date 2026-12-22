@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "group": "turkey",
+  "ingredient": "vanillaadditions:raw_turkey_piece",
+  "result": {
+    "id": "vanillaadditions:cooked_turkey_piece"
+  }
+}

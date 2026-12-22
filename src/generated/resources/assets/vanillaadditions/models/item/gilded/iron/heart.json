@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/heart_pottery_sherd",
+    "layer1": "vanillaadditions:item/gilded/heart_mask"
+  }
+}

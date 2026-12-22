@@ -37,7 +37,76 @@ public final class SpecialResourcesProvider implements DataProvider {
     private static boolean coral(String id) { return id.contains("_coral"); }
     private static boolean pot(String id) { return id.endsWith("_flower_pot") || id.endsWith("_decorated_pot") || id.contains("_potted_"); }
     private static boolean rail(String id) { return id.endsWith("_copper_rail") || id.equals("copper_rail") || id.equals("rail_crossing"); }
-    private static boolean specialModel(String id) { return SPECIAL.contains(id) || coral(id) || pot(id) || rail(id); }
+    private static final Set<String> METAL_MODELS = Set.of(
+            "gold_bars",
+            "gold_chain",
+            "gold_door",
+            "gold_trapdoor",
+            "gold_lantern",
+            "rosegold_bars",
+            "rosegold_chain",
+            "rosegold_door",
+            "rosegold_trapdoor",
+            "rosegold_lantern",
+            "exposed_iron_block",
+            "weathered_iron_block",
+            "oxidized_iron_block",
+            "waxed_iron_block",
+            "waxed_exposed_iron_block",
+            "waxed_weathered_iron_block",
+            "waxed_oxidized_iron_block",
+            "exposed_iron_bars",
+            "weathered_iron_bars",
+            "oxidized_iron_bars",
+            "waxed_iron_bars",
+            "waxed_exposed_iron_bars",
+            "waxed_weathered_iron_bars",
+            "waxed_oxidized_iron_bars",
+            "exposed_iron_chain",
+            "weathered_iron_chain",
+            "oxidized_iron_chain",
+            "waxed_iron_chain",
+            "waxed_exposed_iron_chain",
+            "waxed_weathered_iron_chain",
+            "waxed_oxidized_iron_chain",
+            "exposed_iron_door",
+            "weathered_iron_door",
+            "oxidized_iron_door",
+            "waxed_iron_door",
+            "waxed_exposed_iron_door",
+            "waxed_weathered_iron_door",
+            "waxed_oxidized_iron_door",
+            "exposed_iron_trapdoor",
+            "weathered_iron_trapdoor",
+            "oxidized_iron_trapdoor",
+            "waxed_iron_trapdoor",
+            "waxed_exposed_iron_trapdoor",
+            "waxed_weathered_iron_trapdoor",
+            "waxed_oxidized_iron_trapdoor",
+            "iron_grate",
+            "exposed_iron_grate",
+            "weathered_iron_grate",
+            "oxidized_iron_grate",
+            "waxed_iron_grate",
+            "waxed_exposed_iron_grate",
+            "waxed_weathered_iron_grate",
+            "waxed_oxidized_iron_grate",
+            "exposed_iron_pressure_plate",
+            "weathered_iron_pressure_plate",
+            "oxidized_iron_pressure_plate",
+            "waxed_iron_pressure_plate",
+            "waxed_exposed_iron_pressure_plate",
+            "waxed_weathered_iron_pressure_plate",
+            "waxed_oxidized_iron_pressure_plate",
+            "copper_pressure_plate",
+            "exposed_copper_pressure_plate",
+            "weathered_copper_pressure_plate",
+            "oxidized_copper_pressure_plate",
+            "waxed_copper_pressure_plate",
+            "waxed_exposed_copper_pressure_plate",
+            "waxed_weathered_copper_pressure_plate",
+            "waxed_oxidized_copper_pressure_plate");
+    private static boolean specialModel(String id) { return METAL_MODELS.contains(id) || SPECIAL.contains(id) || coral(id) || pot(id) || rail(id); }
     public static boolean handlesModel(Block block) { return ModBlocks.hasManualResources(block) && specialModel(BuiltInRegistries.BLOCK.getKey(block).getPath()); }
     public static boolean handlesModel(Item item) { return ModItems.hasManualResources(item) && specialModel(BuiltInRegistries.ITEM.getKey(item).getPath()); }
     public static boolean handlesLoot(Block block) {
@@ -53,6 +122,248 @@ public final class SpecialResourcesProvider implements DataProvider {
     }
     public static List<String> blockTags(String id) {
         List<String> tags = new ArrayList<>();
+        if (id.startsWith("bundled_")) tags.add("mineable/axe");
+        if (Set.of(
+                "polished_end_stone",
+                "polished_end_stone_stairs",
+                "polished_end_stone_slab",
+                "polished_end_stone_wall",
+                "polished_resin",
+                "polished_resin_stairs",
+                "polished_resin_slab",
+                "polished_resin_wall",
+                "purpur_wall",
+                "prismarine_brick_wall",
+                "cut_sandstone_stairs",
+                "cut_sandstone_wall",
+                "smooth_sandstone_wall",
+                "cut_red_sandstone_stairs",
+                "cut_red_sandstone_wall",
+                "smooth_red_sandstone_wall",
+                "smooth_quartz_wall",
+                "quartz_brick_stairs",
+                "quartz_brick_slab",
+                "quartz_brick_wall",
+                "smooth_basalt_stairs",
+                "smooth_basalt_slab",
+                "smooth_basalt_wall",
+                "end_stone_stairs",
+                "end_stone_slab",
+                "end_stone_wall",
+                "dark_prismarine_wall",
+                "packed_mud_stairs",
+                "packed_mud_slab",
+                "packed_mud_wall",
+                "packed_ice_stairs",
+                "packed_ice_slab",
+                "packed_ice_wall",
+                "lapis_stairs",
+                "lapis_slab",
+                "lapis_wall",
+                "lapis_brick_stairs",
+                "lapis_brick_slab",
+                "lapis_brick_wall",
+                "lapis_tile_stairs",
+                "lapis_tile_slab",
+                "lapis_tile_wall",
+                "netherrack_stairs",
+                "netherrack_slab",
+                "netherrack_wall",
+                "polished_netherrack",
+                "polished_netherrack_stairs",
+                "polished_netherrack_slab",
+                "polished_netherrack_wall",
+                "netherrack_brick_stairs",
+                "netherrack_brick_slab",
+                "netherrack_brick_wall",
+                "netherrack_tile_stairs",
+                "netherrack_tile_slab",
+                "netherrack_tile_wall",
+                "netherrack_pillar",
+                "cut_gold",
+                "cut_gold_slab",
+                "chiseled_gold",
+                "gold_bars",
+                "gold_chain",
+                "gold_door",
+                "gold_trapdoor",
+                "gold_lantern",
+                "cut_rosegold",
+                "cut_rosegold_slab",
+                "chiseled_rosegold",
+                "rosegold_bars",
+                "rosegold_chain",
+                "rosegold_door",
+                "rosegold_trapdoor",
+                "rosegold_lantern",
+                "exposed_iron_block",
+                "weathered_iron_block",
+                "oxidized_iron_block",
+                "waxed_iron_block",
+                "waxed_exposed_iron_block",
+                "waxed_weathered_iron_block",
+                "waxed_oxidized_iron_block",
+                "exposed_iron_bars",
+                "weathered_iron_bars",
+                "oxidized_iron_bars",
+                "waxed_iron_bars",
+                "waxed_exposed_iron_bars",
+                "waxed_weathered_iron_bars",
+                "waxed_oxidized_iron_bars",
+                "exposed_iron_chain",
+                "weathered_iron_chain",
+                "oxidized_iron_chain",
+                "waxed_iron_chain",
+                "waxed_exposed_iron_chain",
+                "waxed_weathered_iron_chain",
+                "waxed_oxidized_iron_chain",
+                "exposed_iron_door",
+                "weathered_iron_door",
+                "oxidized_iron_door",
+                "waxed_iron_door",
+                "waxed_exposed_iron_door",
+                "waxed_weathered_iron_door",
+                "waxed_oxidized_iron_door",
+                "exposed_iron_trapdoor",
+                "weathered_iron_trapdoor",
+                "oxidized_iron_trapdoor",
+                "waxed_iron_trapdoor",
+                "waxed_exposed_iron_trapdoor",
+                "waxed_weathered_iron_trapdoor",
+                "waxed_oxidized_iron_trapdoor",
+                "iron_grate",
+                "exposed_iron_grate",
+                "weathered_iron_grate",
+                "oxidized_iron_grate",
+                "waxed_iron_grate",
+                "waxed_exposed_iron_grate",
+                "waxed_weathered_iron_grate",
+                "waxed_oxidized_iron_grate",
+                "exposed_iron_pressure_plate",
+                "weathered_iron_pressure_plate",
+                "oxidized_iron_pressure_plate",
+                "waxed_iron_pressure_plate",
+                "waxed_exposed_iron_pressure_plate",
+                "waxed_weathered_iron_pressure_plate",
+                "waxed_oxidized_iron_pressure_plate",
+                "copper_pressure_plate",
+                "exposed_copper_pressure_plate",
+                "weathered_copper_pressure_plate",
+                "oxidized_copper_pressure_plate",
+                "waxed_copper_pressure_plate",
+                "waxed_exposed_copper_pressure_plate",
+                "waxed_weathered_copper_pressure_plate",
+                "waxed_oxidized_copper_pressure_plate").contains(id)) tags.add("mineable/pickaxe");
+        if (Set.of(
+                "lapis_stairs",
+                "lapis_slab",
+                "lapis_wall",
+                "lapis_bricks",
+                "lapis_brick_stairs",
+                "lapis_brick_slab",
+                "lapis_brick_wall",
+                "lapis_tiles",
+                "lapis_tile_stairs",
+                "lapis_tile_slab",
+                "lapis_tile_wall",
+                "exposed_iron_block",
+                "weathered_iron_block",
+                "oxidized_iron_block",
+                "waxed_iron_block",
+                "waxed_exposed_iron_block",
+                "waxed_weathered_iron_block",
+                "waxed_oxidized_iron_block",
+                "iron_grate",
+                "exposed_iron_grate",
+                "weathered_iron_grate",
+                "oxidized_iron_grate",
+                "waxed_iron_grate",
+                "waxed_exposed_iron_grate",
+                "waxed_weathered_iron_grate",
+                "waxed_oxidized_iron_grate",
+                "copper_pressure_plate",
+                "exposed_copper_pressure_plate",
+                "weathered_copper_pressure_plate",
+                "oxidized_copper_pressure_plate",
+                "waxed_copper_pressure_plate",
+                "waxed_exposed_copper_pressure_plate",
+                "waxed_weathered_copper_pressure_plate",
+                "waxed_oxidized_copper_pressure_plate").contains(id)) tags.add("needs_stone_tool");
+        if (Set.of(
+                "cut_gold",
+                "cut_gold_slab",
+                "chiseled_gold",
+                "cut_rosegold",
+                "cut_rosegold_slab",
+                "chiseled_rosegold").contains(id)) tags.add("needs_iron_tool");
+        if (Set.of(
+                "gold_bars",
+                "rosegold_bars",
+                "exposed_iron_bars",
+                "weathered_iron_bars",
+                "oxidized_iron_bars",
+                "waxed_iron_bars",
+                "waxed_exposed_iron_bars",
+                "waxed_weathered_iron_bars",
+                "waxed_oxidized_iron_bars").contains(id)) tags.add("bars");
+        if (Set.of(
+                "gold_chain",
+                "rosegold_chain",
+                "exposed_iron_chain",
+                "weathered_iron_chain",
+                "oxidized_iron_chain",
+                "waxed_iron_chain",
+                "waxed_exposed_iron_chain",
+                "waxed_weathered_iron_chain",
+                "waxed_oxidized_iron_chain").contains(id)) tags.add("chains");
+        if (Set.of(
+                "gold_door",
+                "rosegold_door",
+                "exposed_iron_door",
+                "weathered_iron_door",
+                "oxidized_iron_door",
+                "waxed_iron_door",
+                "waxed_exposed_iron_door",
+                "waxed_weathered_iron_door",
+                "waxed_oxidized_iron_door").contains(id)) tags.add("doors");
+        if (Set.of(
+                "gold_trapdoor",
+                "rosegold_trapdoor",
+                "exposed_iron_trapdoor",
+                "weathered_iron_trapdoor",
+                "oxidized_iron_trapdoor",
+                "waxed_iron_trapdoor",
+                "waxed_exposed_iron_trapdoor",
+                "waxed_weathered_iron_trapdoor",
+                "waxed_oxidized_iron_trapdoor").contains(id)) tags.add("trapdoors");
+        if (Set.of(
+                "gold_lantern",
+                "rosegold_lantern").contains(id)) tags.add("lanterns");
+        if (Set.of(
+                "exposed_iron_block",
+                "weathered_iron_block",
+                "oxidized_iron_block",
+                "waxed_iron_block",
+                "waxed_exposed_iron_block",
+                "waxed_weathered_iron_block",
+                "waxed_oxidized_iron_block").contains(id)) tags.add("beacon_base_blocks");
+        if (Set.of(
+                "exposed_iron_pressure_plate",
+                "weathered_iron_pressure_plate",
+                "oxidized_iron_pressure_plate",
+                "waxed_iron_pressure_plate",
+                "waxed_exposed_iron_pressure_plate",
+                "waxed_weathered_iron_pressure_plate",
+                "waxed_oxidized_iron_pressure_plate",
+                "copper_pressure_plate",
+                "exposed_copper_pressure_plate",
+                "weathered_copper_pressure_plate",
+                "oxidized_copper_pressure_plate",
+                "waxed_copper_pressure_plate",
+                "waxed_exposed_copper_pressure_plate",
+                "waxed_weathered_copper_pressure_plate",
+                "waxed_oxidized_copper_pressure_plate").contains(id)) tags.add("pressure_plates");
+
         if (id.endsWith("_slab")) tags.add("slabs");
         if (id.endsWith("_stairs")) tags.add("stairs");
         if (id.endsWith("_wall")) tags.add("walls");
@@ -74,12 +385,12 @@ public final class SpecialResourcesProvider implements DataProvider {
         return tags;
     }
     public static List<String> itemTags(String id) {
-        return blockTags(id).stream().filter(s -> Set.of("slabs","stairs","walls","doors","trapdoors","rails").contains(s)).toList();
+        return blockTags(id).stream().filter(s -> Set.of("slabs","stairs","walls","doors","trapdoors","rails","bars","chains","lanterns").contains(s)).toList();
     }
     @Override public CompletableFuture<?> run(CachedOutput cache) {
         this.cache = cache;
         writes.clear(); paths.clear();
-        singleModels(); singleLoot();
+        singleModels(); singleLoot(); metalModels();
         for (String type : ModBlocks.CORAL_NAMES) { coralModels(type); coralLoot(type); }
         for (String id : List.of("copper_rail","exposed_copper_rail","weathered_copper_rail","oxidized_copper_rail")) railModels(id);
         for (DyeColor color : DyeColor.values()) {
@@ -108,6 +419,182 @@ public final class SpecialResourcesProvider implements DataProvider {
         if (!paths.add(path)) throw new IllegalStateException("Duplicate datagen path: " + path);
         writes.add(DataProvider.saveStable(cache, JsonParser.parseString(json), root.resolve(path)));
     }
+
+    // Waxed variants have separate states and drops but share the unwaxed models.
+    private void metalModels() {
+        for (String id : List.of(
+                "gold_bars",
+                "rosegold_bars",
+                "exposed_iron_bars",
+                "weathered_iron_bars",
+                "oxidized_iron_bars",
+                "waxed_iron_bars",
+                "waxed_exposed_iron_bars",
+                "waxed_weathered_iron_bars",
+                "waxed_oxidized_iron_bars")) metalModel(id, "bars");
+        for (String id : List.of(
+                "gold_chain",
+                "rosegold_chain",
+                "exposed_iron_chain",
+                "weathered_iron_chain",
+                "oxidized_iron_chain",
+                "waxed_iron_chain",
+                "waxed_exposed_iron_chain",
+                "waxed_weathered_iron_chain",
+                "waxed_oxidized_iron_chain")) metalModel(id, "chain");
+        for (String id : List.of(
+                "gold_door",
+                "rosegold_door",
+                "exposed_iron_door",
+                "weathered_iron_door",
+                "oxidized_iron_door",
+                "waxed_iron_door",
+                "waxed_exposed_iron_door",
+                "waxed_weathered_iron_door",
+                "waxed_oxidized_iron_door")) metalModel(id, "door");
+        for (String id : List.of(
+                "gold_trapdoor",
+                "rosegold_trapdoor",
+                "exposed_iron_trapdoor",
+                "weathered_iron_trapdoor",
+                "oxidized_iron_trapdoor",
+                "waxed_iron_trapdoor",
+                "waxed_exposed_iron_trapdoor",
+                "waxed_weathered_iron_trapdoor",
+                "waxed_oxidized_iron_trapdoor")) metalModel(id, "trapdoor");
+        for (String id : List.of(
+                "iron_grate",
+                "exposed_iron_grate",
+                "weathered_iron_grate",
+                "oxidized_iron_grate",
+                "waxed_iron_grate",
+                "waxed_exposed_iron_grate",
+                "waxed_weathered_iron_grate",
+                "waxed_oxidized_iron_grate")) metalModel(id, "grate");
+        for (String id : List.of(
+                "exposed_iron_block",
+                "weathered_iron_block",
+                "oxidized_iron_block",
+                "waxed_iron_block",
+                "waxed_exposed_iron_block",
+                "waxed_weathered_iron_block",
+                "waxed_oxidized_iron_block")) metalModel(id, "block");
+        for (String id : List.of(
+                "gold_lantern",
+                "rosegold_lantern")) metalModel(id, "lantern");
+        for (String id : List.of(
+                "exposed_iron_pressure_plate",
+                "weathered_iron_pressure_plate",
+                "oxidized_iron_pressure_plate",
+                "waxed_iron_pressure_plate",
+                "waxed_exposed_iron_pressure_plate",
+                "waxed_weathered_iron_pressure_plate",
+                "waxed_oxidized_iron_pressure_plate",
+                "copper_pressure_plate",
+                "exposed_copper_pressure_plate",
+                "weathered_copper_pressure_plate",
+                "oxidized_copper_pressure_plate",
+                "waxed_copper_pressure_plate",
+                "waxed_exposed_copper_pressure_plate",
+                "waxed_weathered_copper_pressure_plate",
+                "waxed_oxidized_copper_pressure_plate")) metalModel(id, "pressure_plate");
+    }
+
+    private void metalModel(String id, String kind) {
+        boolean waxed = id.startsWith("waxed_");
+        String base = waxed ? id.substring(6) : id;
+        String modelNamespace = "vanillaadditions:";
+        if (waxed && base.startsWith("iron_") && !base.equals("iron_grate")) {
+            modelNamespace = "minecraft:";
+            if (base.equals("iron_pressure_plate")) base = "heavy_weighted_pressure_plate";
+        }
+        String plate = "minecraft:block/iron_block";
+        if (base.endsWith("_pressure_plate")) {
+            String metal = base.substring(0, base.length() - "_pressure_plate".length());
+            if (metal.endsWith("copper")) plate = "minecraft:block/" + (metal.equals("copper") ? "copper_block" : metal);
+            else if (!metal.equals("iron")) plate = "vanillaadditions:block/" + metal + "_block";
+        }
+        switch (kind) {
+            case "bars" -> {
+                emit(ASSETS + "blockstates/@ID@.json", "{\"multipart\":[{\"apply\":{\"model\":\"@NS@block/@BASE@_post_ends\"}},{\"apply\":{\"model\":\"@NS@block/@BASE@_post\"},\"when\":{\"east\":\"false\",\"north\":\"false\",\"south\":\"false\",\"west\":\"false\"}},{\"apply\":{\"model\":\"@NS@block/@BASE@_cap\"},\"when\":{\"east\":\"false\",\"north\":\"true\",\"south\":\"false\",\"west\":\"false\"}},{\"apply\":{\"model\":\"@NS@block/@BASE@_cap\",\"y\":90},\"when\":{\"east\":\"true\",\"north\":\"false\",\"south\":\"false\",\"west\":\"false\"}},{\"apply\":{\"model\":\"@NS@block/@BASE@_cap_alt\"},\"when\":{\"east\":\"false\",\"north\":\"false\",\"south\":\"true\",\"west\":\"false\"}},{\"apply\":{\"model\":\"@NS@block/@BASE@_cap_alt\",\"y\":90},\"when\":{\"east\":\"false\",\"north\":\"false\",\"south\":\"false\",\"west\":\"true\"}},{\"apply\":{\"model\":\"@NS@block/@BASE@_side\"},\"when\":{\"north\":\"true\"}},{\"apply\":{\"model\":\"@NS@block/@BASE@_side\",\"y\":90},\"when\":{\"east\":\"true\"}},{\"apply\":{\"model\":\"@NS@block/@BASE@_side_alt\"},\"when\":{\"south\":\"true\"}},{\"apply\":{\"model\":\"@NS@block/@BASE@_side_alt\",\"y\":90},\"when\":{\"west\":\"true\"}}]}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                emit(ASSETS + "items/@ID@.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"@NS@item/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                if (!waxed) {
+                    emit(ASSETS + "models/block/@BASE@_cap.json", "{\"parent\":\"minecraft:block/template_bars_cap\",\"textures\":{\"bars\":\"@NS@block/@BASE@\",\"edge\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_cap_alt.json", "{\"parent\":\"minecraft:block/template_bars_cap_alt\",\"textures\":{\"bars\":\"@NS@block/@BASE@\",\"edge\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_post.json", "{\"parent\":\"minecraft:block/template_bars_post\",\"textures\":{\"bars\":\"@NS@block/@BASE@\",\"edge\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_post_ends.json", "{\"parent\":\"minecraft:block/template_bars_post_ends\",\"textures\":{\"bars\":\"@NS@block/@BASE@\",\"edge\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_side.json", "{\"parent\":\"minecraft:block/template_bars_side\",\"textures\":{\"bars\":\"@NS@block/@BASE@\",\"edge\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_side_alt.json", "{\"parent\":\"minecraft:block/template_bars_side_alt\",\"textures\":{\"bars\":\"@NS@block/@BASE@\",\"edge\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/item/@BASE@.json", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                }
+            }
+            case "chain" -> {
+                emit(ASSETS + "blockstates/@ID@.json", "{\"variants\":{\"axis=x\":{\"model\":\"@NS@block/@BASE@\",\"x\":90,\"y\":90},\"axis=y\":{\"model\":\"@NS@block/@BASE@\"},\"axis=z\":{\"model\":\"@NS@block/@BASE@\",\"x\":90}}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                emit(ASSETS + "items/@ID@.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"@NS@item/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                if (!waxed) {
+                    emit(ASSETS + "models/block/@BASE@.json", "{\"parent\":\"minecraft:block/template_chain\",\"textures\":{\"texture\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/item/@BASE@.json", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"@NS@item/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                }
+            }
+            case "door" -> {
+                emit(ASSETS + "blockstates/@ID@.json", "{\"variants\":{\"facing=east,half=lower,hinge=left,open=false\":{\"model\":\"@NS@block/@BASE@_bottom_left\"},\"facing=east,half=lower,hinge=left,open=true\":{\"model\":\"@NS@block/@BASE@_bottom_left_open\",\"y\":90},\"facing=east,half=lower,hinge=right,open=false\":{\"model\":\"@NS@block/@BASE@_bottom_right\"},\"facing=east,half=lower,hinge=right,open=true\":{\"model\":\"@NS@block/@BASE@_bottom_right_open\",\"y\":270},\"facing=east,half=upper,hinge=left,open=false\":{\"model\":\"@NS@block/@BASE@_top_left\"},\"facing=east,half=upper,hinge=left,open=true\":{\"model\":\"@NS@block/@BASE@_top_left_open\",\"y\":90},\"facing=east,half=upper,hinge=right,open=false\":{\"model\":\"@NS@block/@BASE@_top_right\"},\"facing=east,half=upper,hinge=right,open=true\":{\"model\":\"@NS@block/@BASE@_top_right_open\",\"y\":270},\"facing=north,half=lower,hinge=left,open=false\":{\"model\":\"@NS@block/@BASE@_bottom_left\",\"y\":270},\"facing=north,half=lower,hinge=left,open=true\":{\"model\":\"@NS@block/@BASE@_bottom_left_open\"},\"facing=north,half=lower,hinge=right,open=false\":{\"model\":\"@NS@block/@BASE@_bottom_right\",\"y\":270},\"facing=north,half=lower,hinge=right,open=true\":{\"model\":\"@NS@block/@BASE@_bottom_right_open\",\"y\":180},\"facing=north,half=upper,hinge=left,open=false\":{\"model\":\"@NS@block/@BASE@_top_left\",\"y\":270},\"facing=north,half=upper,hinge=left,open=true\":{\"model\":\"@NS@block/@BASE@_top_left_open\"},\"facing=north,half=upper,hinge=right,open=false\":{\"model\":\"@NS@block/@BASE@_top_right\",\"y\":270},\"facing=north,half=upper,hinge=right,open=true\":{\"model\":\"@NS@block/@BASE@_top_right_open\",\"y\":180},\"facing=south,half=lower,hinge=left,open=false\":{\"model\":\"@NS@block/@BASE@_bottom_left\",\"y\":90},\"facing=south,half=lower,hinge=left,open=true\":{\"model\":\"@NS@block/@BASE@_bottom_left_open\",\"y\":180},\"facing=south,half=lower,hinge=right,open=false\":{\"model\":\"@NS@block/@BASE@_bottom_right\",\"y\":90},\"facing=south,half=lower,hinge=right,open=true\":{\"model\":\"@NS@block/@BASE@_bottom_right_open\"},\"facing=south,half=upper,hinge=left,open=false\":{\"model\":\"@NS@block/@BASE@_top_left\",\"y\":90},\"facing=south,half=upper,hinge=left,open=true\":{\"model\":\"@NS@block/@BASE@_top_left_open\",\"y\":180},\"facing=south,half=upper,hinge=right,open=false\":{\"model\":\"@NS@block/@BASE@_top_right\",\"y\":90},\"facing=south,half=upper,hinge=right,open=true\":{\"model\":\"@NS@block/@BASE@_top_right_open\"},\"facing=west,half=lower,hinge=left,open=false\":{\"model\":\"@NS@block/@BASE@_bottom_left\",\"y\":180},\"facing=west,half=lower,hinge=left,open=true\":{\"model\":\"@NS@block/@BASE@_bottom_left_open\",\"y\":270},\"facing=west,half=lower,hinge=right,open=false\":{\"model\":\"@NS@block/@BASE@_bottom_right\",\"y\":180},\"facing=west,half=lower,hinge=right,open=true\":{\"model\":\"@NS@block/@BASE@_bottom_right_open\",\"y\":90},\"facing=west,half=upper,hinge=left,open=false\":{\"model\":\"@NS@block/@BASE@_top_left\",\"y\":180},\"facing=west,half=upper,hinge=left,open=true\":{\"model\":\"@NS@block/@BASE@_top_left_open\",\"y\":270},\"facing=west,half=upper,hinge=right,open=false\":{\"model\":\"@NS@block/@BASE@_top_right\",\"y\":180},\"facing=west,half=upper,hinge=right,open=true\":{\"model\":\"@NS@block/@BASE@_top_right_open\",\"y\":90}}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                emit(ASSETS + "items/@ID@.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"@NS@item/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                if (!waxed) {
+                    emit(ASSETS + "models/block/@BASE@_bottom_left.json", "{\"parent\":\"minecraft:block/door_bottom_left\",\"textures\":{\"top\":\"@NS@block/@BASE@_top\",\"bottom\":\"@NS@block/@BASE@_bottom\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_bottom_left_open.json", "{\"parent\":\"minecraft:block/door_bottom_left_open\",\"textures\":{\"top\":\"@NS@block/@BASE@_top\",\"bottom\":\"@NS@block/@BASE@_bottom\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_bottom_right.json", "{\"parent\":\"minecraft:block/door_bottom_right\",\"textures\":{\"top\":\"@NS@block/@BASE@_top\",\"bottom\":\"@NS@block/@BASE@_bottom\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_bottom_right_open.json", "{\"parent\":\"minecraft:block/door_bottom_right_open\",\"textures\":{\"top\":\"@NS@block/@BASE@_top\",\"bottom\":\"@NS@block/@BASE@_bottom\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_top_left.json", "{\"parent\":\"minecraft:block/door_top_left\",\"textures\":{\"top\":\"@NS@block/@BASE@_top\",\"bottom\":\"@NS@block/@BASE@_bottom\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_top_left_open.json", "{\"parent\":\"minecraft:block/door_top_left_open\",\"textures\":{\"top\":\"@NS@block/@BASE@_top\",\"bottom\":\"@NS@block/@BASE@_bottom\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_top_right.json", "{\"parent\":\"minecraft:block/door_top_right\",\"textures\":{\"top\":\"@NS@block/@BASE@_top\",\"bottom\":\"@NS@block/@BASE@_bottom\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_top_right_open.json", "{\"parent\":\"minecraft:block/door_top_right_open\",\"textures\":{\"top\":\"@NS@block/@BASE@_top\",\"bottom\":\"@NS@block/@BASE@_bottom\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/item/@BASE@.json", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"@NS@item/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                }
+            }
+            case "trapdoor" -> {
+                emit(ASSETS + "blockstates/@ID@.json", "{\"variants\":{\"facing=east,half=bottom,open=false\":{\"model\":\"@NS@block/@BASE@_bottom\"},\"facing=east,half=bottom,open=true\":{\"model\":\"@NS@block/@BASE@_open\",\"y\":90},\"facing=east,half=top,open=false\":{\"model\":\"@NS@block/@BASE@_top\"},\"facing=east,half=top,open=true\":{\"model\":\"@NS@block/@BASE@_open\",\"y\":90},\"facing=north,half=bottom,open=false\":{\"model\":\"@NS@block/@BASE@_bottom\"},\"facing=north,half=bottom,open=true\":{\"model\":\"@NS@block/@BASE@_open\"},\"facing=north,half=top,open=false\":{\"model\":\"@NS@block/@BASE@_top\"},\"facing=north,half=top,open=true\":{\"model\":\"@NS@block/@BASE@_open\"},\"facing=south,half=bottom,open=false\":{\"model\":\"@NS@block/@BASE@_bottom\"},\"facing=south,half=bottom,open=true\":{\"model\":\"@NS@block/@BASE@_open\",\"y\":180},\"facing=south,half=top,open=false\":{\"model\":\"@NS@block/@BASE@_top\"},\"facing=south,half=top,open=true\":{\"model\":\"@NS@block/@BASE@_open\",\"y\":180},\"facing=west,half=bottom,open=false\":{\"model\":\"@NS@block/@BASE@_bottom\"},\"facing=west,half=bottom,open=true\":{\"model\":\"@NS@block/@BASE@_open\",\"y\":270},\"facing=west,half=top,open=false\":{\"model\":\"@NS@block/@BASE@_top\"},\"facing=west,half=top,open=true\":{\"model\":\"@NS@block/@BASE@_open\",\"y\":270}}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                emit(ASSETS + "items/@ID@.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"@NS@block/@BASE@_bottom\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                if (!waxed) {
+                    emit(ASSETS + "models/block/@BASE@_bottom.json", "{\"parent\":\"minecraft:block/template_trapdoor_bottom\",\"textures\":{\"texture\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_top.json", "{\"parent\":\"minecraft:block/template_trapdoor_top\",\"textures\":{\"texture\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_open.json", "{\"parent\":\"minecraft:block/template_trapdoor_open\",\"textures\":{\"texture\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                }
+            }
+            case "grate" -> {
+                emit(ASSETS + "blockstates/@ID@.json", "{\"variants\":{\"\":{\"model\":\"@NS@block/@BASE@\"}}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                emit(ASSETS + "items/@ID@.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                if (!waxed) {
+                    emit(ASSETS + "models/block/@BASE@.json", "{\"parent\":\"minecraft:block/cube_all\",\"textures\":{\"all\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                }
+            }
+            case "block" -> {
+                emit(ASSETS + "blockstates/@ID@.json", "{\"variants\":{\"\":{\"model\":\"@NS@block/@BASE@\"}}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                emit(ASSETS + "items/@ID@.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                if (!waxed) {
+                    emit(ASSETS + "models/block/@BASE@.json", "{\"parent\":\"minecraft:block/cube_all\",\"textures\":{\"all\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                }
+            }
+            case "lantern" -> {
+                emit(ASSETS + "blockstates/@ID@.json", "{\"variants\":{\"hanging=false\":{\"model\":\"@NS@block/@BASE@\"},\"hanging=true\":{\"model\":\"@NS@block/@BASE@_hanging\"}}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                emit(ASSETS + "items/@ID@.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"@NS@item/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                if (!waxed) {
+                    emit(ASSETS + "models/block/@BASE@.json", "{\"parent\":\"minecraft:block/template_lantern\",\"textures\":{\"lantern\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_hanging.json", "{\"parent\":\"minecraft:block/template_hanging_lantern\",\"textures\":{\"lantern\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/item/@BASE@.json", "{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"@NS@item/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                }
+            }
+            case "pressure_plate" -> {
+                emit(ASSETS + "blockstates/@ID@.json", "{\"variants\":{\"power=0\":{\"model\":\"@NS@block/@BASE@\"},\"power=1\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=10\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=11\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=12\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=13\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=14\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=15\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=2\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=3\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=4\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=5\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=6\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=7\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=8\":{\"model\":\"@NS@block/@BASE@_down\"},\"power=9\":{\"model\":\"@NS@block/@BASE@_down\"}}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                emit(ASSETS + "items/@ID@.json", "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"@NS@block/@BASE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                if (!waxed) {
+                    emit(ASSETS + "models/block/@BASE@.json", "{\"parent\":\"minecraft:block/pressure_plate_up\",\"textures\":{\"texture\":\"@PLATE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                    emit(ASSETS + "models/block/@BASE@_down.json", "{\"parent\":\"minecraft:block/pressure_plate_down\",\"textures\":{\"texture\":\"@PLATE@\"}}", "@NS@", modelNamespace, "@ID@", id, "@BASE@", base, "@PLATE@", plate);
+                }
+            }
+            default -> throw new IllegalArgumentException(kind);
+        }
+    }
+
     private void singleModels() {
         emit("assets/vanillaadditions/blockstates/chocolate.json", "{\"variants\":{\"\":{\"model\":\"vanillaadditions:block/chocolate\"}}}");
         emit("assets/vanillaadditions/blockstates/cooked_turkey.json", "{\"variants\":{\"bites=0,facing=north\":{\"model\":\"vanillaadditions:block/cooked_turkey\",\"y\":0},\"bites=1,facing=north\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage1\",\"y\":0},\"bites=2,facing=north\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage2\",\"y\":0},\"bites=3,facing=north\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage3\",\"y\":0},\"bites=4,facing=north\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage4\",\"y\":0},\"bites=0,facing=east\":{\"model\":\"vanillaadditions:block/cooked_turkey\",\"y\":90},\"bites=1,facing=east\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage1\",\"y\":90},\"bites=2,facing=east\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage2\",\"y\":90},\"bites=3,facing=east\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage3\",\"y\":90},\"bites=4,facing=east\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage4\",\"y\":90},\"bites=0,facing=south\":{\"model\":\"vanillaadditions:block/cooked_turkey\",\"y\":180},\"bites=1,facing=south\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage1\",\"y\":180},\"bites=2,facing=south\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage2\",\"y\":180},\"bites=3,facing=south\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage3\",\"y\":180},\"bites=4,facing=south\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage4\",\"y\":180},\"bites=0,facing=west\":{\"model\":\"vanillaadditions:block/cooked_turkey\",\"y\":270},\"bites=1,facing=west\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage1\",\"y\":270},\"bites=2,facing=west\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage2\",\"y\":270},\"bites=3,facing=west\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage3\",\"y\":270},\"bites=4,facing=west\":{\"model\":\"vanillaadditions:block/cooked_turkey_stage4\",\"y\":270}}}");

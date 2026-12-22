@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "vanillaadditions:vertical_slab/vanillaadditions/packed_mud_slab"
+  ],
+  "result": {
+    "id": "vanillaadditions:packed_mud_slab"
+  }
+}

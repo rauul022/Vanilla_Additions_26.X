@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/angler_pottery_sherd",
+    "layer1": "vanillaadditions:item/gilded/angler_mask"
+  }
+}

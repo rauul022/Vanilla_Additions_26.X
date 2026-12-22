@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:morion_block",
+  "result": {
+    "id": "vanillaadditions:morion_bricks"
+  }
+}

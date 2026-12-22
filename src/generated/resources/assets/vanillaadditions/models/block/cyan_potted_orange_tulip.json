@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_orange_tulip",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/cyan_flower_pot",
+    "particle": "vanillaadditions:block/cyan_flower_pot"
+  }
+}

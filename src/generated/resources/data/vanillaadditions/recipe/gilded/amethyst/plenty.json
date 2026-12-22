@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:plenty_pottery_sherd",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/amethyst/plenty",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/amethyst/plenty"
+    },
+    "id": "minecraft:plenty_pottery_sherd"
+  }
+}

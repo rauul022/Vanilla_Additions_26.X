@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_acacia_sapling",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/black_flower_pot",
+    "particle": "vanillaadditions:block/black_flower_pot"
+  }
+}

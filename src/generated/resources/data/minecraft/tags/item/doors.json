@@ -1,0 +1,14 @@
+{
+  "values": [
+    "vanillaadditions:lead_door",
+    "vanillaadditions:gold_door",
+    "vanillaadditions:rosegold_door",
+    "vanillaadditions:exposed_iron_door",
+    "vanillaadditions:weathered_iron_door",
+    "vanillaadditions:oxidized_iron_door",
+    "vanillaadditions:waxed_iron_door",
+    "vanillaadditions:waxed_exposed_iron_door",
+    "vanillaadditions:waxed_weathered_iron_door",
+    "vanillaadditions:waxed_oxidized_iron_door"
+  ]
+}

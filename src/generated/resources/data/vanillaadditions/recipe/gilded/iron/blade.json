@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:blade_pottery_sherd",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/iron/blade",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/iron/blade"
+    },
+    "id": "minecraft:blade_pottery_sherd"
+  }
+}

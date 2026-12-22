@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:danger_pottery_sherd",
+    "minecraft:emerald"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/emerald/danger",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/emerald/danger"
+    },
+    "id": "minecraft:danger_pottery_sherd"
+  }
+}

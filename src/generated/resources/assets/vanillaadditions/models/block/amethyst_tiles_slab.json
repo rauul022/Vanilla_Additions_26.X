@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "vanillaadditions:block/amethyst_tiles",
+    "side": "vanillaadditions:block/amethyst_tiles",
+    "top": "vanillaadditions:block/amethyst_tiles"
+  }
+}

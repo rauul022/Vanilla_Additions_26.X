@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "vanillaadditions:cut_rosegold_slab"
+  },
+  "pattern": [
+    "A",
+    "A"
+  ],
+  "result": {
+    "id": "vanillaadditions:chiseled_rosegold"
+  }
+}

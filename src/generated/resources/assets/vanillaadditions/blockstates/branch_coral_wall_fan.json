@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "vanillaadditions:block/branch_coral_wall_fan",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "vanillaadditions:block/branch_coral_wall_fan",
+      "y": 0
+    },
+    "facing=south": {
+      "model": "vanillaadditions:block/branch_coral_wall_fan",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vanillaadditions:block/branch_coral_wall_fan",
+      "y": 270
+    }
+  }
+}

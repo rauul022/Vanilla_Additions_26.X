@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vanillaadditions:block/cut_rosegold_slab"
+    },
+    "type=double": {
+      "model": "vanillaadditions:block/cut_rosegold"
+    },
+    "type=top": {
+      "model": "vanillaadditions:block/cut_rosegold_slab_top"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:heart_pottery_sherd",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/lapis/heart",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/lapis/heart"
+    },
+    "id": "minecraft:heart_pottery_sherd"
+  }
+}

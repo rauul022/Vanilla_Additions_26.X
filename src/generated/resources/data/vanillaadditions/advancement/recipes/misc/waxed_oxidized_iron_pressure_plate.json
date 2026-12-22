@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_oxidized_iron_pressure_plate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:oxidized_iron_pressure_plate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:waxed_oxidized_iron_pressure_plate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_oxidized_iron_pressure_plate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:waxed_oxidized_iron_pressure_plate"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_torchflower",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/pink_flower_pot",
+    "particle": "vanillaadditions:block/pink_flower_pot"
+  }
+}

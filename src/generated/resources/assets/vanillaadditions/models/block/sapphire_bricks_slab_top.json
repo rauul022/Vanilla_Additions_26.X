@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "vanillaadditions:block/sapphire_bricks",
+    "side": "vanillaadditions:block/sapphire_bricks",
+    "top": "vanillaadditions:block/sapphire_bricks"
+  }
+}

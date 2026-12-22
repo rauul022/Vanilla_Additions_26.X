@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "vanillaadditions:block/lapis_tiles",
+    "side": "vanillaadditions:block/lapis_tiles",
+    "top": "vanillaadditions:block/lapis_tiles"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "vanillaadditions:block/rosegold_lantern"
+    },
+    "hanging=true": {
+      "model": "vanillaadditions:block/rosegold_lantern_hanging"
+    }
+  }
+}

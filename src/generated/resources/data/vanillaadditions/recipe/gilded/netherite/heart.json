@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:heart_pottery_sherd",
+    "minecraft:netherite_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/netherite/heart",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/netherite/heart"
+    },
+    "id": "minecraft:heart_pottery_sherd"
+  }
+}

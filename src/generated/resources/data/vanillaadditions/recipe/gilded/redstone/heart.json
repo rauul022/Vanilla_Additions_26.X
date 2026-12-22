@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:heart_pottery_sherd",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/redstone/heart",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/redstone/heart"
+    },
+    "id": "minecraft:heart_pottery_sherd"
+  }
+}

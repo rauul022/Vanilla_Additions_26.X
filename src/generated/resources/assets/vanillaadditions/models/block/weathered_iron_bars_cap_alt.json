@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_cap_alt",
+  "textures": {
+    "bars": "vanillaadditions:block/weathered_iron_bars",
+    "edge": "vanillaadditions:block/weathered_iron_bars"
+  }
+}

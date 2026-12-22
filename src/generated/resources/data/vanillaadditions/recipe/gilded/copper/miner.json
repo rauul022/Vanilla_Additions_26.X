@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:miner_pottery_sherd",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/copper/miner",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/copper/miner"
+    },
+    "id": "minecraft:miner_pottery_sherd"
+  }
+}

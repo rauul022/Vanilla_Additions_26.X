@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/coral_wall_fan",
+  "textures": {
+    "fan": "vanillaadditions:block/rock_coral_fan"
+  }
+}

@@ -13,6 +13,13 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterials;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.component.Consumables;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -20,7 +27,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import com.ragon.vanillaadditions.item.custom.CapturedMobBucketItem;
 import com.ragon.vanillaadditions.item.custom.ChocolateBucketItem;
 import com.ragon.vanillaadditions.item.custom.MusicalInstrumentItem;
-import net.minecraft.world.entity.EntityType;
+
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.function.Function;
@@ -324,6 +331,37 @@ public class ModItems {
     }
     public static final DeferredItem<Item> RAW_ROSEGOLD = registerResourceItem("raw_rosegold", Item::new);
     public static final DeferredItem<Item> ROSEGOLD_INGOT = registerResourceItem("rosegold_ingot", Item::new);
+
+    private static ArmorMaterial rosegoldArmor() {
+        var gold = ArmorMaterials.GOLD;
+        return new ArmorMaterial(gold.durability(), gold.defense(), gold.enchantmentValue(),
+                gold.equipSound(), gold.toughness(), gold.knockbackResistance(),
+                TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(VanillaAdditions.MOD_ID, "repairs_rosegold_armor")),
+                ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(VanillaAdditions.MOD_ID, "rosegold")));
+    }
+    public static final DeferredItem<Item> ROSEGOLD_NUGGET =
+            registerResourceItem("rosegold_nugget", p -> new Item(p));
+    public static final DeferredItem<Item> ROSEGOLD_HORSE_ARMOR =
+            registerResourceItem("rosegold_horse_armor", p -> new Item(p.horseArmor(rosegoldArmor())));
+    public static final DeferredItem<Item> ROSEGOLD_NAUTILUS_ARMOR =
+            registerResourceItem("rosegold_nautilus_armor", p -> new Item(p.nautilusArmor(rosegoldArmor())));
+    public static final DeferredItem<Item> ROSEGOLD_APPLE =
+            registerResourceItem("rosegold_apple", p -> new Item(p.food(Foods.GOLDEN_APPLE, Consumables.GOLDEN_APPLE)));
+    public static final DeferredItem<Item> ROSEGOLD_CARROT =
+            registerResourceItem("rosegold_carrot", p -> new Item(p.food(Foods.GOLDEN_CARROT)));
+    public static final DeferredItem<Item> STONE_HAMMER =
+            registerResourceItem("stone_hammer", p -> new Item(p.pickaxe(ToolMaterial.STONE, 1.0F, -2.8F)));
+    public static final DeferredItem<Item> COPPER_HAMMER =
+            registerResourceItem("copper_hammer", p -> new Item(p.pickaxe(ToolMaterial.COPPER, 1.0F, -2.8F)));
+    public static final DeferredItem<Item> IRON_HAMMER =
+            registerResourceItem("iron_hammer", p -> new Item(p.pickaxe(ToolMaterial.IRON, 1.0F, -2.8F)));
+    public static final DeferredItem<Item> GOLD_HAMMER =
+            registerResourceItem("gold_hammer", p -> new Item(p.pickaxe(ToolMaterial.GOLD, 1.0F, -2.8F)));
+    public static final DeferredItem<Item> DIAMOND_HAMMER =
+            registerResourceItem("diamond_hammer", p -> new Item(p.pickaxe(ToolMaterial.DIAMOND, 1.0F, -2.8F)));
+    public static final DeferredItem<Item> NETHERITE_HAMMER =
+            registerResourceItem("netherite_hammer", p -> new Item(p.pickaxe(ToolMaterial.NETHERITE, 1.0F, -2.8F).fireResistant()));
+
     public static final DeferredItem<Item> RAW_STEEL = registerResourceItem("raw_steel", Item::new);
     public static final DeferredItem<Item> STEEL_INGOT = registerResourceItem("steel_ingot", Item::new);
     public static final DeferredItem<Item> CHEESE_WHEEL = registerResourceItem("cheese_wheel", Item::new);

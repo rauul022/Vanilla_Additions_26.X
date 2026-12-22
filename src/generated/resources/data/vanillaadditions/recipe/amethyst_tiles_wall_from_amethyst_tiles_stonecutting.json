@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:amethyst_tiles",
+  "result": {
+    "id": "vanillaadditions:amethyst_tiles_wall"
+  }
+}

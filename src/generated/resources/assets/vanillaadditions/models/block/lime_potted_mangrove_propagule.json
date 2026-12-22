@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/potted_mangrove_propagule",
+  "textures": {
+    "flowerpot": "vanillaadditions:block/lime_flower_pot",
+    "particle": "vanillaadditions:block/lime_flower_pot"
+  }
+}

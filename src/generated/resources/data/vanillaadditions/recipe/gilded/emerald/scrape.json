@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:scrape_pottery_sherd",
+    "minecraft:emerald"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/emerald/scrape",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/emerald/scrape"
+    },
+    "id": "minecraft:scrape_pottery_sherd"
+  }
+}

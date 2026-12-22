@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_oxidized_iron_grate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:oxidized_iron_grate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:waxed_oxidized_iron_grate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_oxidized_iron_grate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:waxed_oxidized_iron_grate"
+    ]
+  }
+}

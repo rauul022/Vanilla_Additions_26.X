@@ -120,6 +120,7 @@ public class VanillaAdditions {
         NeoForge.EVENT_BUS.addListener(SignDisplayEvents::interactBlock);
         NeoForge.EVENT_BUS.addListener(PotEvents::interactBlock);
         NeoForge.EVENT_BUS.addListener(CopperRailEvents::interactBlock);
+        NeoForge.EVENT_BUS.addListener(MetalWeathering::interactBlock);
         NeoForge.EVENT_BUS.addListener(FluidBucketEvents::interactBlock);
         NeoForge.EVENT_BUS.addListener(MobBucketEvents::interactMob);
         NeoForge.EVENT_BUS.addListener(ChocolatePoolEvents::playerTick);
@@ -152,6 +153,7 @@ public class VanillaAdditions {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(MetalWeathering::initialize);
 
     }
 

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_amethyst_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:amethyst_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:amethyst_tiles_slab_from_amethyst_tiles_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_amethyst_tiles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:amethyst_tiles_slab_from_amethyst_tiles_stonecutting"
+    ]
+  }
+}

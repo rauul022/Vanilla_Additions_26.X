@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "vanillaadditions:block/dead_branch_coral_fan"
+  }
+}

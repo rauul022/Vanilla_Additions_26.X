@@ -141,6 +141,114 @@ public class ModModelProvider extends ModelProvider {
     /* CUSTOM BLOCK TEXTURE HELPER                             */
     /* ======================================================= */
 
+    private void buildingModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        blockModels.family(ModBlocks.POLISHED_END_STONE.get())
+                .stairs(ModBlocks.POLISHED_END_STONE_STAIRS.get())
+                .slab(ModBlocks.POLISHED_END_STONE_SLAB.get())
+                .wall(ModBlocks.POLISHED_END_STONE_WALL.get());
+        blockModels.family(ModBlocks.POLISHED_RESIN.get())
+                .stairs(ModBlocks.POLISHED_RESIN_STAIRS.get())
+                .slab(ModBlocks.POLISHED_RESIN_SLAB.get())
+                .wall(ModBlocks.POLISHED_RESIN_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.PURPUR_BLOCK)
+                .wall(ModBlocks.PURPUR_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.PRISMARINE_BRICKS)
+                .wall(ModBlocks.PRISMARINE_BRICK_WALL.get());
+        blockModels.new BlockFamilyProvider(TextureMapping.cube(new Material(Identifier.withDefaultNamespace("block/cut_sandstone")))
+                .put(TextureSlot.TOP, new Material(Identifier.withDefaultNamespace("block/sandstone_top")))
+                .put(TextureSlot.BOTTOM, new Material(Identifier.withDefaultNamespace("block/sandstone_top"))))
+                .stairs(ModBlocks.CUT_SANDSTONE_STAIRS.get())
+                .wall(ModBlocks.CUT_SANDSTONE_WALL.get());
+        blockModels.new BlockFamilyProvider(TextureMapping.cube(new Material(Identifier.withDefaultNamespace("block/cut_red_sandstone")))
+                        .put(TextureSlot.TOP,new Material(Identifier.withDefaultNamespace("block/red_sandstone_top")))
+                        .put(TextureSlot.BOTTOM,new Material(Identifier.withDefaultNamespace("block/red_sandstone_top"))))
+                .stairs(ModBlocks.CUT_RED_SANDSTONE_STAIRS.get())
+                .wall(ModBlocks.CUT_RED_SANDSTONE_WALL.get());
+        blockModels.new BlockFamilyProvider(TextureMapping.cube(new Material(Identifier.withDefaultNamespace("block/sandstone_top"))))
+                .wall(ModBlocks.SMOOTH_SANDSTONE_WALL.get());
+        blockModels.new BlockFamilyProvider(TextureMapping.cube(new Material(Identifier.withDefaultNamespace("block/red_sandstone_top"))))
+                .wall(ModBlocks.SMOOTH_RED_SANDSTONE_WALL.get());
+        blockModels.new BlockFamilyProvider(TextureMapping.cube(new Material(Identifier.withDefaultNamespace("block/quartz_block_bottom"))))
+                .wall(ModBlocks.SMOOTH_QUARTZ_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.QUARTZ_BRICKS)
+                .stairs(ModBlocks.QUARTZ_BRICK_STAIRS.get())
+                .slab(ModBlocks.QUARTZ_BRICK_SLAB.get())
+                .wall(ModBlocks.QUARTZ_BRICK_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.SMOOTH_BASALT)
+                .stairs(ModBlocks.SMOOTH_BASALT_STAIRS.get())
+                .slab(ModBlocks.SMOOTH_BASALT_SLAB.get())
+                .wall(ModBlocks.SMOOTH_BASALT_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.END_STONE)
+                .stairs(ModBlocks.END_STONE_STAIRS.get())
+                .slab(ModBlocks.END_STONE_SLAB.get())
+                .wall(ModBlocks.END_STONE_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.DARK_PRISMARINE)
+                .wall(ModBlocks.DARK_PRISMARINE_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.PACKED_MUD)
+                .stairs(ModBlocks.PACKED_MUD_STAIRS.get())
+                .slab(ModBlocks.PACKED_MUD_SLAB.get())
+                .wall(ModBlocks.PACKED_MUD_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.PACKED_ICE)
+                .stairs(ModBlocks.PACKED_ICE_STAIRS.get())
+                .slab(ModBlocks.PACKED_ICE_SLAB.get())
+                .wall(ModBlocks.PACKED_ICE_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.LAPIS_BLOCK)
+                .stairs(ModBlocks.LAPIS_STAIRS.get())
+                .slab(ModBlocks.LAPIS_SLAB.get())
+                .wall(ModBlocks.LAPIS_WALL.get());
+        blockModels.family(ModBlocks.LAPIS_BRICKS.get())
+                .stairs(ModBlocks.LAPIS_BRICK_STAIRS.get())
+                .slab(ModBlocks.LAPIS_BRICK_SLAB.get())
+                .wall(ModBlocks.LAPIS_BRICK_WALL.get());
+        blockModels.family(ModBlocks.LAPIS_TILES.get())
+                .stairs(ModBlocks.LAPIS_TILE_STAIRS.get())
+                .slab(ModBlocks.LAPIS_TILE_SLAB.get())
+                .wall(ModBlocks.LAPIS_TILE_WALL.get());
+        blockModels.familyWithExistingFullBlock(Blocks.NETHERRACK)
+                .stairs(ModBlocks.NETHERRACK_STAIRS.get())
+                .slab(ModBlocks.NETHERRACK_SLAB.get())
+                .wall(ModBlocks.NETHERRACK_WALL.get());
+        blockModels.family(ModBlocks.POLISHED_NETHERRACK.get())
+                .stairs(ModBlocks.POLISHED_NETHERRACK_STAIRS.get())
+                .slab(ModBlocks.POLISHED_NETHERRACK_SLAB.get())
+                .wall(ModBlocks.POLISHED_NETHERRACK_WALL.get());
+        blockModels.family(ModBlocks.NETHERRACK_BRICKS.get())
+                .stairs(ModBlocks.NETHERRACK_BRICK_STAIRS.get())
+                .slab(ModBlocks.NETHERRACK_BRICK_SLAB.get())
+                .wall(ModBlocks.NETHERRACK_BRICK_WALL.get());
+        blockModels.family(ModBlocks.NETHERRACK_TILES.get())
+                .stairs(ModBlocks.NETHERRACK_TILE_STAIRS.get())
+                .slab(ModBlocks.NETHERRACK_TILE_SLAB.get())
+                .wall(ModBlocks.NETHERRACK_TILE_WALL.get());
+        blockModels.createAxisAlignedPillarBlock(ModBlocks.NETHERRACK_PILLAR.get(), TexturedModel.COLUMN.updateTexture(mapping -> mapping
+                .put(TextureSlot.SIDE, updateBlockTexture("netherrack_pillar_side"))
+                .put(TextureSlot.END, updateBlockTexture("netherrack_pillar_top"))));
+
+        for (var post : ModBlocks.BUNDLED_LOGS.values()) {
+            String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(post.get()).getPath();
+            blockModels.createAxisAlignedPillarBlock(post.get(), TexturedModel.COLUMN.updateTexture(mapping -> mapping
+                    .put(TextureSlot.SIDE, updateBlockTexture(id))
+                    .put(TextureSlot.END, updateBlockTexture(id + "_top"))));
+        }
+        blockModels.family(ModBlocks.CUT_GOLD.get())
+                .slab(ModBlocks.CUT_GOLD_SLAB.get());
+        blockModels.createTrivialCube(ModBlocks.CHISELED_GOLD.get());
+        blockModels.family(ModBlocks.CUT_ROSEGOLD.get())
+                .slab(ModBlocks.CUT_ROSEGOLD_SLAB.get());
+        blockModels.createTrivialCube(ModBlocks.CHISELED_ROSEGOLD.get());
+        itemModels.generateFlatItem(ModItems.ROSEGOLD_NUGGET.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.ROSEGOLD_HORSE_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.ROSEGOLD_NAUTILUS_ARMOR.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.ROSEGOLD_APPLE.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.ROSEGOLD_CARROT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.STONE_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.COPPER_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.IRON_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.GOLD_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.DIAMOND_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.NETHERITE_HAMMER.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+    }
+
     private static Material updateBlockTexture(String name) {
 
         return new Material(
@@ -1114,6 +1222,7 @@ public class ModModelProvider extends ModelProvider {
         /* ======================================================= */
         /* JADE BLOCKSET                                           */
         /* ======================================================= */
+        buildingModels(blockModels, itemModels);
         itemModels.generateFlatItem(ModItems.JADE.get(), ModelTemplates.FLAT_ITEM);
         blockModels.createTrivialCube(ModBlocks.JADE_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_JADE_ORE.get());

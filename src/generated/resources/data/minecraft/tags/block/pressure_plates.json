@@ -1,0 +1,19 @@
+{
+  "values": [
+    "vanillaadditions:exposed_iron_pressure_plate",
+    "vanillaadditions:weathered_iron_pressure_plate",
+    "vanillaadditions:oxidized_iron_pressure_plate",
+    "vanillaadditions:waxed_iron_pressure_plate",
+    "vanillaadditions:waxed_exposed_iron_pressure_plate",
+    "vanillaadditions:waxed_weathered_iron_pressure_plate",
+    "vanillaadditions:waxed_oxidized_iron_pressure_plate",
+    "vanillaadditions:copper_pressure_plate",
+    "vanillaadditions:exposed_copper_pressure_plate",
+    "vanillaadditions:weathered_copper_pressure_plate",
+    "vanillaadditions:oxidized_copper_pressure_plate",
+    "vanillaadditions:waxed_copper_pressure_plate",
+    "vanillaadditions:waxed_exposed_copper_pressure_plate",
+    "vanillaadditions:waxed_weathered_copper_pressure_plate",
+    "vanillaadditions:waxed_oxidized_copper_pressure_plate"
+  ]
+}

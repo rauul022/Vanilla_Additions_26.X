@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "vanillaadditions:block/netherrack_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "vanillaadditions:block/netherrack_pillar"
+    },
+    "axis=z": {
+      "model": "vanillaadditions:block/netherrack_pillar",
+      "x": 90
+    }
+  }
+}

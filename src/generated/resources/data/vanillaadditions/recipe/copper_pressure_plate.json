@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "AA"
+  ],
+  "result": {
+    "id": "vanillaadditions:copper_pressure_plate"
+  }
+}

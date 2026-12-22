@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:mourner_pottery_sherd",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/copper/mourner",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/copper/mourner"
+    },
+    "id": "minecraft:mourner_pottery_sherd"
+  }
+}

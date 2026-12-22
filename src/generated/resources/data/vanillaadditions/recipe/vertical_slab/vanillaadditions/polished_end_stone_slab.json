@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "vanillaadditions:polished_end_stone_slab"
+  ],
+  "result": {
+    "id": "vanillaadditions:vertical_slab/vanillaadditions/polished_end_stone_slab"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:ruby_tiles",
+  "result": {
+    "id": "vanillaadditions:ruby_tiles_stairs"
+  }
+}

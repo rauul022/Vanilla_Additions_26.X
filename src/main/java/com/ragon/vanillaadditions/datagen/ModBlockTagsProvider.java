@@ -108,6 +108,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 tag(BlockTags.MINEABLE_WITH_PICKAXE).add(key);
             }
 
+            if (sourceId.getNamespace().equals(VanillaAdditions.MOD_ID)) {
+                if (path.startsWith("lapis_")) tag(BlockTags.NEEDS_STONE_TOOL).add(key);
+                if (path.equals("cut_gold_slab") || path.equals("cut_rosegold_slab")) tag(BlockTags.NEEDS_IRON_TOOL).add(key);
+            }
             if (sourceId.getNamespace().equals("minecraft") && path.contains("cut_copper")) {
                 tag(BlockTags.NEEDS_STONE_TOOL).add(key);
             }

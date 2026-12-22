@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:skull_pottery_sherd",
+    "minecraft:netherite_ingot"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/netherite/skull",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/netherite/skull"
+    },
+    "id": "minecraft:skull_pottery_sherd"
+  }
+}

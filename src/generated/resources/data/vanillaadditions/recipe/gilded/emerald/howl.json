@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:howl_pottery_sherd",
+    "minecraft:emerald"
+  ],
+  "result": {
+    "components": {
+      "minecraft:item_model": "vanillaadditions:gilded/emerald/howl",
+      "minecraft:provides_pottery_pattern": "vanillaadditions:gilded/emerald/howl"
+    },
+    "id": "minecraft:howl_pottery_sherd"
+  }
+}

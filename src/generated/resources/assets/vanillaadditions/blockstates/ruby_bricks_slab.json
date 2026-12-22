@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vanillaadditions:block/ruby_bricks_slab"
+    },
+    "type=double": {
+      "model": "vanillaadditions:block/ruby_bricks"
+    },
+    "type=top": {
+      "model": "vanillaadditions:block/ruby_bricks_slab_top"
+    }
+  }
+}

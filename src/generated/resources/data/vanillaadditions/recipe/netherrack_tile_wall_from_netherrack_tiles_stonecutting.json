@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "vanillaadditions:netherrack_tiles",
+  "result": {
+    "id": "vanillaadditions:netherrack_tile_wall"
+  }
+}

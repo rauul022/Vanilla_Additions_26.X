@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "vanillaadditions:block/lead_block",
+    "side": "vanillaadditions:block/lead_block",
+    "top": "vanillaadditions:block/lead_block"
+  }
+}

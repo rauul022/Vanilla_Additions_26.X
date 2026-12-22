@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cut_rosegold": {
+      "conditions": {
+        "items": [
+          {
+            "items": "vanillaadditions:cut_rosegold"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanillaadditions:cut_rosegold_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cut_rosegold"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanillaadditions:cut_rosegold_slab"
+    ]
+  }
+}

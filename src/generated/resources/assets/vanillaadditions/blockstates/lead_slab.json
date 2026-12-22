@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vanillaadditions:block/lead_slab"
+    },
+    "type=double": {
+      "model": "vanillaadditions:block/lead_block"
+    },
+    "type=top": {
+      "model": "vanillaadditions:block/lead_slab_top"
+    }
+  }
+}

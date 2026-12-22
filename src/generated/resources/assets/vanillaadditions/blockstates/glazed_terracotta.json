@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "vanillaadditions:block/glazed_terracotta",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "vanillaadditions:block/glazed_terracotta",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "vanillaadditions:block/glazed_terracotta",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "vanillaadditions:block/glazed_terracotta",
+      "y": 90
+    }
+  }
+}

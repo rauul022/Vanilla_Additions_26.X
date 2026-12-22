@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "vanillaadditions:block/bundled_stripped_poplar_posts_top",
+    "side": "vanillaadditions:block/bundled_stripped_poplar_posts"
+  }
+}

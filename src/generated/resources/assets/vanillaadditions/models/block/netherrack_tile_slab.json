@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "vanillaadditions:block/netherrack_tiles",
+    "side": "vanillaadditions:block/netherrack_tiles",
+    "top": "vanillaadditions:block/netherrack_tiles"
+  }
+}
