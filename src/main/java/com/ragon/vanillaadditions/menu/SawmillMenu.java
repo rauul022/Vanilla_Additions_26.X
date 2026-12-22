@@ -207,20 +207,12 @@ public final class SawmillMenu extends AbstractContainerMenu {
 
         if (!serverSide) {
 
-            System.out.println(
-                    "[SAWMILL MENU] Rejected: client side"
-            );
-
             return false;
         }
 
         if (!(player instanceof ServerPlayer)
                 || player.isSpectator()
                 || !stillValid(player)) {
-
-            System.out.println(
-                    "[SAWMILL MENU] Rejected: invalid player/menu"
-            );
 
             return false;
         }
@@ -230,10 +222,6 @@ public final class SawmillMenu extends AbstractContainerMenu {
         if (input.getItem(0).isEmpty()
                 || index < 0
                 || index >= availableRecipes.size()) {
-
-            System.out.println(
-                    "[SAWMILL MENU] Rejected: invalid recipe"
-            );
 
             return false;
         }
@@ -246,13 +234,6 @@ public final class SawmillMenu extends AbstractContainerMenu {
         refresh();
 
         broadcastFullState();
-
-        System.out.println(
-                "[SAWMILL MENU] Selected: "
-                        + selected.get()
-                        + " | Result: "
-                        + result.getItem(0)
-        );
 
         return true;
     }

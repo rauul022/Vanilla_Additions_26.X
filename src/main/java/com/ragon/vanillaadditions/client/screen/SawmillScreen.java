@@ -188,11 +188,6 @@ public final class SawmillScreen
 
         int index = row * COLUMNS + cell;
 
-        VanillaAdditions.LOGGER.info(
-                "[SAWMILL CLIENT] Button pressed: {}",
-                index
-        );
-
         if (index < 0 || index >= menu.recipes().size()) {
             return;
         }
@@ -209,10 +204,6 @@ public final class SawmillScreen
                 )
         );
 
-        VanillaAdditions.LOGGER.info(
-                "[SAWMILL CLIENT] Payload sent: {}",
-                index
-        );
     }
 
     /* =================================================== */
@@ -395,13 +386,6 @@ public final class SawmillScreen
 
                 if (index >= 0
                         && index < menu.recipes().size()) {
-
-                    VanillaAdditions.LOGGER.info(
-                            "[SAWMILL CLICK] Row: {} | Column: {} | Recipe: {}",
-                            localRow,
-                            column,
-                            index
-                    );
 
                     selectRecipe(cell);
 

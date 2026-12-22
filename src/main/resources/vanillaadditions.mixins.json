@@ -4,10 +4,13 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "MinecartBehaviorAccess",
-    "MinecartSpeedMixin"
+    "MinecartSpeedMixin",
+    "SignBlockEntityMixin"
   ],
   "client": [
-    "DecoratedPotRendererMixin"
+    "DecoratedPotRendererMixin",
+    "SignRenderStateMixin",
+    "AbstractSignRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

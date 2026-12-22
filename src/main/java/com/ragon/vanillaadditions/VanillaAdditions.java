@@ -115,6 +115,7 @@ public class VanillaAdditions {
         ModFluids.register(modEventBus);
         PotDyeRecipe.register(modEventBus);
         modEventBus.addListener(PotBlockEntityEvents::addDecoratedPots);
+        NeoForge.EVENT_BUS.addListener(SignDisplayEvents::interactBlock);
         NeoForge.EVENT_BUS.addListener(PotEvents::interactBlock);
         NeoForge.EVENT_BUS.addListener(CopperRailEvents::interactBlock);
         NeoForge.EVENT_BUS.addListener(FluidBucketEvents::interactBlock);
