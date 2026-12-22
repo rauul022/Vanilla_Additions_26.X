@@ -102,7 +102,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
             if (wood) {
                 tag(BlockTags.MINEABLE_WITH_AXE).add(key);
-            } else if (path.contains("snow_brick")) {
+            } else if (ModTerrain.owns(source) || path.contains("snow_brick")) {
                 tag(BlockTags.MINEABLE_WITH_SHOVEL).add(key);
             } else {
                 tag(BlockTags.MINEABLE_WITH_PICKAXE).add(key);
@@ -417,6 +417,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.MAINTAINS_FARMLAND)
                 .add(
+                        ModBlocks.COFFEE_PLANT.key(),
                         ModBlocks.CABBAGE_CROP.key(),
                         ModBlocks.ONION_CROP.key(),
                         ModBlocks.TOMATO_CROP.key(),
@@ -513,3 +514,4 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         }
     }
 }
+

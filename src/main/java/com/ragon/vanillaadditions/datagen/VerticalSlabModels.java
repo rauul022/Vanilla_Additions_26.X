@@ -26,21 +26,27 @@ public final class VerticalSlabModels {
     private static void generate(BlockModelGenerators models, SlabBlock source, VerticalSlabBlock vertical) {
         Identifier id = ModVerticalSlabs.id(source);
         Identifier parent = sourceModel(source);
+        boolean grass = source == com.ragon.vanillaadditions.block.ModTerrain.Soil.GRASS.slab.get();
         Map<Direction, Identifier> halves = new EnumMap<>(Direction.class);
         for (Direction side : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST}) {
             Identifier modelId = modelId(id, "_" + side.getSerializedName());
             halves.put(side, modelId);
-            models.modelOutput.accept(modelId, () -> geometry(parent, side));
+            models.modelOutput.accept(modelId, () -> geometry(parent, side, grass));
         }
         Identifier full = modelId(id, "_double");
-        models.modelOutput.accept(full, () -> geometry(parent, null));
+        models.modelOutput.accept(full, () -> geometry(parent, null, grass));
 
         models.blockStateOutput.accept(MultiVariantGenerator.dispatch(vertical)
                 .with(PropertyDispatch.initial(VerticalSlabBlock.FACING, SlabBlock.TYPE)
                         .generate((side, type) -> BlockModelGenerators.plainVariant(
                                 type == SlabType.DOUBLE ? full : halves.get(side)))));
 
-        models.registerSimpleItemModel(vertical, halves.get(Direction.NORTH));
+        if (grass) {
+            models.registerSimpleTintedItemModel(vertical, halves.get(Direction.NORTH),
+                    new net.minecraft.client.color.item.GrassColorSource(0.5F, 1.0F));
+        } else {
+            models.registerSimpleItemModel(vertical, halves.get(Direction.NORTH));
+        }
     }
 
     private static Identifier modelId(Identifier id, String suffix) {
@@ -57,7 +63,7 @@ public final class VerticalSlabModels {
     }
 
     /** Inherit the original slab's texture slots and display transforms, replace only geometry. */
-    private static JsonObject geometry(Identifier parent, Direction half) {
+    private static JsonObject geometry(Identifier parent, Direction half, boolean grass) {
         int x0 = 0, z0 = 0, x1 = 16, z1 = 16;
         if (half != null) {
             switch (half) {
@@ -87,11 +93,24 @@ public final class VerticalSlabModels {
             if (half == null || face != half.getOpposite()) {
                 data.addProperty("cullface", face.getSerializedName());
             }
+            if (grass && face == Direction.UP) data.addProperty("tintindex", 0);
             faces.add(face.getSerializedName(), data);
         }
         element.add("faces", faces);
         JsonArray elements = new JsonArray();
         elements.add(element);
+        if (grass) {
+            JsonObject overlay = element.deepCopy();
+            JsonObject sides = overlay.getAsJsonObject("faces");
+            sides.remove("up");
+            sides.remove("down");
+            for (String name : sides.keySet()) {
+                JsonObject data = sides.getAsJsonObject(name);
+                data.addProperty("texture", "#overlay");
+                data.addProperty("tintindex", 0);
+            }
+            elements.add(overlay);
+        }
         model.add("elements", elements);
         return model;
     }
@@ -104,3 +123,4 @@ public final class VerticalSlabModels {
         return result;
     }
 }
+

@@ -5,12 +5,15 @@
   "mixins": [
     "MinecartBehaviorAccess",
     "MinecartSpeedMixin",
-    "SignBlockEntityMixin"
+    "SignBlockEntityMixin",
+    "TerrainPlantSupportMixin"
   ],
   "client": [
     "DecoratedPotRendererMixin",
     "SignRenderStateMixin",
-    "AbstractSignRendererMixin"
+    "AbstractSignRendererMixin",
+    "SlabCropRendererMixin",
+    "SlabCropPickMixin"
   ],
   "injectors": {
     "defaultRequire": 1

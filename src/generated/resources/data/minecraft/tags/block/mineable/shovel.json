@@ -19,6 +19,14 @@
     "vanillaadditions:dirt_path_slab",
     "vanillaadditions:dirt_path_stairs",
     "vanillaadditions:farmland_slab",
-    "vanillaadditions:vertical_slab/minecraft/snow_brick_slab"
+    "vanillaadditions:vertical_slab/minecraft/snow_brick_slab",
+    "vanillaadditions:vertical_slab/vanillaadditions/clay_slab",
+    "vanillaadditions:vertical_slab/vanillaadditions/coarse_dirt_slab",
+    "vanillaadditions:vertical_slab/vanillaadditions/dirt_slab",
+    "vanillaadditions:vertical_slab/vanillaadditions/grass_block_slab",
+    "vanillaadditions:vertical_slab/vanillaadditions/mud_slab",
+    "vanillaadditions:vertical_slab/vanillaadditions/mycelium_slab",
+    "vanillaadditions:vertical_slab/vanillaadditions/podzol_slab",
+    "vanillaadditions:vertical_slab/vanillaadditions/rooted_dirt_slab"
   ]
 }

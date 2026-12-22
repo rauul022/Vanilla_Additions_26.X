@@ -97,8 +97,9 @@ public abstract class CropBase extends Block
             LevelReader level,
             BlockPos pos
     ) {
-        return level.getBlockState(pos.below())
-                .is(Blocks.FARMLAND);
+        BlockState soil = level.getBlockState(pos.below());
+        if (soil.getBlock() instanceof FarmlandSlabBlock) return SlabCrops.canPlant(soil);
+        return soil.is(Blocks.FARMLAND) || soil.is(net.minecraft.tags.BlockTags.SUPPORTS_CROPS);
     }
 
     @Override
@@ -202,3 +203,4 @@ public abstract class CropBase extends Block
         }
     }
 }
+

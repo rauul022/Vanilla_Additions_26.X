@@ -3,7 +3,6 @@ package com.ragon.vanillaadditions.block.custom;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -61,7 +60,7 @@ public final class FarmlandSlabBlock extends SlabBlock {
 
     private static void removeFloodedCrop(ServerLevel level, BlockPos pos) {
         BlockState plant = level.getBlockState(pos.above());
-        if (plant.is(BlockTags.CROPS) || plant.getBlock() instanceof CropBlock)
+        if (SlabCrops.isCrop(plant))
             level.destroyBlock(pos.above(), true);
     }
 
@@ -74,7 +73,8 @@ public final class FarmlandSlabBlock extends SlabBlock {
     @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(TYPE) == SlabType.BOTTOM && state.getValue(WATERLOGGED))
             removeFloodedCrop(level, pos);
-        if (!Blocks.FARMLAND.defaultBlockState().canSurvive(level, pos)) TerrainRules.revert(state, level, pos);
+        if (!SlabCrops.maintains(level.getBlockState(pos.above()))
+                && !Blocks.FARMLAND.defaultBlockState().canSurvive(level, pos)) TerrainRules.revert(state, level, pos);
     }
 
     @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
@@ -89,7 +89,7 @@ public final class FarmlandSlabBlock extends SlabBlock {
         int old = state.getValue(MOISTURE);
         int next = wet ? 7 : Math.max(0, old - 1);
         if (old != next) level.setBlock(pos, state.setValue(MOISTURE, next), Block.UPDATE_CLIENTS);
-        else if (!wet && old == 0 && !level.getBlockState(pos.above()).is(BlockTags.MAINTAINS_FARMLAND))
+        else if (!wet && old == 0 && !SlabCrops.maintains(level.getBlockState(pos.above())))
             TerrainRules.revert(state, level, pos);
     }
 
@@ -104,3 +104,4 @@ public final class FarmlandSlabBlock extends SlabBlock {
         super.fallOn(world, state, pos, entity, distance);
     }
 }
+

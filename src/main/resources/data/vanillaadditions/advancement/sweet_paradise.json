@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {
+      "id": "vanillaadditions:chocolate_bucket"
+    },
+    "title": {
+      "translate": "advancement.vanillaadditions.sweet_paradise.title"
+    },
+    "description": {
+      "translate": "advancement.vanillaadditions.sweet_paradise.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "satiated": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "vanillaadditions:satiated": {}
+        }
+      }
+    }
+  }
+}

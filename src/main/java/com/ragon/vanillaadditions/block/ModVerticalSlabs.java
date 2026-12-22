@@ -78,7 +78,10 @@ public final class ModVerticalSlabs {
 
     private static boolean supported(SlabBlock source) {
 
-        if (ModTerrain.owns(source)) return false;
+        if (ModTerrain.owns(source)) {
+            return source instanceof com.ragon.vanillaadditions.block.custom.TerrainSlabBlock
+                    && source != ModTerrain.Soil.PATH.slab.get();
+        }
 
         if (source instanceof VerticalSlabBlock) {
             return false;
