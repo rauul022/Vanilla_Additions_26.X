@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "vanillaadditions:block/vertical_slab/vanillaadditions/grass_block_slab_north",
+    "model": "vanillaadditions:block/vertical_slab/vanillaadditions/grass_block_slab_inventory",
     "tints": [
       {
         "type": "minecraft:grass",

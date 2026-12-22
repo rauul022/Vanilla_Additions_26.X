@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "vanillaadditions:block/vertical_slab/minecraft/quartz_slab_north"
+    "model": "vanillaadditions:block/vertical_slab/minecraft/quartz_slab_inventory"
   }
 }

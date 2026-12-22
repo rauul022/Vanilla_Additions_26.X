@@ -41,11 +41,62 @@ public final class VerticalSlabModels {
                         .generate((side, type) -> BlockModelGenerators.plainVariant(
                                 type == SlabType.DOUBLE ? full : halves.get(side)))));
 
+        /* ======================================================= */
+        /* CENTERED VERTICAL SLAB INVENTORY MODEL                  */
+        /* ======================================================= */
+
+        Identifier item = modelId(id, "_inventory");
+
+        models.modelOutput.accept(item, () -> {
+
+            JsonObject model = geometry(parent, Direction.NORTH, grass);
+
+            for (var entry : model.getAsJsonArray("elements")) {
+
+                JsonObject part = entry.getAsJsonObject();
+
+                // Center the vertical slab
+                part.add("from", coordinates(0, 0, 4));
+                part.add("to", coordinates(16, 16, 12));
+
+                // Remove face culling for the inventory model
+                // Inventory face UV mapping
+                for (var face : part.getAsJsonObject("faces").entrySet()) {
+
+                    JsonObject data = face.getValue().getAsJsonObject();
+
+                    data.remove("cullface");
+
+                    data.add("uv", switch (face.getKey()) {
+
+                        case "west" -> uv(0, 0, 8, 16);
+
+                        case "east" -> uv(8, 0, 16, 16);
+
+                        case "up" -> uv(0, 0, 16, 8);
+
+                        case "down" -> uv(0, 8, 16, 16);
+
+                        default -> uv(0, 0, 16, 16);
+                    });
+                }
+            }
+
+            return model;
+        });
+
+        /* REGISTER ITEM MODEL */
+
         if (grass) {
-            models.registerSimpleTintedItemModel(vertical, halves.get(Direction.NORTH),
-                    new net.minecraft.client.color.item.GrassColorSource(0.5F, 1.0F));
+            models.registerSimpleTintedItemModel(
+                    vertical,
+                    item,
+                    new net.minecraft.client.color.item.GrassColorSource(
+                            0.5F, 1.0F
+                    )
+            );
         } else {
-            models.registerSimpleItemModel(vertical, halves.get(Direction.NORTH));
+            models.registerSimpleItemModel(vertical, item);
         }
     }
 
@@ -113,6 +164,18 @@ public final class VerticalSlabModels {
         }
         model.add("elements", elements);
         return model;
+    }
+
+    private static JsonArray uv(int u0, int v0, int u1, int v1) {
+
+        JsonArray result = new JsonArray();
+
+        result.add(u0);
+        result.add(v0);
+        result.add(u1);
+        result.add(v1);
+
+        return result;
     }
 
     private static JsonArray coordinates(int x, int y, int z) {
