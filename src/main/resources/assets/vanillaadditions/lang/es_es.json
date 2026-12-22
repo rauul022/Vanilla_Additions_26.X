@@ -55,6 +55,27 @@
   "block.vanillaadditions.aluminium_block": "Bloque de aluminio",
 
 
+  "block.vanillaadditions.grass_block_slab": "Losa de césped",
+  "block.vanillaadditions.grass_block_stairs": "Escaleras de césped",
+  "block.vanillaadditions.dirt_slab": "Losa de tierra",
+  "block.vanillaadditions.dirt_stairs": "Escaleras de tierra",
+  "block.vanillaadditions.coarse_dirt_slab": "Losa de tierra estéril",
+  "block.vanillaadditions.coarse_dirt_stairs": "Escaleras de tierra estéril",
+  "block.vanillaadditions.rooted_dirt_slab": "Losa de tierra enraizada",
+  "block.vanillaadditions.rooted_dirt_stairs": "Escaleras de tierra enraizada",
+  "block.vanillaadditions.mycelium_slab": "Losa de micelio",
+  "block.vanillaadditions.mycelium_stairs": "Escaleras de micelio",
+  "block.vanillaadditions.clay_slab": "Losa de arcilla",
+  "block.vanillaadditions.clay_stairs": "Escaleras de arcilla",
+  "block.vanillaadditions.mud_slab": "Losa de barro",
+  "block.vanillaadditions.mud_stairs": "Escaleras de barro",
+  "block.vanillaadditions.podzol_slab": "Losa de podzol",
+  "block.vanillaadditions.podzol_stairs": "Escaleras de podzol",
+  "block.vanillaadditions.dirt_path_slab": "Losa de camino de tierra",
+  "block.vanillaadditions.dirt_path_stairs": "Escaleras de camino de tierra",
+  "block.vanillaadditions.farmland_slab": "Losa de tierra de cultivo",
+
+
   "block.vanillaadditions.andesite_bricks": "Ladrillos de andesita",
   "block.vanillaadditions.andesite_brick_stairs": "Escaleras de ladrillos de andesita",
   "block.vanillaadditions.andesite_brick_wall": "Muro de ladrillos de andesita",

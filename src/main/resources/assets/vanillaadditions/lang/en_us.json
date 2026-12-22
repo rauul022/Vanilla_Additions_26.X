@@ -55,6 +55,27 @@
   "block.vanillaadditions.aluminium_block": "Block of Aluminium",
 
 
+  "block.vanillaadditions.grass_block_slab": "Grass Block Slab",
+  "block.vanillaadditions.grass_block_stairs": "Grass Block Stairs",
+  "block.vanillaadditions.dirt_slab": "Dirt Slab",
+  "block.vanillaadditions.dirt_stairs": "Dirt Stairs",
+  "block.vanillaadditions.coarse_dirt_slab": "Coarse Dirt Slab",
+  "block.vanillaadditions.coarse_dirt_stairs": "Coarse Dirt Stairs",
+  "block.vanillaadditions.rooted_dirt_slab": "Rooted Dirt Slab",
+  "block.vanillaadditions.rooted_dirt_stairs": "Rooted Dirt Stairs",
+  "block.vanillaadditions.mycelium_slab": "Mycelium Slab",
+  "block.vanillaadditions.mycelium_stairs": "Mycelium Stairs",
+  "block.vanillaadditions.clay_slab": "Clay Slab",
+  "block.vanillaadditions.clay_stairs": "Clay Stairs",
+  "block.vanillaadditions.mud_slab": "Mud Slab",
+  "block.vanillaadditions.mud_stairs": "Mud Stairs",
+  "block.vanillaadditions.podzol_slab": "Podzol Slab",
+  "block.vanillaadditions.podzol_stairs": "Podzol Stairs",
+  "block.vanillaadditions.dirt_path_slab": "Dirt Path Slab",
+  "block.vanillaadditions.dirt_path_stairs": "Dirt Path Stairs",
+  "block.vanillaadditions.farmland_slab": "Farmland Slab",
+
+
   "block.vanillaadditions.andesite_bricks": "Andesite Bricks",
   "block.vanillaadditions.andesite_brick_stairs": "Andesite Brick Stairs",
   "block.vanillaadditions.andesite_brick_wall": "Andesite Brick Wall",

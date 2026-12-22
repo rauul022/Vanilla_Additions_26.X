@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModTerrain;
 import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -58,8 +59,12 @@ public class ModRecipeProvider extends RecipeProvider {
 
 
 
-
-
+        // TERRAIN SLABS
+        for (var soil : ModTerrain.Soil.values()) {
+            if (soil == ModTerrain.Soil.PATH) continue;
+            createSlabsRecipe(soil.base, soil.slab.get());
+            createStairsRecipe(soil.base, soil.stairs.get());
+        }
 
 
 

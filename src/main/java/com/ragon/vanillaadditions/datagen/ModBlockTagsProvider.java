@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModTerrain;
 import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -66,6 +67,22 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+
+        // TERRAIN SLABS
+        for (var soil : ModTerrain.Soil.values()) {
+            tag(BlockTags.SLABS).add(soil.slab.key());
+            tag(BlockTags.STAIRS).add(soil.stairs.key());
+            tag(BlockTags.MINEABLE_WITH_SHOVEL).add(soil.slab.key(), soil.stairs.key());
+            if (soil != ModTerrain.Soil.CLAY && soil != ModTerrain.Soil.PATH) {
+                tag(BlockTags.SUPPORTS_VEGETATION).add(soil.slab.key());
+            }
+        }
+        tag(BlockTags.SLABS).add(ModTerrain.FARM.key());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModTerrain.FARM.key());
+        tag(BlockTags.SUPPORTS_CROPS).add(ModTerrain.FARM.key());
+        tag(BlockTags.GROWS_CROPS).add(ModTerrain.FARM.key());
+        tag(BlockTags.SUPPORTS_VEGETATION).add(ModTerrain.FARM.key());
+
         // VERTICAL SLABS
         ModVerticalSlabs.entries().forEach((source, vertical) -> {
             var sourceId = BuiltInRegistries.BLOCK.getKey(source);

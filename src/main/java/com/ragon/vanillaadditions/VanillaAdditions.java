@@ -1,6 +1,7 @@
 package com.ragon.vanillaadditions;
 
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModTerrain;
 import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import com.ragon.vanillaadditions.block.custom.CornCrop;
 import com.ragon.vanillaadditions.block.entity.ModBlockEntities;
@@ -99,6 +100,7 @@ public class VanillaAdditions {
 
         // Register the Deferred Register to the mod event bus so blocks get registered
         ModBlocks.register(modEventBus);
+        ModTerrain.register(modEventBus);
 
         // Register Block Entities
         ModBlockEntities.register(modEventBus);

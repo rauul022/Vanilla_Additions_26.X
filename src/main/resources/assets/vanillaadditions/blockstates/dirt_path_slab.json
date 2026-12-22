@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vanillaadditions:block/dirt_path_slab"
+    },
+    "type=top": {
+      "model": "vanillaadditions:block/dirt_path_slab_top"
+    },
+    "type=double": {
+      "model": "vanillaadditions:block/dirt_path_slab_double"
+    }
+  }
+}

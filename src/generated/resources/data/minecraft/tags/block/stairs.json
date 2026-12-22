@@ -1,5 +1,14 @@
 {
   "values": [
+    "vanillaadditions:grass_block_stairs",
+    "vanillaadditions:dirt_stairs",
+    "vanillaadditions:rooted_dirt_stairs",
+    "vanillaadditions:coarse_dirt_stairs",
+    "vanillaadditions:mycelium_stairs",
+    "vanillaadditions:clay_stairs",
+    "vanillaadditions:podzol_stairs",
+    "vanillaadditions:mud_stairs",
+    "vanillaadditions:dirt_path_stairs",
     "vanillaadditions:jade_stairs",
     "vanillaadditions:jade_brick_stairs",
     "vanillaadditions:jade_tile_stairs",

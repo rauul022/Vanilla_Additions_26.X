@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModTerrain;
 import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import com.ragon.vanillaadditions.item.ModItems;
 import net.minecraft.core.HolderLookup;
@@ -21,6 +22,18 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+
+        // TERRAIN SLABS
+        var terrainSlabs = net.minecraft.tags.TagKey.create(
+                net.minecraft.core.registries.Registries.ITEM, Identifier.withDefaultNamespace("slabs"));
+        var terrainStairs = net.minecraft.tags.TagKey.create(
+                net.minecraft.core.registries.Registries.ITEM, Identifier.withDefaultNamespace("stairs"));
+        for (var soil : ModTerrain.Soil.values()) {
+            tag(terrainSlabs).add(ModItems.getRK(soil.slab.get().asItem()));
+            tag(terrainStairs).add(ModItems.getRK(soil.stairs.get().asItem()));
+        }
+        tag(terrainSlabs).add(ModItems.getRK(ModTerrain.FARM.get().asItem()));
+
         // VERTICAL SLABS
         ModVerticalSlabs.blocks().forEach(vertical ->
                 tag(ItemTags.create(Identifier.fromNamespaceAndPath(

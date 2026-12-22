@@ -78,6 +78,8 @@ public final class ModVerticalSlabs {
 
     private static boolean supported(SlabBlock source) {
 
+        if (ModTerrain.owns(source)) return false;
+
         if (source instanceof VerticalSlabBlock) {
             return false;
         }

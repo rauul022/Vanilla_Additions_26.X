@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "vanillaadditions:block/mycelium_slab"
+    },
+    "type=top": {
+      "model": "vanillaadditions:block/mycelium_slab_top"
+    },
+    "type=double": {
+      "model": "vanillaadditions:block/mycelium_slab_double"
+    }
+  }
+}

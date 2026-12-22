@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.creativemodetab;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModTerrain;
 import com.ragon.vanillaadditions.block.ModVerticalSlabs;
 import com.ragon.vanillaadditions.item.ModItems;
 import com.ragon.vanillaadditions.item.custom.GoldHornItem;
@@ -333,6 +334,13 @@ public class ModCreativeModeTabs {
 
                         // Tuff
                         output.accept(ModBlocks.CRACKED_TUFF_BRICKS.get());
+
+                        // Terrain slabs
+                        for (var soil : ModTerrain.Soil.values()) {
+                            output.accept(soil.slab.get());
+                            output.accept(soil.stairs.get());
+                        }
+                        output.accept(ModTerrain.FARM.get());
 
                         // Vertical Slabs
                         ModVerticalSlabs.blocks().forEach(slab -> output.accept(slab));

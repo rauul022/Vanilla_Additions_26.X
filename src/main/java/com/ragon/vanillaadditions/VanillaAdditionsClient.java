@@ -63,6 +63,7 @@ public class VanillaAdditionsClient {
         SPECIAL_MODEL_RENDERERS.register(modEventBus);
         SawmillScreen.register(modEventBus);
         FluidRenderEvents.register(modEventBus);
+        modEventBus.addListener(com.ragon.vanillaadditions.client.TerrainColors::register);
 
         container.registerExtensionPoint(
                 IConfigScreenFactory.class,

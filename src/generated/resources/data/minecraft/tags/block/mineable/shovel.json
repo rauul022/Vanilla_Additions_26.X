@@ -1,5 +1,24 @@
 {
   "values": [
+    "vanillaadditions:grass_block_slab",
+    "vanillaadditions:grass_block_stairs",
+    "vanillaadditions:dirt_slab",
+    "vanillaadditions:dirt_stairs",
+    "vanillaadditions:rooted_dirt_slab",
+    "vanillaadditions:rooted_dirt_stairs",
+    "vanillaadditions:coarse_dirt_slab",
+    "vanillaadditions:coarse_dirt_stairs",
+    "vanillaadditions:mycelium_slab",
+    "vanillaadditions:mycelium_stairs",
+    "vanillaadditions:clay_slab",
+    "vanillaadditions:clay_stairs",
+    "vanillaadditions:podzol_slab",
+    "vanillaadditions:podzol_stairs",
+    "vanillaadditions:mud_slab",
+    "vanillaadditions:mud_stairs",
+    "vanillaadditions:dirt_path_slab",
+    "vanillaadditions:dirt_path_stairs",
+    "vanillaadditions:farmland_slab",
     "vanillaadditions:vertical_slab/minecraft/snow_brick_slab"
   ]
 }

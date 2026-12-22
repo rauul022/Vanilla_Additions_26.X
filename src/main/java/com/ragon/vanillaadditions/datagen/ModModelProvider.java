@@ -2,6 +2,7 @@ package com.ragon.vanillaadditions.datagen;
 
 import com.ragon.vanillaadditions.VanillaAdditions;
 import com.ragon.vanillaadditions.block.ModBlocks;
+import com.ragon.vanillaadditions.block.ModTerrain;
 import com.ragon.vanillaadditions.block.custom.*;
 import com.ragon.vanillaadditions.block.head.ModMobHeads;
 import com.ragon.vanillaadditions.block.head.ModSkullType;
@@ -117,6 +118,7 @@ public class ModModelProvider extends ModelProvider {
                                 && holder.value() != ModBlocks.BUTTER_LAYER.get()
                                 && holder.value() != ModBlocks.SAWMILL.get()
                                 && !SpecialResourcesProvider.handlesModel(holder.value())
+                                && !ModTerrain.owns(holder.value())
                 );
     }
 
@@ -128,6 +130,7 @@ public class ModModelProvider extends ModelProvider {
                         holder.value() != ModItems.FARMER_HAT.get()
                                 && holder.value() != ModBlocks.SAWMILL.get().asItem()
                                 && !SpecialResourcesProvider.handlesModel(holder.value())
+                                && !ModTerrain.owns(holder.value())
                 );
     }
 

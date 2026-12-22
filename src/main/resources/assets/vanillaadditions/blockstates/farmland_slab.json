@@ -1,0 +1,76 @@
+{
+  "variants": {
+    "type=bottom,moisture=0": {
+      "model": "vanillaadditions:block/farmland_slab"
+    },
+    "type=bottom,moisture=1": {
+      "model": "vanillaadditions:block/farmland_slab_moist"
+    },
+    "type=bottom,moisture=2": {
+      "model": "vanillaadditions:block/farmland_slab_moist"
+    },
+    "type=bottom,moisture=3": {
+      "model": "vanillaadditions:block/farmland_slab_moist"
+    },
+    "type=bottom,moisture=4": {
+      "model": "vanillaadditions:block/farmland_slab_moist"
+    },
+    "type=bottom,moisture=5": {
+      "model": "vanillaadditions:block/farmland_slab_moist"
+    },
+    "type=bottom,moisture=6": {
+      "model": "vanillaadditions:block/farmland_slab_moist"
+    },
+    "type=bottom,moisture=7": {
+      "model": "vanillaadditions:block/farmland_slab_moist"
+    },
+    "type=top,moisture=0": {
+      "model": "vanillaadditions:block/farmland_slab_top"
+    },
+    "type=top,moisture=1": {
+      "model": "vanillaadditions:block/farmland_slab_top_moist"
+    },
+    "type=top,moisture=2": {
+      "model": "vanillaadditions:block/farmland_slab_top_moist"
+    },
+    "type=top,moisture=3": {
+      "model": "vanillaadditions:block/farmland_slab_top_moist"
+    },
+    "type=top,moisture=4": {
+      "model": "vanillaadditions:block/farmland_slab_top_moist"
+    },
+    "type=top,moisture=5": {
+      "model": "vanillaadditions:block/farmland_slab_top_moist"
+    },
+    "type=top,moisture=6": {
+      "model": "vanillaadditions:block/farmland_slab_top_moist"
+    },
+    "type=top,moisture=7": {
+      "model": "vanillaadditions:block/farmland_slab_top_moist"
+    },
+    "type=double,moisture=0": {
+      "model": "vanillaadditions:block/farmland_slab_double"
+    },
+    "type=double,moisture=1": {
+      "model": "vanillaadditions:block/farmland_slab_double_moist"
+    },
+    "type=double,moisture=2": {
+      "model": "vanillaadditions:block/farmland_slab_double_moist"
+    },
+    "type=double,moisture=3": {
+      "model": "vanillaadditions:block/farmland_slab_double_moist"
+    },
+    "type=double,moisture=4": {
+      "model": "vanillaadditions:block/farmland_slab_double_moist"
+    },
+    "type=double,moisture=5": {
+      "model": "vanillaadditions:block/farmland_slab_double_moist"
+    },
+    "type=double,moisture=6": {
+      "model": "vanillaadditions:block/farmland_slab_double_moist"
+    },
+    "type=double,moisture=7": {
+      "model": "vanillaadditions:block/farmland_slab_double_moist"
+    }
+  }
+}
