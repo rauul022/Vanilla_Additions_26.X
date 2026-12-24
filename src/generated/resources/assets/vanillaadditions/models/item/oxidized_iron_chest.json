@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/template_chest",
+  "textures": {
+    "particle": "vanillaadditions:block/oxidized_iron_block"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_iron_chest",
+  "ingredients": [
+    "vanillaadditions:exposed_iron_chest",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "vanillaadditions:waxed_exposed_iron_chest"
+  }
+}

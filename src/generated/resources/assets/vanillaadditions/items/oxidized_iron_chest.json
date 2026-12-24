@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "vanillaadditions:item/oxidized_iron_chest",
+    "model": {
+      "type": "minecraft:chest",
+      "texture": "vanillaadditions:oxidized_iron_chest"
+    }
+  }
+}
