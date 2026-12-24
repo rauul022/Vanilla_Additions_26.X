@@ -42,20 +42,196 @@ public final class MetalWeathering {
         return state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER;
     }
 
-    private static boolean wet(ServerLevel level, BlockPos pos) {
-        if (level.isRainingAt(pos.above()) || level.isWaterAt(pos)) return true;
-        for (Direction side : Direction.values()) {
-            BlockPos adjacent = pos.relative(side);
-            if (level.hasChunkAt(adjacent) && level.isWaterAt(adjacent)) return true;
+    /* ======================================================= */
+    /* IRON MOISTURE                                           */
+    /* ======================================================= */
+    private static float moisture(ServerLevel level, BlockPos p) {
+
+        // Water above the block
+        if (level.isWaterAt(p.above())) {
+            return 2.0F;
         }
-        return false;
+
+        // Waterlogged
+        if (level.isWaterAt(p)) {
+            return 1.5F;
+        }
+
+        // Direct water contact
+        for (Direction d : Direction.values()) {
+
+            BlockPos q = p.relative(d);
+
+            if (level.hasChunkAt(q) && level.isWaterAt(q)) {
+                return 1.0F;
+            }
+        }
+
+        // Rain
+        if (level.isRainingAt(p.above())) {
+            return 0.5F;
+        }
+
+        // Dry
+        return 0.0F;
+    }
+
+    /* ======================================================= */
+    /* IRON RUST PROPAGATION                                   */
+    /* ======================================================= */
+    private static float spread(
+            ServerLevel level,
+            BlockPos p,
+            int age,
+            int depth
+    ) {
+
+        float best = 0.0F;
+
+        for (Direction d : Direction.values()) {
+
+            BlockPos q = p.relative(d);
+
+            if (!level.hasChunkAt(q)) {
+                continue;
+            }
+
+            Stage n = stages.get(
+                    level.getBlockState(q).getBlock()
+            );
+
+            // Only more oxidized, unwaxed iron
+            if (n == null
+                    || !n.iron
+                    || n.waxed
+                    || n.age <= age) {
+                continue;
+            }
+
+            // Found iron in direct contact with water
+            if (moisture(level, q) >= 1.0F) {
+
+                return depth == 1
+                        ? 0.35F
+                        : 0.12F;
+            }
+
+            // Allow one additional propagation step
+            if (depth == 1) {
+
+                best = Math.max(
+                        best,
+                        spread(level, q, age, 2)
+                );
+            }
+        }
+
+        return best;
+    }
+
+    /* ======================================================= */
+    /* TOTAL IRON EXPOSURE                                     */
+    /* ======================================================= */
+    private static float exposure(
+            ServerLevel level,
+            BlockPos p,
+            int age
+    ) {
+
+        float direct = moisture(level, p);
+
+        return direct > 0.0F
+                ? direct
+                : spread(level, p, age, 1);
     }
 
     public static void tick(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
-        if (!ticks(state) || random.nextFloat() >= 0.05688889F) return;
-        Stage s = stages.get(state.getBlock());
-        if (s.iron && !wet(level, pos) && !(state.getBlock() instanceof DoorBlock && wet(level, pos.above()))) return;
-        int same = 0, older = 0;
+
+            if (!ticks(state)) {
+                return;
+            }
+
+            Stage s = stages.get(state.getBlock());
+
+            // Initial random tick probability
+            if (random.nextFloat() >=
+                    (s.iron ? 0.11377778F : 0.05688889F)) {
+                return;
+            }
+
+            /* ======================================================= */
+            /* IRON OXIDATION                                          */
+            /* ======================================================= */
+
+            if (s.iron) {
+
+                float rate = exposure(level, pos, s.age);
+
+                // Check both halves of iron doors
+                if (state.getBlock() instanceof DoorBlock) {
+
+                    rate = Math.max(
+                            rate,
+                            exposure(level, pos.above(), s.age)
+                    );
+                }
+
+                // No moisture or rust propagation
+                if (rate == 0.0F) {
+                    return;
+                }
+
+                int peers = 0;
+
+                /* NEIGHBOURING IRON BLOCKS */
+
+                for (BlockPos q : BlockPos.withinManhattan(pos, 4)) {
+
+                    if (q.equals(pos) || !level.hasChunkAt(q)) {
+                        continue;
+                    }
+
+                    BlockState other = level.getBlockState(q);
+
+                    Stage n = stages.get(other.getBlock());
+
+                    if (n == null
+                            || !n.iron
+                            || n.waxed
+                            || upper(other)
+                            || n.age != s.age) {
+                        continue;
+                    }
+
+                    // Only wet neighbours slow down oxidation
+                    if (moisture(level, q) > 0.0F && ++peers >= 8) {
+                        break;
+                    }
+                }
+
+                /* OXIDATION PROBABILITY */
+
+                float chance = 0.5F * rate
+                        * Math.max(0.25F, 1.0F - 0.10F * peers);
+
+                if (random.nextFloat()
+                        < chance * (s.age == 0 ? 0.75F : 1.0F)) {
+
+                    change(
+                            level,
+                            pos,
+                            s.family[s.age + 1]
+                    );
+                }
+
+                return;
+            }
+
+            /* ======================================================= */
+            /* COPPER OXIDATION                                        */
+            /* ======================================================= */
+
+            int same = 0, older = 0;
         for (BlockPos q : BlockPos.withinManhattan(pos, 4)) {
             if (q.equals(pos) || !level.hasChunkAt(q)) continue;
             BlockState other = level.getBlockState(q);
