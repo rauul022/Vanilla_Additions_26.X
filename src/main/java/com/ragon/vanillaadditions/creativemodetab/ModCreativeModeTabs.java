@@ -466,6 +466,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.WAXED_EXPOSED_IRON_GRATE.get());
                         output.accept(ModBlocks.WAXED_WEATHERED_IRON_GRATE.get());
                         output.accept(ModBlocks.WAXED_OXIDIZED_IRON_GRATE.get());
+                        ModBlocks.IRON_CHESTS.forEach(chest -> output.accept(chest.get()));
                         output.accept(ModBlocks.EXPOSED_IRON_PRESSURE_PLATE.get());
                         output.accept(ModBlocks.WEATHERED_IRON_PRESSURE_PLATE.get());
                         output.accept(ModBlocks.OXIDIZED_IRON_PRESSURE_PLATE.get());

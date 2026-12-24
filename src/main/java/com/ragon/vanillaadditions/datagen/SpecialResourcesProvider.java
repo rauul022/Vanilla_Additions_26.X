@@ -106,7 +106,14 @@ public final class SpecialResourcesProvider implements DataProvider {
             "waxed_exposed_copper_pressure_plate",
             "waxed_weathered_copper_pressure_plate",
             "waxed_oxidized_copper_pressure_plate");
-    private static boolean specialModel(String id) { return METAL_MODELS.contains(id) || SPECIAL.contains(id) || coral(id) || pot(id) || rail(id); }
+    private static final List<String> IRON_CHEST_IDS = List.of(
+            "iron_chest", "exposed_iron_chest", "weathered_iron_chest", "oxidized_iron_chest");
+
+    private static boolean ironChest(String id) {
+        return IRON_CHEST_IDS.contains(id.startsWith("waxed_") ? id.substring(6) : id);
+    }
+
+    private static boolean specialModel(String id) { return ironChest(id) || METAL_MODELS.contains(id) || SPECIAL.contains(id) || coral(id) || pot(id) || rail(id); }
     public static boolean handlesModel(Block block) { return ModBlocks.hasManualResources(block) && specialModel(BuiltInRegistries.BLOCK.getKey(block).getPath()); }
     public static boolean handlesModel(Item item) { return ModItems.hasManualResources(item) && specialModel(BuiltInRegistries.ITEM.getKey(item).getPath()); }
     public static boolean handlesLoot(Block block) {
@@ -121,6 +128,7 @@ public final class SpecialResourcesProvider implements DataProvider {
         };
     }
     public static List<String> blockTags(String id) {
+        if (ironChest(id)) return List.of("mineable/pickaxe", "needs_stone_tool");
         List<String> tags = new ArrayList<>();
         if (id.startsWith("bundled_")) tags.add("mineable/axe");
         if (Set.of(
@@ -421,7 +429,53 @@ public final class SpecialResourcesProvider implements DataProvider {
     }
 
     // Waxed variants have separate states and drops but share the unwaxed models.
+    private void chestUnlock(String recipe, String ingredient) {
+        emit(DATA + "advancement/recipes/decorations/" + recipe + ".json", """
+                {"parent":"minecraft:recipes/root","criteria":{
+                  "has_material":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":"@ITEM@"}]}},
+                  "has_the_recipe":{"trigger":"minecraft:recipe_unlocked","conditions":{"recipes":"vanillaadditions:@ID@"}}},
+                 "requirements":[["has_the_recipe","has_material"]],
+                 "rewards":{"recipes":["vanillaadditions:@ID@"]}}
+                """, "@ID@", recipe, "@ITEM@", ingredient);
+    }
+
+    private void ironChests() {
+        for (String base : IRON_CHEST_IDS) {
+            String particle = base.equals("iron_chest") ? "minecraft:block/iron_block"
+                    : "vanillaadditions:block/" + base.replace("_chest", "_block");
+            emit(ASSETS + "models/block/" + base + ".json", """
+                    {"textures":{"particle":"@P@"}}
+                    """, "@P@", particle);
+            emit(ASSETS + "models/item/" + base + ".json", """
+                    {"parent":"minecraft:item/template_chest","textures":{"particle":"@P@"}}
+                    """, "@P@", particle);
+            for (String id : List.of(base, "waxed_" + base)) {
+                emit(ASSETS + "blockstates/" + id + ".json", """
+                        {"variants":{"":{"model":"vanillaadditions:block/@BASE@"}}}
+                        """, "@BASE@", base);
+                emit(ASSETS + "items/" + id + ".json", """
+                        {"model":{"type":"minecraft:special","base":"vanillaadditions:item/@BASE@",
+                        "model":{"type":"minecraft:chest","texture":"vanillaadditions:@BASE@"}}}
+                        """, "@BASE@", base);
+            }
+            String recipe = "waxed_" + base + "_from_honeycomb";
+            chestUnlock(recipe, "vanillaadditions:" + base);
+            emit(DATA + "recipe/" + recipe + ".json", """
+                    {"type":"minecraft:crafting_shapeless","category":"building","group":"waxed_iron_chest",
+                     "ingredients":["vanillaadditions:@BASE@","minecraft:honeycomb"],
+                     "result":{"id":"vanillaadditions:waxed_@BASE@"}}
+                    """, "@BASE@", base);
+        }
+        chestUnlock("iron_chest", "minecraft:iron_ingot");
+        emit(DATA + "recipe/iron_chest.json", """
+                {"type":"minecraft:crafting_shaped","pattern":["###","#X#","###"],
+                 "key":{"#":"minecraft:iron_ingot","X":"minecraft:chest"},
+                 "result":{"id":"vanillaadditions:iron_chest"}}
+                """);
+    }
+
     private void metalModels() {
+        ironChests();
         for (String id : List.of(
                 "gold_bars",
                 "rosegold_bars",

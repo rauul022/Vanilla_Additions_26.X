@@ -2058,8 +2058,37 @@ public class ModBlocks {
     public static final DeferredBlock<WeightedPressurePlateBlock> WAXED_OXIDIZED_COPPER_PRESSURE_PLATE =
             registerResourceBlock("waxed_oxidized_copper_pressure_plate", p -> new WeightedPressurePlateBlock(75, BlockSetType.COPPER, p), copyResourceProperties(() -> Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE), true);
 
+    // The order is shared with MetalWeathering and double chest placement.
+    public static final List<DeferredBlock<IronChestBlock>> IRON_CHESTS = List.of(
+            registerResourceBlock("iron_chest",
+                    p -> new IronChestBlock(p, 0, false, "iron_chest"),
+                    copyResourceProperties(() -> Blocks.IRON_BLOCK), true),
+            registerResourceBlock("exposed_iron_chest",
+                    p -> new IronChestBlock(p, 1, false, "exposed_iron_chest"),
+                    copyResourceProperties(() -> Blocks.IRON_BLOCK), true),
+            registerResourceBlock("weathered_iron_chest",
+                    p -> new IronChestBlock(p, 2, false, "weathered_iron_chest"),
+                    copyResourceProperties(() -> Blocks.IRON_BLOCK), true),
+            registerResourceBlock("oxidized_iron_chest",
+                    p -> new IronChestBlock(p, 3, false, "oxidized_iron_chest"),
+                    copyResourceProperties(() -> Blocks.IRON_BLOCK), true),
+            registerResourceBlock("waxed_iron_chest",
+                    p -> new IronChestBlock(p, 0, true, "iron_chest"),
+                    copyResourceProperties(() -> Blocks.IRON_BLOCK), true),
+            registerResourceBlock("waxed_exposed_iron_chest",
+                    p -> new IronChestBlock(p, 1, true, "exposed_iron_chest"),
+                    copyResourceProperties(() -> Blocks.IRON_BLOCK), true),
+            registerResourceBlock("waxed_weathered_iron_chest",
+                    p -> new IronChestBlock(p, 2, true, "weathered_iron_chest"),
+                    copyResourceProperties(() -> Blocks.IRON_BLOCK), true),
+            registerResourceBlock("waxed_oxidized_iron_chest",
+                    p -> new IronChestBlock(p, 3, true, "oxidized_iron_chest"),
+                    copyResourceProperties(() -> Blocks.IRON_BLOCK), true)
+    );
+
     public static final Map<String, List<Supplier<? extends Block>>> METAL_SERIES = new LinkedHashMap<>();
     static {
+        METAL_SERIES.put("iron_chest", List.copyOf(IRON_CHESTS));
         METAL_SERIES.put("iron_block", List.of(
                 () -> Blocks.IRON_BLOCK, EXPOSED_IRON_BLOCK, WEATHERED_IRON_BLOCK, OXIDIZED_IRON_BLOCK,
                 WAXED_IRON_BLOCK, WAXED_EXPOSED_IRON_BLOCK, WAXED_WEATHERED_IRON_BLOCK, WAXED_OXIDIZED_IRON_BLOCK));

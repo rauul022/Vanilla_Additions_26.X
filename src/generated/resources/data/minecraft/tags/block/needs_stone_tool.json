@@ -45,6 +45,14 @@
     "vanillaadditions:waxed_copper_pressure_plate",
     "vanillaadditions:waxed_exposed_copper_pressure_plate",
     "vanillaadditions:waxed_weathered_copper_pressure_plate",
-    "vanillaadditions:waxed_oxidized_copper_pressure_plate"
+    "vanillaadditions:waxed_oxidized_copper_pressure_plate",
+    "vanillaadditions:iron_chest",
+    "vanillaadditions:exposed_iron_chest",
+    "vanillaadditions:weathered_iron_chest",
+    "vanillaadditions:oxidized_iron_chest",
+    "vanillaadditions:waxed_iron_chest",
+    "vanillaadditions:waxed_exposed_iron_chest",
+    "vanillaadditions:waxed_weathered_iron_chest",
+    "vanillaadditions:waxed_oxidized_iron_chest"
   ]
 }

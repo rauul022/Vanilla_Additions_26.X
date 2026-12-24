@@ -117,6 +117,7 @@ public class VanillaAdditions {
         ModFluids.register(modEventBus);
         PotDyeRecipe.register(modEventBus);
         modEventBus.addListener(PotBlockEntityEvents::addDecoratedPots);
+        modEventBus.addListener(com.ragon.vanillaadditions.block.custom.IronChestBlock::addValidBlocks);
         NeoForge.EVENT_BUS.addListener(SignDisplayEvents::interactBlock);
         NeoForge.EVENT_BUS.addListener(PotEvents::interactBlock);
         NeoForge.EVENT_BUS.addListener(CopperRailEvents::interactBlock);

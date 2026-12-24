@@ -3,6 +3,9 @@ package com.ragon.vanillaadditions.event;
 import com.ragon.vanillaadditions.block.ModBlocks;
 import com.ragon.vanillaadditions.block.custom.CopperRailBlock;
 import net.minecraft.core.BlockPos;
+import com.ragon.vanillaadditions.block.custom.IronChestBlock;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
@@ -166,6 +169,17 @@ public final class MetalWeathering {
             if (s.iron) {
 
                 float rate = exposure(level, pos, s.age);
+                if (state.getBlock() instanceof IronChestBlock) {
+                    // One roll per pair. Moisture on either side counts.
+                    ChestType side = state.getValue(ChestBlock.TYPE);
+                    if (side == ChestType.RIGHT || ChestBlockEntity.getOpenCount(level, pos) > 0) return;
+                    if (side == ChestType.LEFT) {
+                        BlockPos partner = pos.relative(ChestBlock.getConnectedDirection(state));
+                        if (!level.hasChunkAt(partner) || !level.getBlockState(partner).is(state.getBlock())
+                                || ChestBlockEntity.getOpenCount(level, partner) > 0) return;
+                        rate = Math.max(rate, exposure(level, partner, s.age));
+                    }
+                }
 
                 // Check both halves of iron doors
                 if (state.getBlock() instanceof DoorBlock) {

@@ -233,7 +233,9 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         for (var holder : ModBlocks.manualResourceBlocks()) {
             Block block = holder.get();
             if (SpecialResourcesProvider.handlesLoot(block) || SpecialResourcesProvider.noLoot(block)) continue;
-            if (block instanceof net.minecraft.world.level.block.DoorBlock) {
+            if (block instanceof com.ragon.vanillaadditions.block.custom.IronChestBlock) {
+                add(block, createNameableBlockEntityTable(block));
+            } else if (block instanceof net.minecraft.world.level.block.DoorBlock) {
                 add(block, createDoorTable(block));
             } else if (block instanceof net.minecraft.world.level.block.SlabBlock) {
                 add(block, createSlabItemTable(block));

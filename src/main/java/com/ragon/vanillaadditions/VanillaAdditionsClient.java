@@ -62,6 +62,7 @@ public class VanillaAdditionsClient {
         BLOCK_ENTITY_RENDERERS.register(modEventBus);
         SPECIAL_MODEL_RENDERERS.register(modEventBus);
         SawmillScreen.register(modEventBus);
+        com.ragon.vanillaadditions.client.screen.MetalChestScreen.register(modEventBus);
         FluidRenderEvents.register(modEventBus);
         modEventBus.addListener(com.ragon.vanillaadditions.client.TerrainColors::register);
 

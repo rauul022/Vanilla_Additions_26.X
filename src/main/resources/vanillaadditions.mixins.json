@@ -8,9 +8,13 @@
     "SignBlockEntityMixin",
     "TerrainPlantSupportMixin",
     "MetalWeatheringMixin",
+    "MetalChestEntityMixin",
+    "CompoundContainerAccess",
+    "DoubleMetalChestMixin",
     "HammerMiningMixin"
   ],
   "client": [
+    "IronChestRendererMixin",
     "DecoratedPotRendererMixin",
     "SignRenderStateMixin",
     "AbstractSignRendererMixin",
